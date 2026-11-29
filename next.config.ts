@@ -22,6 +22,22 @@ const nextConfig: NextConfig = {
         pathname: "/crea-bea-public-assets/**",
       },
     ],
+
+    // ── IMAGE OPTIMIZATION USAGE (2026-11-29): Vercel's free tier allows
+    // only 5,000 image transformations per month, and every cache MISS
+    // or STALE image counts as one. Two changes to keep usage down:
+    //
+    // 1) Keep optimized images cached for a year instead of the default
+    //    4 hours, so the same image isn't re-transformed over and over.
+    //    (If you ever replace an image, give the new file a new name.)
+    minimumCacheTTL: 31536000,
+
+    // 2) Offer fewer image widths. Every extra width is a separate
+    //    transformation for the same picture, and visitors with
+    //    different screens each trigger their own. The browser simply
+    //    picks the next size up from this shorter list.
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [64, 128, 256, 384],
   },
 };
 

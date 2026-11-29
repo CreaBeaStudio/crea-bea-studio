@@ -213,8 +213,12 @@ export default function Home() {
                     From this:<br/>Simple legend
                   </span>
                   <div style={{ position:"relative", width:"100%", aspectRatio: "344 / 1320" }}>
+                    {/* FIX (2026-11-29): added `sizes` so Next.js stops preparing
+                        a dozen different widths for this image (each extra
+                        width counts as a separate Vercel image transformation). */}
                     <Image src="/marketing/simple-legend.jpg" alt="Simple color legend"
-                      fill style={{ objectFit:"contain", borderRadius:8 }} />
+                      fill sizes="(max-width: 768px) 50vw, 160px"
+                      style={{ objectFit:"contain", borderRadius:8 }} />
                   </div>
                 </div>
 
@@ -235,8 +239,10 @@ export default function Home() {
                     To this:<br/>Your codes <br/>and name
                   </span>
                   <div style={{ position:"relative", width:"100%", aspectRatio: "906 / 1320" }}>
+                    {/* FIX (2026-11-29): added `sizes`, same reason as above. */}
                     <Image src="/marketing/guangna-legend.jpg" alt="Guangna color codes and names"
-                      fill style={{ objectFit:"contain", borderRadius:8 }} />
+                      fill sizes="(max-width: 768px) 80vw, 330px"
+                      style={{ objectFit:"contain", borderRadius:8 }} />
                   </div>
                 </div>
               </div>
