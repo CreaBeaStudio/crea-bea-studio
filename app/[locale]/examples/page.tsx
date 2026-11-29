@@ -46,6 +46,20 @@ function exampleUrls(slug: string) {
   };
 }
 
+// ── THUMBNAIL LOADER (2026-11-29): Vercel's free tier allows only
+// 5,000 image transformations per month, and every different width of
+// the same picture counts as a separate one. With a normal <Image>,
+// Next.js lists ~16 widths for each thumbnail, and crawlers (bots)
+// fetch all of them -- 16 examples x ~15 widths = ~240 transformations
+// per crawl, all for a 64px picture. This loader always asks for the
+// same single 128px-wide version (128px = 2x the 64px display size, so
+// it still looks sharp on retina screens), so each thumbnail costs
+// exactly ONE transformation, cached for a year (see next.config.ts).
+// Note: in development mode Next.js may print a console warning that
+// this loader ignores the width -- that's intentional here.
+const thumbLoader = ({ src }: { src: string }) =>
+  `/_next/image?url=${encodeURIComponent(src)}&w=128&q=75`;
+
 type CategoryKey = "family" | "pets" | "celebrations" | "others";
 
 // Maps each category to its translation key. Values are lowercase --
@@ -240,7 +254,16 @@ export default function Examples() {
                       aria-label={`${t(CATEGORY_LABEL_KEY[categoryKey])} — ${t(example.labelKey)}`}
                     >
                       <div style={{ position: "relative", width: 64, height: 64, borderRadius: 8, overflow: "hidden" }}>
-                        <Image src={exampleUrls(example.slug).preview3000} alt={`${t(CATEGORY_LABEL_KEY[categoryKey])} example`} fill sizes="64px" style={{ objectFit: "cover" }} />
+                        {/* FIX (2026-11-29): thumbLoader (see top of file) so each
+                            thumbnail is ONE 128px transformation instead of ~15. */}
+                        <Image
+                          loader={thumbLoader}
+                          src={exampleUrls(example.slug).preview3000}
+                          alt={`${t(CATEGORY_LABEL_KEY[categoryKey])} example`}
+                          fill
+                          sizes="64px"
+                          style={{ objectFit: "cover" }}
+                        />
                       </div>
                     </button>
                   ))}
