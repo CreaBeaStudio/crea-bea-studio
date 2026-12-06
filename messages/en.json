@@ -62,7 +62,7 @@
 "footerMysteryDecoder": "Mystery Decoder",
 "footerLegendConverter": "Legend Converter",
 "footerLanguoConverter": "Brand Converter",
-"footerGuangnaReference": "Guangna Reference Guide",
+"footerGuangnaReference": "Reference Guide",
 "footerSwatchCreator": "Swatch Card Creator",
 "footerExamples": "Examples",
 "footerTips": "Tips&Tricks",
@@ -93,7 +93,7 @@
     "taglineShort": "CreaBeaStudio",
     "contactUs": "Contact us",
     "freeColoringPages": "Free Coloring Pages",
-    "guangnaReference": "Guangna Reference Guide"
+    "guangnaReference": "Reference Guide"
 },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -581,33 +581,55 @@
       "button": "Buy me a coffee"
     }
   },
-  "GuangnaReference": {
-    "title": "Guangna Reference Guide",
-    "subtitle": "Look up which sets a marker belongs to, or see every marker included in a given set.",
-   "byCode": {
-  "heading": "🔍 Find sets by marker code",
-  "description": "Enter a Guangna code to see every set that includes it.",
-  "placeholder": "e.g. 605",
-  "button": "Find sets",
-  "foundIn": "Found in {count} sets:",
-  "notInAnySet": "This code isn't part of any listed set.",
-  "metallicNote": "✨ Metallic marker — color shown is indicative.",
-  "hgNote": "✨ HG = High Gloss marker set."
-},
-"bySet": {
-  "heading": "📋 Find markers by set",
-  "description": "Choose a set to see every marker code it includes.",
-  "noneSelected": "— Select a set —",
-  "codeCount": "{count} markers in this set:",
-  "metallicHeading": "✨ Metallic ({count})"
-},
-    "errors": {
-      "codeNotFound": "\"{code}\" isn't a recognized Guangna code."
-    },
-    "donate": {
-      "text": "If this saved you time, a coffee is always appreciated ☕",
-      "button": "Buy me a coffee"
-    }
+  "ReferenceGuide": {
+      "title": "Reference Guide",
+      "subtitle": "Look up a marker code, browse the colors in a set, or compare two sets. Covers Guangna and Languo.",
+      "byCode": {
+        "heading": "Find a code",
+        "description": "Enter a Guangna or Languo code to see its color and which sets it is part of.",
+        "placeholder": "e.g. 330, HG-A01 or BR-702",
+        "button": "Look up",
+        "metallicNote": "This is a metallic marker.",
+        "glitterNote": "This is a glitter pen.",
+        "hgNote": "This is a High Gloss marker.",
+        "foundIn": "Found in {count, plural, one {# set} other {# sets}}:",
+        "notInAnySet": "This code is not part of any set."
+      },
+      "bySet": {
+        "heading": "Browse a set",
+        "description": "Choose a brand and a set to see all of its colors.",
+        "noneSelected": "Choose a set...",
+        "codeCount": "{count} colors"
+      },
+      "compare": {
+        "heading": "Compare two sets",
+        "description": "Choose a brand and two sets of that brand to see which colors are only in one of them and which colors they share, for example Guangna 168 versus 360.",
+        "setA": "Set A",
+        "setB": "Set B",
+        "noneSelected": "Choose a set...",
+        "sameSetWarning": "You picked the same set twice. Choose two different sets to compare.",
+        "totalColors": "{count} colors",
+        "inBoth": "In both sets: {count} colors",
+        "identical": "These two sets contain exactly the same colors.",
+        "subset": "{small} is completely included in {big}.",
+        "noOverlap": "These two sets have no colors in common.",
+        "onlyIn": "Only in {set} ({count})",
+        "bothHeading": "In both sets ({count})",
+        "nothingHere": "No colors."
+      },
+      "errors": {
+        "codeNotFound": "Code {code} was not found."
+      },
+      "crossLink": {
+        "swatchText": "Want to organize or swatch your markers?",
+        "swatchLink": "Try the Swatch Card Creator",
+        "brandText": "Looking for similar colors between Guangna and Languo?",
+        "brandLink": "Try the Brand Converter"
+      },
+      "donate": {
+        "text": "Is this guide useful to you? You can support CreaBeaStudio with a coffee.",
+        "button": "Buy me a coffee"
+      }
   },
   "cookieConsent": {
     "heading": "Cookies",

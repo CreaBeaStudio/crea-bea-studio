@@ -61,7 +61,7 @@
     "footerConverter": "Farbkonverter",
     "footerLegendConverter": "Legend-Konverter",
     "footerLanguoConverter": "Marken-Konverter",
-    "footerGuangnaReference": "Guangna Referenz Guide",
+    "footerGuangnaReference": "Referenz Guide",
     "footerSwatchCreator": "Farbkarten-Generator",
     "footerExamples": "Beispiele",
     "footerMysteryDecoder": "Mystery-Decoder",
@@ -91,7 +91,7 @@
     "taglineShort": "CreaBeaStudio",
     "contactUs": "Kontakt",
     "freeColoringPages": "GRATIS Ausmalbilder",
-    "guangnaReference": "Guangna Referenz Guide",
+    "guangnaReference": "Referenz Guide",
     "swatchCreator": "Farbkarten"
   },
   "faq": {
@@ -580,34 +580,56 @@
       "button": "Spendier mir einen Kaffee"
     }
   },
-  "GuangnaReference": {
-    "title": "Guangna Referenz Guide",
-    "subtitle": "Schlage nach, zu welchen Sets ein Marker gehört, oder sieh dir alle Marker an, die in einem bestimmten Set enthalten sind.",
-    "byCode": {
-      "heading": "🔍 Sets nach Markercode finden",
-      "description": "Gib einen Guangna-Code ein, um jedes Set zu sehen, das ihn enthält.",
-      "placeholder": "z. B. 605",
-      "button": "Sets finden",
-      "foundIn": "In {count} Sets gefunden:",
-      "notInAnySet": "Dieser Code ist in keinem der aufgelisteten Sets enthalten.",
-      "metallicNote": "✨ Metallic-Marker — die angezeigte Farbe ist ungefähr.",
-      "hgNote": "✨ HG = High-Gloss-Markerset."
+  "ReferenceGuide": {
+      "title": "Referenz Guide",
+      "subtitle": "Suche einen Stiftcode, sieh dir die Farben eines Sets an oder vergleiche zwei Sets. Für Guangna und Languo.",
+      "byCode": {
+        "heading": "Code suchen",
+        "description": "Gib einen Guangna- oder Languo-Code ein, um die Farbe zu sehen und in welchen Sets er enthalten ist.",
+        "placeholder": "z. B. 330, HG-A01 oder BR-702",
+        "button": "Suchen",
+        "metallicNote": "Dies ist ein Metallic-Stift.",
+        "glitterNote": "Dies ist ein Glitzerstift.",
+        "hgNote": "Dies ist ein High-Gloss-Stift.",
+        "foundIn": "Enthalten in {count, plural, one {# Set} other {# Sets}}:",
+        "notInAnySet": "Dieser Code ist in keinem Set enthalten."
+      },
+      "bySet": {
+        "heading": "Set ansehen",
+        "description": "Wähle eine Marke und ein Set, um alle Farben zu sehen.",
+        "noneSelected": "Set auswählen...",
+        "codeCount": "{count} Farben"
+      },
+      "compare": {
+        "heading": "Zwei Sets vergleichen",
+        "description": "Wähle eine Marke und zwei Sets dieser Marke und sieh, welche Farben nur in einem der beiden enthalten sind und welche beide gemeinsam haben, z. B. Guangna 168 gegen 360.",
+        "setA": "Set A",
+        "setB": "Set B",
+        "noneSelected": "Set auswählen...",
+        "sameSetWarning": "Du hast zweimal dasselbe Set gewählt. Wähle zwei verschiedene Sets zum Vergleichen.",
+        "totalColors": "{count} Farben",
+        "inBoth": "In beiden Sets: {count} Farben",
+        "identical": "Diese beiden Sets enthalten genau dieselben Farben.",
+        "subset": "{small} ist vollständig in {big} enthalten.",
+        "noOverlap": "Diese beiden Sets haben keine gemeinsamen Farben.",
+        "onlyIn": "Nur in {set} ({count})",
+        "bothHeading": "In beiden Sets ({count})",
+        "nothingHere": "Keine Farben."
+      },
+      "errors": {
+        "codeNotFound": "Code {code} wurde nicht gefunden."
+      },
+      "crossLink": {
+        "swatchText": "Möchtest du deine Stifte ordnen oder swatchen?",
+        "swatchLink": "Probiere den Swatch-Karten-Ersteller",
+        "brandText": "Suchst du ähnliche Farben zwischen Guangna und Languo?",
+        "brandLink": "Probiere den Marken-Konverter"
+      },
+      "donate": {
+        "text": "Ist dieser Leitfaden hilfreich für dich? Du kannst CreaBeaStudio mit einem Kaffee unterstützen.",
+        "button": "Spendiere mir einen Kaffee"
+      }
     },
-    "bySet": {
-      "heading": "📋 Marker nach Set finden",
-      "description": "Wähle ein Set aus, um alle darin enthaltenen Markercodes zu sehen.",
-      "noneSelected": "— Set auswählen —",
-      "codeCount": "{count} Marker in diesem Set:",
-      "metallicHeading": "✨ Metallic ({count})"
-    },
-    "errors": {
-      "codeNotFound": "\"{code}\" ist kein anerkannter Guangna-Code."
-    },
-    "donate": {
-      "text": "Wenn dir das Zeit gespart hat, freue ich mich immer über einen Kaffee ☕",
-      "button": "Spendier mir einen Kaffee"
-    }
-  },
   "cookieConsent": {
     "heading": "Cookies",
     "body": "Wir verwenden Cookies, um diese Website zu betreiben und, wenn du es erlaubst, um zu verstehen, wie Besucher sie nutzen. Essenzielle Cookies sind immer aktiv.",

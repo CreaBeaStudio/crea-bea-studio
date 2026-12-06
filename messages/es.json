@@ -63,7 +63,7 @@
     "footerMysteryDecoder": "Decodificador Mystery",
     "footerLegendConverter": "Conversor de leyenda",
     "footerLanguoConverter": "Conversor de Marcas",
-    "footerGuangnaReference": "Guía Guangna",
+    "footerGuangnaReference": "Guía de referencia",
     "footerSwatchCreator": "Generador de cartas de colores",
     "footerTips": "Consejos y trucos",
     "footerFaq": "Preguntas frecuentes",
@@ -91,7 +91,7 @@
     "contactUs": "Contáctanos",
     "freeColoringPages": "Páginas Gratis",
     "swatchCreator": "Cartas de colores",
-    "guangnaReference": "Guía Guangna",
+    "guangnaReference": "Guía de referencia",
     "helpCenter": "Centro de Ayuda"
   },
   "faq": {
@@ -581,31 +581,53 @@
       "button": "Invítame a un café"
     }
   },
-  "GuangnaReference": {
-    "title": "Guía Guangna",
-    "subtitle": "Busca a qué sets pertenece un rotulador, o mira todos los rotuladores incluidos en un set determinado.",
+  "ReferenceGuide": {
+    "title": "Guía de referencia",
+    "subtitle": "Busca el código de un rotulador, explora los colores de un set o compara dos sets. Para Guangna y Languo.",
     "byCode": {
-      "heading": "🔍 Buscar sets por código de rotulador",
-      "description": "Introduce un código Guangna para ver todos los sets que lo incluyen.",
-      "placeholder": "ej. 605",
-      "button": "Buscar sets",
-      "foundIn": "Encontrado en {count} sets:",
-      "notInAnySet": "Este código no forma parte de ningún set de la lista.",
-      "metallicNote": "✨ Rotulador metálico — el color mostrado es orientativo.",
-      "hgNote": "✨ HG = set de rotuladores High Gloss."
+      "heading": "Buscar un código",
+      "description": "Introduce un código de Guangna o Languo para ver su color y en qué sets está incluido.",
+      "placeholder": "p. ej. 330, HG-A01 o BR-702",
+      "button": "Buscar",
+      "metallicNote": "Este es un rotulador metálico.",
+      "glitterNote": "Este es un bolígrafo con purpurina.",
+      "hgNote": "Este es un rotulador High Gloss.",
+      "foundIn": "Incluido en {count, plural, one {# set} other {# sets}}:",
+      "notInAnySet": "Este código no está en ningún set."
     },
     "bySet": {
-      "heading": "📋 Buscar rotuladores por set",
-      "description": "Elige un set para ver todos los códigos de rotuladores que incluye.",
-      "noneSelected": "— Selecciona un set —",
-      "codeCount": "{count} rotuladores en este set:",
-      "metallicHeading": "✨ Metálicos ({count})"
+      "heading": "Explorar un set",
+      "description": "Elige una marca y un set para ver todos sus colores.",
+      "noneSelected": "Elige un set...",
+      "codeCount": "{count} colores"
+    },
+    "compare": {
+      "heading": "Comparar dos sets",
+      "description": "Elige una marca y dos sets de esa marca para ver qué colores están solo en uno de ellos y cuáles comparten, por ejemplo Guangna 168 frente a 360.",
+      "setA": "Set A",
+      "setB": "Set B",
+      "noneSelected": "Elige un set...",
+      "sameSetWarning": "Has elegido el mismo set dos veces. Elige dos sets distintos para comparar.",
+      "totalColors": "{count} colores",
+      "inBoth": "En ambos sets: {count} colores",
+      "identical": "Estos dos sets contienen exactamente los mismos colores.",
+      "subset": "{small} está incluido por completo en {big}.",
+      "noOverlap": "Estos dos sets no tienen ningún color en común.",
+      "onlyIn": "Solo en {set} ({count})",
+      "bothHeading": "En ambos sets ({count})",
+      "nothingHere": "Sin colores."
     },
     "errors": {
-      "codeNotFound": "\"{code}\" no es un código Guangna reconocido."
+      "codeNotFound": "No se encontró el código {code}."
+    },
+    "crossLink": {
+      "swatchText": "¿Quieres organizar o hacer muestras de tus rotuladores?",
+      "swatchLink": "Prueba el Creador de tarjetas de muestras",
+      "brandText": "¿Buscas colores parecidos entre Guangna y Languo?",
+      "brandLink": "Prueba el Conversor de marcas"
     },
     "donate": {
-      "text": "Si esto te ha ahorrado tiempo, un café siempre se agradece ☕",
+      "text": "¿Te resulta útil esta guía? Puedes apoyar a CreaBeaStudio con un café.",
       "button": "Invítame a un café"
     }
   },

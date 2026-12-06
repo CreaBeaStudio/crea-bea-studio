@@ -1,31 +1,12 @@
 #!/usr/bin/env node
-// Save this file as scripts/check-i18n.js (or wherever your other
-// scripts live) and run it with: node scripts/check-i18n.js
-//
-// Compares every other locale file in your messages folder against
-// en.json (treated as the source of truth for which keys should
-// exist) and reports:
-//   - MISSING keys: present in en.json, absent from the other locale
-//     (falls back to English or shows a raw key at runtime, depending
-//     on your next-intl config -- either way, worth knowing about)
-//   - ORPHANED keys: present in the other locale, absent from en.json
-//     (dead weight from an old English structure that's since changed
-//     -- safe to delete, nothing references them anymore)
-//   - IDENTICAL keys: same string value in both files, which is
-//     usually fine (brand names, "FAQ", "PDF", proper nouns) but
-//     worth a quick human glance since it can also mean "never
-//     actually translated, just copy-pasted"
-//
-// Adjust MESSAGES_DIR and LOCALES below to match your actual project
-// layout -- these are guesses based on standard next-intl conventions
-// (messages/<locale>.json), not confirmed against your repo structure.
+// Save this file as scripts/check-i18n.js and run with: node scripts/check-i18n.js
 
 const fs = require("fs");
 const path = require("path");
 
-const MESSAGES_DIR = path.join(__dirname, "./messages/en.json", "messages");
+// Points to the messages directory at your project root
+const MESSAGES_DIR = path.join(__dirname, "../messages");
 const SOURCE_LOCALE = "en";
-const LOCALES = ["de", "nl", "es", "fr", "it"]; // adjust to your actual locale list
 
 function flatten(obj, prefix = "") {
   const out = {};
@@ -45,6 +26,26 @@ function loadFlat(locale) {
   const raw = fs.readFileSync(filePath, "utf-8");
   return flatten(JSON.parse(raw));
 }
+
+// 1. Ensure messages directory exists
+if (!fs.existsSync(MESSAGES_DIR)) {
+  console.error(`❌ Messages directory not found at: ${MESSAGES_DIR}`);
+  process.exit(1);
+}
+
+// 2. Automatically discover target locales by scanning the folder
+const allFiles = fs.readdirSync(MESSAGES_DIR);
+const LOCALES = allFiles
+  .filter((file) => file.endsWith(".json"))
+  .map((file) => path.basename(file, ".json"))
+  .filter((locale) => locale !== SOURCE_LOCALE); // Exclude en.json
+
+if (LOCALES.length === 0) {
+  console.log(`ℹ️ No target locale files found to compare against ${SOURCE_LOCALE}.json.`);
+  process.exit(0);
+}
+
+console.log(`🔍 Detected locales to check against ${SOURCE_LOCALE}.json: [ ${LOCALES.join(", ")} ]`);
 
 const enFlat = loadFlat(SOURCE_LOCALE);
 const enKeys = new Set(Object.keys(enFlat));

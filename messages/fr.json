@@ -63,7 +63,7 @@
     "footerLegendConverter": "Convertisseur de Nuancier",
     "footerLanguoConverter": "Convertisseur de Marques",
     "footerMysteryDecoder": "Décodeur Mystère",
-    "footerGuangnaReference": "Nuancier Guangna",
+    "footerGuangnaReference": "Guide de référence",
     "footerExamples": "Exemples",
     "footerTips": "Astuces & Conseils",
     "footerFaq": "FAQ",
@@ -92,7 +92,7 @@
     "taglineShort": "CreaBeaStudio",
     "contactUs": "Contactez-nous",
     "freeColoringPages": "Coloriages Gratuits",
-    "guangnaReference": "Nuancier Guangna"
+    "guangnaReference": "Guide de référence"
   },
   "faq": {
     "title": "Questions fréquentes",
@@ -580,34 +580,56 @@
       "button": "Offrez-moi un café"
     }
 },
-"GuangnaReference": {
-    "title": "Nuancier Guangna",
-    "subtitle": "Cherche à quels sets appartient un feutre, ou découvre tous les feutres inclus dans un set donné.",
-    "byCode": {
-  "heading": "🔍 Trouver des sets par code de feutre",
-  "description": "Saisis un code Guangna pour voir tous les sets qui le contiennent.",
-  "placeholder": "ex. 605",
-  "button": "Trouver les sets",
-  "foundIn": "Trouvé dans {count} sets :",
-  "notInAnySet": "Ce code ne fait partie d'aucun set répertorié.",
-  "metallicNote": "✨ Feutre métallisé — la couleur affichée est indicative.",
-  "hgNote": "✨ HG = set High Gloss."
+"ReferenceGuide": {
+  "title": "Guide de référence",
+  "subtitle": "Recherchez le code d'un feutre, parcourez les couleurs d'un set ou comparez deux sets. Pour Guangna et Languo.",
+  "byCode": {
+    "heading": "Rechercher un code",
+    "description": "Saisissez un code Guangna ou Languo pour voir sa couleur et dans quels sets il se trouve.",
+    "placeholder": "p. ex. 330, HG-A01 ou BR-702",
+    "button": "Rechercher",
+    "metallicNote": "Il s'agit d'un feutre métallique.",
+    "glitterNote": "Il s'agit d'un stylo à paillettes.",
+    "hgNote": "Il s'agit d'un feutre High Gloss.",
+    "foundIn": "Présent dans {count, plural, one {# set} other {# sets}} :",
+    "notInAnySet": "Ce code ne figure dans aucun set."
+  },
+  "bySet": {
+    "heading": "Parcourir un set",
+    "description": "Choisissez une marque et un set pour voir toutes ses couleurs.",
+    "noneSelected": "Choisir un set...",
+    "codeCount": "{count} couleurs"
+  },
+  "compare": {
+    "heading": "Comparer deux sets",
+    "description": "Choisissez une marque et deux sets de cette marque pour voir quelles couleurs ne se trouvent que dans l'un des deux et lesquelles ils partagent, par exemple Guangna 168 contre 360.",
+    "setA": "Set A",
+    "setB": "Set B",
+    "noneSelected": "Choisir un set...",
+    "sameSetWarning": "Vous avez choisi deux fois le même set. Choisissez deux sets différents à comparer.",
+    "totalColors": "{count} couleurs",
+    "inBoth": "Dans les deux sets : {count} couleurs",
+    "identical": "Ces deux sets contiennent exactement les mêmes couleurs.",
+    "subset": "{small} est entièrement inclus dans {big}.",
+    "noOverlap": "Ces deux sets n'ont aucune couleur en commun.",
+    "onlyIn": "Uniquement dans {set} ({count})",
+    "bothHeading": "Dans les deux sets ({count})",
+    "nothingHere": "Aucune couleur."
+  },
+  "errors": {
+    "codeNotFound": "Le code {code} est introuvable."
+  },
+  "crossLink": {
+    "swatchText": "Envie d'organiser ou de tester vos feutres ?",
+    "swatchLink": "Essayez le Créateur de cartes d'échantillons",
+    "brandText": "Vous cherchez des couleurs proches entre Guangna et Languo ?",
+    "brandLink": "Essayez le Convertisseur de marques"
+  },
+  "donate": {
+    "text": "Ce guide vous est utile ? Vous pouvez soutenir CreaBeaStudio avec un café.",
+    "button": "Offrez-moi un café"
+  }
 },
-"bySet": {
-  "heading": "📋 Trouver des feutres par set",
-  "description": "Choisis un set pour voir tous les codes de feutres qu'il contient.",
-  "noneSelected": "— Sélectionner un set —",
-  "codeCount": "{count} feutres dans ce set :",
-  "metallicHeading": "✨ Métallisé ({count})"
-},
-    "errors": {
-      "codeNotFound": "\"{code}\" n'est pas un code Guangna reconnu."
-    },
-    "donate": {
-      "text": "Si cela t'a fait gagner du temps, un petit café est toujours apprécié ☕",
-      "button": "M'offrir un café"
-    }
-    },
     "cookieConsent": {
   "heading": "Cookies",
   "body": "Nous utilisons des cookies pour faire fonctionner ce site et, si tu l'acceptes, pour comprendre comment les visiteurs l'utilisent. Les cookies essentiels sont toujours activés.",

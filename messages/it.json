@@ -63,7 +63,7 @@
     "footerMysteryDecoder": "Decodificatore Mystery",
     "footerLegendConverter": "Convertitore di legenda",
     "footerLanguoConverter": "Convertitore di Marchi",
-    "footerGuangnaReference": "Guida Guangna",
+    "footerGuangnaReference": "Guida di riferimento",
     "footerSwatchCreator": "Generatore di cartelle colori",
     "footerTips": "Consigli & Trucchi",
     "footerFaq": "FAQ",
@@ -91,7 +91,7 @@
     "taglineShort": "CreaBeaStudio",
     "contactUs": "Contattaci",
     "freeColoringPages": "Disegni Gratis",
-    "guangnaReference": "Guida Guangna",
+    "guangnaReference": "Guida di riferimento",
     "helpCenter": "Centro Assistenza"
   },
   "faq": {
@@ -580,32 +580,54 @@
       "button": "Offrimi un caffè"
     }
   },
-  "GuangnaReference": {
-    "title": "Guida Guangna",
-    "subtitle": "Scopri a quali set appartiene un pennarello, oppure vedi tutti i pennarelli inclusi in un determinato set.",
-    "byCode": {
-      "heading": "🔍 Trova i set dal codice del pennarello",
-      "description": "Inserisci un codice Guangna per vedere tutti i set che lo includono.",
-      "placeholder": "es. 605",
-      "button": "Trova i set",
-      "foundIn": "Trovato in {count} set:",
-      "notInAnySet": "Questo codice non fa parte di nessun set in elenco.",
-      "metallicNote": "✨ Pennarello metallizzato — il colore mostrato è indicativo.",
-      "hgNote": "✨ HG = set di pennarelli High Gloss."
-    },
-    "bySet": {
-      "heading": "📋 Trova i pennarelli per set",
-      "description": "Scegli un set per vedere tutti i codici dei pennarelli inclusi.",
-      "noneSelected": "— Seleziona un set —",
-      "codeCount": "{count} pennarelli in questo set:",
-      "metallicHeading": "✨ Metallizzati ({count})"
-    },
-    "errors": {
-      "codeNotFound": "\"{code}\" non è un codice Guangna riconosciuto."
-    },
-    "donate": {
-      "text": "Se questo strumento ti ha fatto risparmiare tempo, un caffè è sempre gradito ☕",
-      "button": "Offrimi un caffè"
+  "ReferenceGuide": {
+      "title": "Guida di riferimento",
+      "subtitle": "Cerca il codice di un pennarello, sfoglia i colori di un set o confronta due set. Per Guangna e Languo.",
+      "byCode": {
+        "heading": "Cerca un codice",
+        "description": "Inserisci un codice Guangna o Languo per vedere il colore e in quali set è incluso.",
+        "placeholder": "es. 330, HG-A01 o BR-702",
+        "button": "Cerca",
+        "metallicNote": "Questo è un pennarello metallico.",
+        "glitterNote": "Questa è una penna glitter.",
+        "hgNote": "Questo è un pennarello High Gloss.",
+        "foundIn": "Presente in {count, plural, one {# set} other {# set}}:",
+        "notInAnySet": "Questo codice non fa parte di nessun set."
+      },
+      "bySet": {
+        "heading": "Sfoglia un set",
+        "description": "Scegli una marca e un set per vedere tutti i suoi colori.",
+        "noneSelected": "Scegli un set...",
+        "codeCount": "{count} colori"
+      },
+      "compare": {
+        "heading": "Confronta due set",
+        "description": "Scegli una marca e due set di quella marca per vedere quali colori sono presenti solo in uno dei due e quali hanno in comune, ad esempio Guangna 168 contro 360.",
+        "setA": "Set A",
+        "setB": "Set B",
+        "noneSelected": "Scegli un set...",
+        "sameSetWarning": "Hai scelto due volte lo stesso set. Scegli due set diversi da confrontare.",
+        "totalColors": "{count} colori",
+        "inBoth": "In entrambi i set: {count} colori",
+        "identical": "Questi due set contengono esattamente gli stessi colori.",
+        "subset": "{small} è interamente incluso in {big}.",
+        "noOverlap": "Questi due set non hanno nessun colore in comune.",
+        "onlyIn": "Solo in {set} ({count})",
+        "bothHeading": "In entrambi i set ({count})",
+        "nothingHere": "Nessun colore."
+      },
+      "errors": {
+        "codeNotFound": "Il codice {code} non è stato trovato."
+      },
+      "crossLink": {
+        "swatchText": "Vuoi organizzare o testare i tuoi pennarelli?",
+        "swatchLink": "Prova il Creatore di schede campione",
+        "brandText": "Cerchi colori simili tra Guangna e Languo?",
+        "brandLink": "Prova il Convertitore di marche"
+      },
+      "donate": {
+        "text": "Questa guida ti è utile? Puoi sostenere CreaBeaStudio con un caffè.",
+        "button": "Offrimi un caffè"
     }
   },
   "cookieConsent": {

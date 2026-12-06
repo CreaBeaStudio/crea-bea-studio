@@ -2,71 +2,70 @@
 //
 // v3 rebuild (2026-08-13): REPLACED the v2 mini-cell-grid layout with an
 // exact port of her existing book_to_guangna_v2.py tool's write_pdf()
-// layout, per her explicit request not to invent a new one. This is a
-// different structure than v2, not a tweak:
+// layout, per her explicit request not to invent a new one. One BOOK ROW
+// ("Line") = two full-width horizontal BANDS -- a band of original-color
+// swatches (label drawn INSIDE each swatch, centered, contrast text color)
+// directly above a band of matched-marker swatches (matched code drawn
+// BELOW each swatch). Row number sits once in a left-margin gutter. Cell
+// WIDTH shrinks to fit however many codes are in that row (content_w /
+// n_cells, clamped 7-26pt); cell HEIGHT is always a fixed 20pt. Rows with
+// more than 30 codes wrap onto AS MANY stacked half-rows as needed to keep
+// every line at 30 codes or fewer.
 //
-//   v2 (previous): one small cell per code, original+matched swatch
-//   STACKED inside that one cell, label above, code below.
-//
-//   v3 (this file): one BOOK ROW ("Line") = two full-width horizontal
-//   BANDS -- a band of original-color swatches (label drawn INSIDE each
-//   swatch, centered, contrast text color) directly above a band of
-//   matched-marker swatches (matched code drawn BELOW each swatch). Row
-//   number sits once in a left-margin gutter. Cell WIDTH shrinks to fit
-//   however many codes are in that row (content_w / n_cells, clamped
-//   7-26pt); cell HEIGHT is always a fixed 20pt, matching what the real
-//   printed nuanciers do. Rows with more than 30 codes wrap onto AS MANY
-//   stacked half-rows as needed to keep every line at 30 codes or fewer
-//   (not just two halves -- fixed 2026-08-15 after finding real rows
-//   with up to 77 codes in her data, which a fixed two-way split would
-//   still have overflowed).
-//
-// PAGE ORIENTATION (corrected 2026-08-15): portrait, matching her real
-// book_to_guangna_v2.py reference output -- an earlier guess at
-// landscape (before she could confirm against the actual tool) was
-// wrong and has been reverted.
+// PAGE ORIENTATION: portrait, matching her real book_to_guangna_v2.py
+// reference output.
 //
 // All geometry constants below (MARGIN, GAP, CELL_H, MIN_W, MAX_W,
 // WRAP_THRESHOLD, page sizes) are copied 1:1 from book_to_guangna_v2.py's
-// own constants, in the same unit (pt) -- this file uses jsPDF's "pt"
-// unit specifically so no mm<->pt conversion can drift the two layouts
-// apart. Do not "simplify" these back to mm without re-deriving the
-// conversion against the Python values.
+// own constants, in the same unit (pt). Do not "simplify" these back to mm.
 //
-// FONT FIX (2026-08-13): the v2 known issue -- special symbol labels
-// (Ø=Ü, Œ, ž, etc.) rendering as mojibake -- is fixed here the same way
-// the Python tool solves it: a font-fallback chain (DejaVu -> FreeSans ->
-// unifont) picks whichever font actually has the glyph for each label.
-// See lib/mysteryDecoderFonts.ts for the (subset, ~62KB total) embedded
-// fonts and the coverage-based selection logic. Because font embedding
-// requires an async fetch, buildMysteryDecoderDoc() and its two
-// convenience wrappers are now ASYNC (return Promise<jsPDF>) -- this is
-// an API change from v2's synchronous versions; every call site needs an
-// `await` added.
+// FONT FIX: special symbol labels render through a font-fallback chain
+// (DejaVu -> FreeSans -> unifont -> MDSymbols) that picks whichever font
+// actually has the glyph for each label. See lib/mysteryDecoderFonts.ts.
+// buildMysteryDecoderDoc() and its two wrappers are ASYNC.
 //
-// SIMPLIFICATION vs. the Python version: book_to_guangna_v2.py also
-// shrinks an oversized glyph based on its actual ascender/descender
-// height (relevant only for a handful of visually-tall unifont/CJK
-// glyphs). jsPDF doesn't expose per-glyph vertical metrics as directly as
-// PyMuPDF's fitz.Font does, so this file only does the WIDTH-based
-// shrink-to-fit (the change that's visible on the vast majority of
-// cells). If a specific tall glyph is later found to visually overflow
-// its cell in a real render test, that's the one piece worth revisiting.
+// UPDATED 2026-12-04 (e): letters typed with separate combining marks are joined into
+// one precomposed character before drawing (needed for e.g. o with tilde and acute).
 //
-// NOT YET PORTED from the Python script (out of scope for this pass --
-// flag if any of these turn out to be wanted for the Custom feature):
-//   - symbol_crops (real cropped artwork images from a source PDF instead
-//     of a text glyph) -- N/A here since Custom mode's book data comes
-//     from her corrected Numbers/xlsx match data, not a source PDF
-//   - the EXT01/EXT02 placeholder-symbol system and its overrides
-//     workflow -- that's an authoring-time concern for HER building the
-//     book JSON, not a customer-facing generation-time concern
+// UPDATED 2026-12-04 (d): the second header line (setLabel, now with brand names)
+// shrinks to fit the page width instead of running off the edge.
+//
+// UPDATED 2026-12-04 (b): added substitutions for the 4 symbols of the Tres Grands Vol 2
+// book that no font covered (double-struck 2, bold script S, parenthesized S). The theta symbol U+03F4 is
+// no longer substituted: it is now in the DejaVu subset and prints as itself.
+//
+// UPDATED 2026-12-04: drawCenteredText() can no longer crash the whole PDF.
+// Uncovered symbols print as a box and are logged once to the browser console.
+//
+// UPDATED 2026-12-03 (Symbol_Overview check):
+//   - U+1D4AE (script S) and U+1D730 (bold italic Upsilon) can't be drawn
+//     by jsPDF (they are above U+FFFF), so they now map to hand-drawn
+//     glyphs in the MDSymbols font (U+E002 / U+E003) that look like the
+//     book's real symbols, instead of a plain S / Y look-alike.
+//   - The invisible "emoji style" markers (U+FE0F / U+FE0E) that sit
+//     inside the club and male-sign cells are now stripped, so those two
+//     symbols print as plain text-style glyphs with correct centering.
+//   - Leading/trailing spaces in a label are trimmed so the symbol is
+//     centered in its cell.
+//
+// SIMPLIFICATION vs. the Python version: only the WIDTH-based shrink-to-fit
+// is done (no ascender/descender-based shrink for visually-tall glyphs).
+//
+// NOT YET PORTED from the Python script: symbol_crops (cropped artwork
+// images) and the EXT01/EXT02 placeholder-symbol system -- both are
+// authoring-time concerns, not customer-facing generation concerns.
 //
 // Save as lib/mysteryDecoderPdf.ts (crea-bea-studio).
 
 import jsPDF from "jspdf";
 import type { DecoderMatch } from "./mysteryDecoderMatch";
-import { registerDecoderFonts, pickFontForText } from "./mysteryDecoderFonts";
+import {
+  registerDecoderFonts,
+  pickFontForText,
+  isCharCoveredBy,
+  isCharCoveredByAnyFont,
+  type FontAlias,
+} from "./mysteryDecoderFonts";
 
 export type PaperSize = "a4" | "letter" | "safe";
 
@@ -108,37 +107,47 @@ function clamp(min: number, max: number, v: number): number {
   return Math.max(min, Math.min(max, v));
 }
 
-// SUBSTITUTIONS for a small, known set of Unicode SUPPLEMENTARY-PLANE
-// characters (codepoint > U+FFFF, requiring a UTF-16 surrogate pair --
-// e.g. the Mathematical Alphanumeric Symbols block) that jsPDF's text
-// rendering pipeline cannot display AT ALL, even when the embedded font
-// genuinely contains the glyph (confirmed via a real render test
-// 2026-08-16: these render as a totally blank cell, not even a
-// missing-glyph box -- a jsPDF library limitation around surrogate
-// pairs, not a font-coverage gap; corroborated by an identical
-// documented issue in the react-pdf library for the same Unicode block:
-// "mathematical italic characters... represented as surrogate pairs...
-// rendering would break"). Rather than leave these cells blank, they're
-// mapped here to their plain (non-styled) equivalent, which IS fully
-// supported -- same spirit as the disclaimer already printed on every
-// PDF ("where exact reproduction was not possible, we mimicked them as
-// best we could"). If a NEW supplementary-plane character is found
-// missing in the future, add its substitution here rather than trying
-// to "fix" jsPDF itself.
+// SUBSTITUTIONS for Unicode SUPPLEMENTARY-PLANE characters (codepoint >
+// U+FFFF, requiring a UTF-16 surrogate pair -- e.g. the Mathematical
+// Alphanumeric Symbols block) that jsPDF cannot display AT ALL, even when
+// the embedded font contains the glyph (they render as a totally blank
+// cell -- a jsPDF limitation around surrogate pairs, not a font gap).
+// Each one is mapped to something jsPDF CAN draw: either a plain
+// look-alike, or a hand-drawn glyph from the MDSymbols font (private-use
+// codepoints U+E000-U+E003, see mysteryDecoderFonts.ts). If a NEW
+// supplementary-plane character is found blank in the future, add its
+// substitution here.
 const SUPPLEMENTARY_PLANE_SUBSTITUTIONS: Record<string, string> = {
   "\u{1D6BA}": "\u03A3", // MATHEMATICAL BOLD CAPITAL SIGMA -> Σ (plain Greek Sigma)
   "\u{1D6D7}": "\u03C6", // MATHEMATICAL BOLD SMALL PHI -> φ (plain Greek phi)
   "\u{1D54B}": "T",      // MATHEMATICAL DOUBLE-STRUCK CAPITAL T -> plain ASCII T
   "\u{1D767}": "\u03D1", // MATHEMATICAL SANS-SERIF BOLD CAPITAL THETA SYMBOL -> ϑ (plain Greek theta symbol)
   "\u{1D76D}": "\u03A8", // MATHEMATICAL SANS-SERIF BOLD CAPITAL PSI -> Ψ (plain Greek capital Psi)
+  "\u{1D4AE}": "\uE002", // MATHEMATICAL SCRIPT CAPITAL S -> hand-drawn script S with bar (MDSymbols)
+  "\u{1D730}": "\uE003", // MATHEMATICAL BOLD ITALIC CAPITAL UPSILON -> hand-drawn Y/T symbol (MDSymbols)
+  // ADDED 2026-12-04 (Tres Grands Vol 2 book):
+  "\u{1D7DA}": "\uE010", // MATHEMATICAL DOUBLE-STRUCK DIGIT TWO -> the real glyph, copied into the DejaVu subset
+  "\u{1D4E2}": "\uE011", // MATHEMATICAL BOLD SCRIPT CAPITAL S -> the real glyph, copied into the DejaVu subset
+  "\u{1F122}": "S",      // PARENTHESIZED LATIN CAPITAL LETTER S -> plain S (no look-alike glyph yet)
 };
+
+// Invisible "variation selector" characters that Numbers/Excel attach to
+// some symbols (the club and male-sign cells) to pick emoji vs. text style.
+// A PDF can only draw the plain text-style glyph, and the marker itself
+// would show up as a box or throw off the centering, so it is removed.
+const INVISIBLE_MARKERS = /[\uFE0E\uFE0F\u200B-\u200D\u2060\uFEFF]/g;
 
 function normalizeLabelForRender(text: string): string {
   let out = "";
-  for (const ch of Array.from(text)) {
+  // A letter typed as base letter + separate combining marks (e.g. o + ~ + acute)
+  // is joined into the single precomposed character the font has a glyph for.
+  const composed = text
+    .replace(INVISIBLE_MARKERS, "")
+    .replace(/\p{L}\p{M}+/gu, (m) => m.normalize("NFC"));
+  for (const ch of Array.from(composed)) {
     out += SUPPLEMENTARY_PLANE_SUBSTITUTIONS[ch] ?? ch;
   }
-  return out;
+  return out.trim();
 }
 
 function textColorForBg(rgb: [number, number, number]): [number, number, number] {
@@ -159,9 +168,44 @@ function cellWidthForRow(nCells: number, pageW: number): number {
   return clamp(MIN_W, MAX_W, raw);
 }
 
+// Characters already reported to the console (so a book with 500 copies of
+// the same missing symbol only logs it once).
+const warnedUncovered = new Set<number>();
+
+/** Replaces every character the chosen font has no glyph for with a visible
+ * box (□), and logs it ONCE to the browser console so we can see exactly
+ * which symbol needs adding to the font subsets. Without this, jsPDF can
+ * crash ("Cannot read properties of undefined (reading 'widths')") instead
+ * of printing a missing-glyph box. */
+function makeRenderSafe(text: string, alias: FontAlias): string {
+  let out = "";
+  for (const ch of Array.from(text)) {
+    if (isCharCoveredBy(alias, ch)) {
+      out += ch;
+      continue;
+    }
+    out += "\u25A1"; // □ (is in the DejaVu subset)
+    const cp = ch.codePointAt(0)!;
+    if (!warnedUncovered.has(cp)) {
+      warnedUncovered.add(cp);
+      const hex = "U+" + cp.toString(16).toUpperCase().padStart(4, "0");
+      const reason = isCharCoveredByAnyFont(ch)
+        ? "is only in a different font than the rest of its label"
+        : "is not in any of the 4 fonts";
+      console.warn(`[MysteryDecoder] Symbol ${hex} "${ch}" (label "${text}") ${reason} -- printed as a box.`);
+    }
+  }
+  return out;
+}
+
 /** Centers `text` in a cell, auto-shrinking to fit the cell width, using
- * whichever embedded font (DejaVu/FreeSans/unifont) actually covers every
- * character -- mirrors book_to_guangna_v2.py's _center_text + _font_for_text. */
+ * whichever embedded font (DejaVu/FreeSans/unifont/MDSymbols) actually
+ * covers every character -- mirrors book_to_guangna_v2.py's _center_text
+ * + _font_for_text.
+ *
+ * HARDENED 2026-12-04: never throws. Uncovered characters become a box, and
+ * if jsPDF still fails to measure the text, a plain-ASCII Helvetica fallback
+ * is drawn instead of aborting the whole PDF. */
 function drawCenteredText(
   doc: jsPDF,
   text: string,
@@ -171,24 +215,38 @@ function drawCenteredText(
   fontSize: number,
   color: [number, number, number]
 ) {
-  const alias = pickFontForText(text);
-  doc.setFont(alias, "normal");
-  let size = fontSize;
-  let w = doc.getTextWidth(text) * size; // jsPDF getTextWidth is in doc units at current font size=1... see note below
-  // jsPDF's getTextWidth() uses the CURRENTLY SET font size, not a
-  // per-unit multiplier -- set size first, then measure, then rescale if
-  // needed (single-shot, same as the Python version's one-shot rescale).
-  doc.setFontSize(size);
-  w = doc.getTextWidth(text);
-  const maxW = cellW - 1;
-  if (w > maxW && maxW > 0) {
-    size = size * (maxW / w);
+  const raw = String(text ?? "").trim();
+  if (!raw) return;
+
+  const draw = (fontName: string, str: string) => {
+    doc.setFont(fontName, "normal");
+    let size = fontSize;
+    // jsPDF's getTextWidth() uses the CURRENTLY SET font size -- set size
+    // first, then measure, then rescale if needed (single-shot).
     doc.setFontSize(size);
-    w = doc.getTextWidth(text);
+    let w = doc.getTextWidth(str);
+    const maxW = cellW - 1;
+    if (w > maxW && maxW > 0) {
+      size = size * (maxW / w);
+      doc.setFontSize(size);
+      w = doc.getTextWidth(str);
+    }
+    const x = cellX + (cellW - w) / 2;
+    doc.setTextColor(...color);
+    doc.text(str, x, baselineY);
+  };
+
+  const alias = pickFontForText(raw);
+  try {
+    draw(alias, makeRenderSafe(raw, alias));
+  } catch (err) {
+    console.warn(`[MysteryDecoder] Could not draw label "${raw}" with font ${alias}; using plain fallback.`, err);
+    try {
+      draw("helvetica", raw.replace(/[^\x20-\x7E]/g, "?"));
+    } catch {
+      /* give up on this one cell, but keep generating the rest of the PDF */
+    }
   }
-  const x = cellX + (cellW - w) / 2;
-  doc.setTextColor(...color);
-  doc.text(text, x, baselineY);
 }
 
 interface RowCell {
@@ -230,14 +288,9 @@ export async function buildMysteryDecoderDoc(
   const [configW, configH] = PAGE_SIZES[paperSize];
 
   const doc = new jsPDF({ unit: "pt", format: [configW, configH], orientation: "portrait" });
-  // CORRECTED 2026-08-15 (she confirmed against her real reference tool's
-  // actual output): book_to_guangna_v2.py's pages are PORTRAIT, not
-  // landscape -- the earlier v3 guess (landscape) was wrong. Page
-  // dimensions are used as given, no swap. Still reading the real
-  // post-construction size back from the doc itself (not trusting
-  // PAGE_SIZES' own order) as defensive practice -- costs nothing and
-  // protects against jsPDF's swap behavior on any future orientation
-  // change.
+  // Read the real post-construction size back from the doc itself (not
+  // trusting PAGE_SIZES' own order) as defensive practice against jsPDF's
+  // orientation-swap behavior.
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
 
@@ -252,7 +305,16 @@ export async function buildMysteryDecoderDoc(
     doc.text(`Color Codes ${opts.bookTitle}`, MARGIN, MARGIN + 12);
     if (opts.setLabel) {
       doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
+      // Shrink-to-fit: a long label (several sets + both brand names) must
+      // not run off the page. 11pt normally, down to 6pt at the smallest.
+      let labelSize = 11;
+      doc.setFontSize(labelSize);
+      const labelMaxW = pageW - 2 * MARGIN;
+      const labelW = doc.getTextWidth(opts.setLabel);
+      if (labelW > labelMaxW) {
+        labelSize = Math.max(6, labelSize * (labelMaxW / labelW));
+        doc.setFontSize(labelSize);
+      }
       doc.setTextColor(51, 51, 51);
       doc.text(opts.setLabel, MARGIN, MARGIN + 28);
     }
@@ -301,12 +363,8 @@ export async function buildMysteryDecoderDoc(
 
   for (const row of rows) {
     const nCells = row.cells.length;
-    // FIXED 2026-08-15: was splitting an oversized row into exactly TWO
-    // halves regardless of size -- fine up to 60 cells (30/30), but a
-    // real row with e.g. 77 cells (confirmed present in her
-    // tres-grands-classiques data) would still put 39 cells on each
-    // half-line, well over the intended 30-per-line cap. Generalized to
-    // chunk into as many lines as needed, each capped at WRAP_THRESHOLD.
+    // Chunk an oversized row into as many lines as needed, each capped at
+    // WRAP_THRESHOLD (real rows with up to 77 codes exist in her data).
     let lines: RowCell[][];
     if (nCells > WRAP_THRESHOLD) {
       const numLines = Math.ceil(nCells / WRAP_THRESHOLD);
@@ -338,13 +396,10 @@ export async function buildMysteryDecoderDoc(
   }
 
   if (opts.previewFirstPageOnly) {
-    // Free preview = the ENTIRE first page (however many rows actually
-    // fit, following the real pagination that already happened above),
-    // not an arbitrary line count -- per her explicit correction
-    // 2026-08-15 (the earlier "first N lines" approach didn't reflect
-    // what "free preview" was supposed to mean). Delete every page
-    // after the first, from the end backwards (deleting from the front
-    // would shift remaining page indices under you).
+    // Free preview = the ENTIRE first page (however many rows actually fit,
+    // following the real pagination above). Delete every page after the
+    // first, from the end backwards (deleting from the front would shift
+    // remaining page indices).
     const totalBuiltPages = doc.getNumberOfPages();
     for (let p = totalBuiltPages; p > 1; p--) {
       doc.deletePage(p);

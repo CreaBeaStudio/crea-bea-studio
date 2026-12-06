@@ -61,7 +61,7 @@
     "footerConverter": "Kleurenconverter",
     "footerLegendConverter": "Legenda Converter",
     "footerLanguoConverter": "Brand Converter",
-    "footerGuangnaReference": "Guangna Referentie Guide",
+    "footerGuangnaReference": "Referentie Guide",
     "footerMysteryDecoder": "Mystery Decoder",
     "footerSwatchCreator": "Kleurkaart Maker",
     "footerExamples": "Voorbeelden",
@@ -93,7 +93,7 @@
     "taglineShort": "CreaBeaStudio",
     "contactUs": "Contact",
     "freeColoringPages": "Gratis Kleurplaten",
-    "guangnaReference": "Guangna Referentie Guide"
+    "guangnaReference": "Referentie Guide"
   },
   "faq": {
     "title": "Veelgestelde Vragen",
@@ -581,33 +581,55 @@
       "button": "Trakteer me op koffie"
     }
   },
-  "GuangnaReference": {
-    "title": "Guangna Referentiegids",
-    "subtitle": "Kijk in welke sets een bepaalde marker zit, of bekijk alle markers in een specifieke set.",
-    "byCode": {
-      "heading": "🔍 Vind sets op marker code",
-      "description": "Voer een Guangna-code in om elke set te zien die deze bevat.",
-      "placeholder": "bijv. 605",
-      "button": "Vind sets",
-      "foundIn": "Gevonden in {count} sets:",
-      "notInAnySet": "Deze code maakt geen deel uit van een van de vermelde sets.",
-      "metallicNote": "✨ Metallic marker — kleur is een indicatie.",
-      "hgNote": "✨ HG = High Gloss marker set."
-    },
-    "bySet": {
-      "heading": "📋 Zoek markers in een set",
-      "description": "Kies een set om alle codes te zien die deze bevat.",
-      "noneSelected": "— Selecteer een set —",
-      "codeCount": "{count} markers in deze set:",
-      "metallicHeading": "✨ Metallic ({count})"
-    },
-    "errors": {
-      "codeNotFound": "\"{code}\" is geen herkende Guangna-code."
-    },
-    "donate": {
-      "text": "Als dit je tijd heeft bespaard, wordt een kopje koffie altijd gewaardeerd ☕",
-      "button": "Trakteer me op een kop koffie"
-    }
+  "ReferenceGuide": {
+      "title": "Referentiegids",
+      "subtitle": "Zoek een markercode op, bekijk de kleuren in een set of vergelijk twee sets. Voor Guangna en Languo.",
+      "byCode": {
+        "heading": "Zoek een code",
+        "description": "Voer een Guangna- of Languo-code in om de kleur te zien en in welke sets de code zit.",
+        "placeholder": "bijv. 330, HG-A01 of BR-702",
+        "button": "Opzoeken",
+        "metallicNote": "Dit is een metallic marker.",
+        "glitterNote": "Dit is een glitterstift.",
+        "hgNote": "Dit is een High Gloss marker.",
+        "foundIn": "Te vinden in {count, plural, one {# set} other {# sets}}:",
+        "notInAnySet": "Deze code zit in geen enkele set."
+      },
+      "bySet": {
+        "heading": "Bekijk een set",
+        "description": "Kies een merk en een set om alle kleuren te zien.",
+        "noneSelected": "Kies een set...",
+        "codeCount": "{count} kleuren"
+      },
+      "compare": {
+        "heading": "Vergelijk twee sets",
+        "description": "Kies een merk en twee sets van dat merk en zie welke kleuren maar in één van beide zitten en welke ze delen, bijvoorbeeld Guangna 168 tegen 360.",
+        "setA": "Set A",
+        "setB": "Set B",
+        "noneSelected": "Kies een set...",
+        "sameSetWarning": "Je hebt twee keer dezelfde set gekozen. Kies twee verschillende sets om te vergelijken.",
+        "totalColors": "{count} kleuren",
+        "inBoth": "In beide sets: {count} kleuren",
+        "identical": "Deze twee sets bevatten precies dezelfde kleuren.",
+        "subset": "{small} zit volledig in {big}.",
+        "noOverlap": "Deze twee sets hebben geen kleuren gemeen.",
+        "onlyIn": "Alleen in {set} ({count})",
+        "bothHeading": "In beide sets ({count})",
+        "nothingHere": "Geen kleuren."
+      },
+      "errors": {
+        "codeNotFound": "Code {code} is niet gevonden."
+      },
+      "crossLink": {
+        "swatchText": "Wil je je markers ordenen of swatchen?",
+        "swatchLink": "Probeer de Swatchkaarten-maker",
+        "brandText": "Op zoek naar vergelijkbare kleuren tussen Guangna en Languo?",
+        "brandLink": "Probeer de Merkomzetter"
+      },
+      "donate": {
+        "text": "Vind je deze gids nuttig? Je kunt CreaBeaStudio steunen met een kopje koffie.",
+        "button": "Trakteer me op koffie"
+      }
   },
   "cookieConsent": {
     "heading": "Cookies",

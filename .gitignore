@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# MuPDF (AGPL), local only, see scripts/copy-mupdf.mjs
+public/mupdf
+
+# Cover images, local only for now
+public/covers

@@ -15,196 +15,76 @@
 //      dropdown-based multi-select pattern used on Swatch Creator and
 //      the main Create page.
 //   2. ALL user-facing text now goes through next-intl's t() under a
-//      new "mysteryDecoderCustom" namespace -- nothing is hardcoded
+//      "mysteryDecoderCustom" namespace -- nothing is hardcoded
 //      English anymore in the UI layer. (This does NOT extend to the
 //      generated PDF's own internal text -- the disclaimer/free-preview
 //      note baked into the PDF itself via lib/mysteryDecoderPdf.ts stays
-//      English for now, same as her existing pack PDFs; translating
-//      PDF content is a materially bigger scope than translating page
-//      UI and wasn't clearly what was being asked for. Flag if that's
-//      wanted too.) See the EN translation block below this header
-//      comment -- paste into en.json. Per her requirement, this feature
-//      only needs EN+FR (not the site's full de/nl/es/it set) -- see
-//      messages/mysteryDecoderCustom-en.json / -fr.json.
-//   3. Free preview correctly reflects "the whole first page", not "the
-//      first book row only" -- lib/mysteryDecoderPdf.ts's API changed
-//      from a freeLineLimit line-count to a previewFirstPageOnly flag;
-//      this component's call site updated to match.
-//   4/5. No UI changes needed for the PDF-layout fixes (portrait
-//      orientation, 30-code-per-line hard cap regardless of row size)
-//      -- those live entirely in lib/mysteryDecoderPdf.ts.
+//      English for now.) Per her requirement, this feature only needs
+//      EN+FR -- see messages/mysteryDecoderCustom-en.json / -fr.json.
+//   3. Free preview = the whole first page (previewFirstPageOnly flag in
+//      lib/mysteryDecoderPdf.ts).
+//   4/5. PDF-layout fixes (portrait, 30-code cap) live entirely in
+//      lib/mysteryDecoderPdf.ts.
 //
 // v3 (2026-08-17) -- the paid unlock is wired up for real:
-//   - Extra-codes parsing (tokenize + normalize per brand) moved out to
-//     lib/mysteryDecoderExtraCodes.ts's parseExtraCodesText(), so the
-//     paid download page can re-run the EXACT same parsing against the
-//     raw text saved at order time instead of risking the two drifting
-//     apart.
-//   - handleUnlock() now does the real submit-mystery-order ->
+//   - Extra-codes parsing lives in lib/mysteryDecoderExtraCodes.ts's
+//     parseExtraCodesText(), so the paid download page re-runs the EXACT
+//     same parsing against the raw text saved at order time.
+//   - handleUnlock() does the real submit-mystery-order ->
 //     create-mystery-checkout -> LemonSqueezy redirect flow, mirroring
-//     Swatch Creator's paywall. Locale comes from the route (useParams,
-//     same pattern create/page.tsx already uses) so the customer lands
-//     back on /{locale}/mystery-decoder-download after paying, and so
-//     the webhook's backup email goes out in the right language.
-//   - New translation keys: "unlockingButton", "unlockFailedError" --
-//     added to the EN block below and to messages/mysteryDecoderCustom-fr.json.
+//     Swatch Creator's paywall. Locale comes from the route (useParams).
 //
 // v4 (2026-09) -- Metallic/Glitter exclusion: neither brand sells a
-// standalone "Metallic" or "Glitter" pack in real life (they only ever
-// come bundled inside a bigger set), so offering "Metallic Colors"
-// (Guangna) / "Metallic Set" (Languo) as their own pickable options
-// here was misleading -- nobody owns "just the metallics". Both are
-// now filtered out of their respective pickers below. The actual
-// matching-pool exclusion (Metallic for both brands, Glitter for
-// Languo, even when bundled inside a selected bigger set) lives in
-// lib/mysteryDecoderMatch.ts's buildCombinedPool -- that's the real
-// enforcement; this component's filtering is just so the picker UI
-// doesn't offer a choice that wouldn't do anything useful anyway.
+// standalone "Metallic" or "Glitter" pack, so "Metallic Colors"
+// (Guangna) / "Metallic Set" (Languo) are not offered as pickable sets.
+// The real matching-pool exclusion lives in lib/mysteryDecoderMatch.ts's
+// buildCombinedPool.
 //
-// ARCHITECTURE STATUS: this component generates a real, live FREE
-// PREVIEW (the entire first page) entirely client-side, and now also
-// kicks off the real paid-unlock flow via handleUnlock(). The customer
-// lands on /{locale}/mystery-decoder-download after paying, where the
-// full (unlocked) PDF is generated the same way the free preview is
-// here, just without the previewFirstPageOnly flag.
+// v5 (2026-11-30) -- shared code, nothing visible changes for customers:
+//   - The book list is no longer typed into this file. It is loaded from
+//     public/mystery-decoder/books.json (see lib/mysteryDecoderBooks.ts),
+//     so a new book needs NO code change here. If books.json can't be
+//     loaded, a built-in fallback list is shown instead.
+//   - Book loading moved to lib/mysteryDecoderBooks.ts, and the "which
+//     markers does she own -> pool -> match" steps (plus the Metallic
+//     picker filtering and Languo grouping) moved to
+//     lib/mysteryDecoderSelection.ts, so this page and the new admin page
+//     (MysteryDecoderAdmin.tsx) can never drift apart. Behavior is the
+//     same as v4.
 //
-// BOOK DATA: fetched lazily per-book from the site's own public/
-// folder (see BOOK_DATA_BASE below -- served as /mystery-decoder/...
-// by Next.js) as plain {line, label, hex}[] JSON and wrapped into the
-// BookData shape lib/mysteryDecoderMatch.ts expects
-// ({book, count, entries}) at fetch time. She saved the 9 real book
-// JSON files directly to public/mystery-decoder/ rather than
-// uploading to GCS -- if that changes later, update BOOK_DATA_BASE
-// back to the bucket URL. BOOKS below lists the exact filenames
-// expected there.
+// EXTRA OWNED CODES: free-typed extra codes are injected as a SYNTHETIC
+// set key ("__extra_guangna__"/"__extra_languo__") -- see
+// lib/mysteryDecoderSelection.ts. Those two key names are reserved/magic.
+// A Metallic/Glitter code typed into the extra-codes box is accepted but
+// silently excluded at matching time by buildCombinedPool.
 //
-// EXTRA OWNED CODES: lib/mysteryDecoderMatch.ts's buildCombinedPool()
-// only accepts SET KEYS (a key into GUANGNA_SETS/LANGUO_SETS), not a
-// raw list of codes -- rather than changing that module's signature,
-// free-typed extra codes are injected here as a SYNTHETIC set key
-// ("__extra_guangna__"/"__extra_languo__") added to a local copy of
-// the sets dict before calling buildCombinedPool. If you ever refactor
-// mysteryDecoderMatch.ts, keep this in mind -- those two key names are
-// reserved/magic as far as this component (and the download page) are
-// concerned. Note: a customer typing a Metallic/Glitter code directly
-// into the extra-codes box will still have it silently excluded at
-// matching time by buildCombinedPool -- it's accepted as a recognized
-// code (no error), it just never becomes a match, consistent with how
-// the standalone Metallic sets are hidden from the pickers for the
-// same underlying reason.
-//
-// NEW translation keys needed under a "mysteryDecoderCustom" namespace
-// -- EN block below, ready to paste into en.json (FR translation
-// delivered alongside as messages/mysteryDecoderCustom-fr.json):
-//
-// "mysteryDecoderCustom": {
-//   "selectBookLabel": "Choose your book",
-//   "selectGuangnaSetsLabel": "Your Guangna marker sets",
-//   "selectLanguoSetsLabel": "Your Languo marker sets",
-//   "multiSelectHint": "Hold Ctrl (Windows) or Cmd (Mac) to select more than one.",
-//   "extraCodesLabel": "Extra individual codes you own (optional)",
-//   "extraCodesPlaceholder": "e.g. GN-605, HG-F01, BR-702",
-//   "generatePreviewButton": "Generate free preview",
-//   "generatingButton": "Generating preview...",
-//   "unlockFullDecoderButton": "Unlock full decoder",
-//   "unlockingButton": "Redirecting to checkout...",
-//   "noSetsSelectedError": "Pick at least one marker set (or type in some codes you own) before generating a preview.",
-//   "noMatchError": "Couldn't match any codes for this book -- try selecting a different set.",
-//   "generationFailedError": "Something went wrong generating your preview. Please try again.",
-//   "unlockFailedError": "Something went wrong starting checkout. Please try again, or contact us if it keeps happening.",
-//   "freePreviewCaption": "Free preview (first page) -- unlock the full decoder to see every page.",
-//   "viewPreviewButton": "View free preview PDF",
-//   "resetButton": "Reset",
-//   "languoLinePaint": "Paint",
-//   "languoLineGel": "Gel Pens",
-//   "languoLinePlus": "Plus",
-//   "languoLineQimiart": "Languo x Qimiart",
-//   "defaultSetLabel": "Your markers"
-// }
+// Translation keys under the "mysteryDecoderCustom" namespace are
+// unchanged from v4 (no new keys in v5):
+//   selectBookLabel, selectGuangnaSetsLabel, selectLanguoSetsLabel,
+//   multiSelectHint, extraCodesLabel, extraCodesPlaceholder,
+//   generatePreviewButton, generatingButton, unlockFullDecoderButton,
+//   unlockingButton, noSetsSelectedError, noMatchError,
+//   generationFailedError, unlockFailedError, freePreviewCaption,
+//   viewPreviewButton, resetButton, languoLinePaint, languoLineGel,
+//   languoLinePlus, languoLineQimiart, defaultSetLabel
 //
 // Save as components/MysteryDecoderCustom.tsx (crea-bea-studio).
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { SET_OPTIONS, GUANGNA_SETS } from "@/lib/guangna";
-import { LANGUO_SETS, LANGUO_PRETTY_LABELS } from "@/lib/languoSets";
+import { LANGUO_PRETTY_LABELS } from "@/lib/languoSets";
 import { MYSTERY_DECODER_VARIANT } from "@/lib/mysteryDecoderPricing";
-import { buildCombinedPool, matchBook, type BookData } from "@/lib/mysteryDecoderMatch";
 import { buildFreePreviewDoc } from "@/lib/mysteryDecoderPdf";
-import { parseExtraCodesText } from "@/lib/mysteryDecoderExtraCodes";
+import { fetchBook, fetchBookList, FALLBACK_BOOKS, type BookOption } from "@/lib/mysteryDecoderBooks";
+import {
+  GUANGNA_SET_OPTIONS_FOR_DECODER,
+  LANGUO_GROUPS,
+  hasAnyMarkers,
+  matchesForSelection,
+} from "@/lib/mysteryDecoderSelection";
 
-const BOOK_DATA_BASE = "/mystery-decoder";
-
-interface BookOption {
-  slug: string;
-  title: string;
-}
-
-// All 9 real books, sourced from All_Matches.xlsx (2026-08-15 pass) --
-// see /areas/mystery-decoder-custom.md for the indexed-color-fill bug
-// that was found and fixed while generating these.
-const BOOKS: BookOption[] = [
-  { slug: "princess-vol1", title: "Princess Vol 1" },
-  { slug: "princess-vol2", title: "Princess Vol 2" },
-  { slug: "great-classics-vol1", title: "Great Classics Vol 1" },
-  { slug: "great-classics-vol2", title: "Great Classics Vol 2" },
-  { slug: "great-classics-vol3", title: "Great Classics Vol 3" },
-  { slug: "great-classics-vol4", title: "Great Classics Vol 4" },
-  { slug: "great-classics-vol11", title: "Great Classics Vol 11" },
-  { slug: "great-classics-vol13", title: "Great Classics Vol 13" },
-  { slug: "tres-grands-classiques", title: "Tres Grands Classiques" },
-  { slug: "fantastiques", title: "Fantastiques" },
-  { slug: "mondes-fantastiques", title: "Mondes Fantastiques" },
-  { slug: "heros-vs-villains", title: "Heros vs Villains" },
-  { slug: "special-portraits", title: "Special Portraits" },
-  { slug: "pokemon", title: "Pokemon" },
-];
-
-// Guangna sets pickable here -- excludes "Metallic Colors" (GN.8301-
-// Metallic): nobody owns "just the metallics" as a standalone product,
-// they only ever come bundled inside a bigger set. See this file's v4
-// header note and lib/mysteryDecoderMatch.ts's buildCombinedPool for
-// the actual (unconditional, even-if-bundled) matching-pool exclusion.
-const GUANGNA_SET_OPTIONS_FOR_DECODER = SET_OPTIONS.filter(
-  (opt) => !opt.key.startsWith("GN.8301-Metallic")
-);
-
-// Groups LANGUO_SETS' keys by their `.line` field, preserving the
-// object's own key order within each group -- mirrors the grouping
-// create/page.tsx already does for the main PBN generator's Languo
-// picker (see [[multi-brand-pbn-expansion]]), so this UI's grouping
-// stays visually consistent with the rest of the site. "Metallic Set"
-// is excluded for the same reason GN.8301-Metallic is excluded above
-// -- see this file's v4 header note.
-function groupLanguoSetsByLine(): Record<string, string[]> {
-  const groups: Record<string, string[]> = {};
-  for (const [key, set] of Object.entries(LANGUO_SETS)) {
-    if (key === "Metallic Set") continue;
-    const line = set.line;
-    if (!groups[line]) groups[line] = [];
-    groups[line].push(key);
-  }
-  return groups;
-}
-
-const LANGUO_GROUPS = groupLanguoSetsByLine();
-const EXTRA_GUANGNA_KEY = "__extra_guangna__";
-const EXTRA_LANGUO_KEY = "__extra_languo__";
 const SUPPORTED_LOCALES = new Set(["en", "fr"]);
-
-const bookCache = new Map<string, BookData>();
-
-async function fetchBook(slug: string): Promise<BookData> {
-  const cached = bookCache.get(slug);
-  if (cached) return cached;
-  const res = await fetch(`${BOOK_DATA_BASE}/${slug}.json`);
-  if (!res.ok) throw new Error(`Failed to fetch book data for ${slug}: ${res.status}`);
-  const raw: { line: string; label: string; hex: string }[] = await res.json();
-  const book: BookData = { book: slug, count: raw.length, entries: raw };
-  bookCache.set(slug, book);
-  return book;
-}
 
 function selectedOptionValues(e: React.ChangeEvent<HTMLSelectElement>): string[] {
   return Array.from(e.target.selectedOptions).map((o) => o.value);
@@ -215,7 +95,8 @@ export default function MysteryDecoderCustom() {
   const routeParams = useParams();
   const locale = SUPPORTED_LOCALES.has(String(routeParams?.locale)) ? String(routeParams.locale) : "en";
 
-  const [selectedBookSlug, setSelectedBookSlug] = useState<string>(BOOKS[0].slug);
+  const [books, setBooks] = useState<BookOption[]>(FALLBACK_BOOKS);
+  const [selectedBookSlug, setSelectedBookSlug] = useState<string>(FALLBACK_BOOKS[0].slug);
   const [selectedGuangnaSets, setSelectedGuangnaSets] = useState<string[]>([]);
   const [selectedLanguoSets, setSelectedLanguoSets] = useState<string[]>([]);
   const [extraCodesText, setExtraCodesText] = useState("");
@@ -224,6 +105,19 @@ export default function MysteryDecoderCustom() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isUnlocking, setIsUnlocking] = useState(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
+
+  // Load the book list from public/mystery-decoder/books.json.
+  useEffect(() => {
+    let cancelled = false;
+    fetchBookList().then(({ books: list }) => {
+      if (cancelled) return;
+      setBooks(list);
+      setSelectedBookSlug((cur) => (list.some((b) => b.slug === cur) ? cur : list[0].slug));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const languoLineLabel = (line: string): string => {
     switch (line) {
@@ -235,7 +129,7 @@ export default function MysteryDecoderCustom() {
     }
   };
 
-  const bookTitleFor = (slug: string): string => BOOKS.find((b) => b.slug === slug)?.title ?? slug;
+  const bookTitleFor = (slug: string): string => books.find((b) => b.slug === slug)?.title ?? slug;
 
   // Lets the customer try a different marker combo (or just redo the
   // search) without reloading the page -- clears set selections, typed
@@ -261,23 +155,12 @@ export default function MysteryDecoderCustom() {
     setErrorMsg(null);
     setPreviewUrl(null);
 
-    const { guangnaCodes: extraGuangnaCodes, languoCodes: extraLanguoCodes } = parseExtraCodesText(extraCodesText);
-
-    const guangnaSetKeys = [...selectedGuangnaSets];
-    const languoSetKeys = [...selectedLanguoSets];
-    const guangnaSetsForPool: Record<string, string[]> = { ...GUANGNA_SETS };
-    const languoSetsForPool: Record<string, { line: string; codes: string[] }> = { ...LANGUO_SETS };
-
-    if (extraGuangnaCodes.length) {
-      guangnaSetsForPool[EXTRA_GUANGNA_KEY] = extraGuangnaCodes;
-      guangnaSetKeys.push(EXTRA_GUANGNA_KEY);
-    }
-    if (extraLanguoCodes.length) {
-      languoSetsForPool[EXTRA_LANGUO_KEY] = { line: "extra", codes: extraLanguoCodes };
-      languoSetKeys.push(EXTRA_LANGUO_KEY);
-    }
-
-    if (guangnaSetKeys.length === 0 && languoSetKeys.length === 0) {
+    const selection = {
+      guangnaSetKeys: selectedGuangnaSets,
+      languoSetKeys: selectedLanguoSets,
+      extraCodesText,
+    };
+    if (!hasAnyMarkers(selection)) {
       setErrorMsg(t("noSetsSelectedError"));
       return;
     }
@@ -285,8 +168,7 @@ export default function MysteryDecoderCustom() {
     setIsGenerating(true);
     try {
       const book = await fetchBook(selectedBookSlug);
-      const pool = buildCombinedPool(guangnaSetKeys, languoSetKeys, guangnaSetsForPool, languoSetsForPool);
-      const matches = matchBook(book, pool);
+      const matches = matchesForSelection(book, selection);
       if (matches.length === 0) {
         setErrorMsg(t("noMatchError"));
         return;
@@ -302,7 +184,7 @@ export default function MysteryDecoderCustom() {
     } finally {
       setIsGenerating(false);
     }
-  }, [selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText, t]);
+  }, [selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText, books, t]);
 
   // Real paid-unlock flow: save the selection (submit-mystery-order),
   // create a LemonSqueezy checkout for the flat-price Mystery Decoder
@@ -361,8 +243,8 @@ export default function MysteryDecoderCustom() {
     } finally {
       setIsUnlocking(false);
     }
-  }, [selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText, locale, t]);
-  
+  }, [selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText, locale, books, t]);
+
   return (
     <div>
       <style>{`
@@ -434,7 +316,7 @@ export default function MysteryDecoderCustom() {
           setErrorMsg(null);
         }}
       >
-        {BOOKS.map((b) => (
+        {books.map((b) => (
           <option key={b.slug} value={b.slug}>
             {b.title}
           </option>
@@ -465,7 +347,7 @@ export default function MysteryDecoderCustom() {
         value={selectedLanguoSets}
         onChange={(e) => setSelectedLanguoSets(selectedOptionValues(e))}
       >
-       {Object.entries(LANGUO_GROUPS).map(([line, keys]) => (
+        {Object.entries(LANGUO_GROUPS).map(([line, keys]) => (
           <optgroup key={line} label={languoLineLabel(line)}>
             {keys.map((key) => (
               <option key={key} value={key}>
@@ -497,24 +379,24 @@ export default function MysteryDecoderCustom() {
           {isGenerating ? t("generatingButton") : t("generatePreviewButton")}
         </button>
 
-          <button
-            type="button"
-            disabled={isUnlocking}
-            onClick={handleUnlock}
-            style={{
-              padding: "10px 20px",
-              fontSize: 14,
-              fontWeight: 700,
-              borderRadius: 8,
-              border: "1px solid var(--pink)",
-              background: "white",
-              color: "var(--pink)",
-              cursor: isUnlocking ? "default" : "pointer",
-              opacity: isUnlocking ? 0.7 : 1,
-            }}
-          >
-            {isUnlocking ? t("unlockingButton") : t("unlockFullDecoderButton", { price: MYSTERY_DECODER_VARIANT.price })}
-            </button>
+        <button
+          type="button"
+          disabled={isUnlocking}
+          onClick={handleUnlock}
+          style={{
+            padding: "10px 20px",
+            fontSize: 14,
+            fontWeight: 700,
+            borderRadius: 8,
+            border: "1px solid var(--pink)",
+            background: "white",
+            color: "var(--pink)",
+            cursor: isUnlocking ? "default" : "pointer",
+            opacity: isUnlocking ? 0.7 : 1,
+          }}
+        >
+          {isUnlocking ? t("unlockingButton") : t("unlockFullDecoderButton", { price: MYSTERY_DECODER_VARIANT.price })}
+        </button>
 
         {(selectedGuangnaSets.length > 0 || selectedLanguoSets.length > 0 || extraCodesText.trim() !== "" || previewUrl) && (
           <button
@@ -536,7 +418,6 @@ export default function MysteryDecoderCustom() {
             {t("resetButton")}
           </button>
         )}
-
       </div>
 
       {errorMsg && <div className="mdc-error">{errorMsg}</div>}

@@ -1,74 +1,80 @@
 // Font-fallback registration for the Custom Mystery Decoder PDF.
 //
 // Mirrors book_to_guangna_v2.py's FALLBACK_FONT_CANDIDATES / _font_for_text
-// approach: DejaVu Sans first, then FreeSans, then unifont -- whichever is
-// the FIRST font (in that order) that has a real glyph for every character
-// in a given label gets used for that label, so rare symbols never render
-// as a blank/missing box if a later font in the chain covers them.
+// approach: DejaVu Sans first, then FreeSans, then unifont, then a small
+// custom symbol font -- whichever is the FIRST font (in that order) that has
+// a real glyph for every character in a given label gets used for that
+// label, so rare symbols never render as a blank/missing box if a later
+// font in the chain covers them.
 //
-// UNLIKE the Python version, these are NOT the full DejaVu/FreeSans/unifont
-// font files (760KB/1.8MB/5.1MB -- ~7.6MB combined, too heavy to ship to a
-// browser). They're subset down to only the glyphs that actually appear
-// across her real book label data (digits, letters, and ~170 special
-// symbols/dingbats/Cyrillic/Greek/math characters found across ALL 14 real
-// Mystery book JSONs) -- ~51KB + 6.5KB + 2KB = ~60KB combined.
+// These are NOT the full DejaVu/FreeSans/unifont font files (too heavy to
+// ship to a browser). They're subset down to only the glyphs that appear in
+// her Mystery books.
 //
-// REBUILT 2026-08-16 (v2 of this subset): the original subset (2026-08-13)
-// was built from only the 9 books that existed at the time. 5 more books
-// were added afterward (princess-vol1, great-classics-vol1/3/11, pokemon),
-// each introducing NEW special characters the original subset never
-// covered -- confirmed via her real bug report (a specific list of
-// mojibake'd symbols) cross-checked against an exhaustive scan of all 14
-// books' actual label/line characters, which found 26 codepoints missing
-// from the old subset, matching her report almost exactly. If more books
-// are added in the future, this subsetting step needs to be redone again
-// from the full FULL-SIZE source fonts (still kept, not just the subsets)
-// against the then-current full book set -- there's no way around
-// re-subsetting when new source data introduces new characters, since the
-// whole point of subsetting is not shipping glyphs nothing uses yet.
+// REBUILT 2026-12-03 (v3 of this subset): rebuilt from the previous subset's
+// coverage PLUS all 91 symbols in her Symbol_Overview.numbers sheet. This
+// adds 17 symbols that were missing or hard-to-cover before (e.g. the
+// Armenian eternity sign, the fullwidth dollar, the measured-angle and
+// thermodynamic signs, the insular G). Unifont now also supplies several
+// of these.
 //
-// Two characters (U+1D767, U+1D76D -- Mathematical Alphanumeric block)
-// are STILL not covered by any of the 3 fonts she supplied, in either
-// the old or new subset -- this is a genuine gap in the source fonts
-// themselves, not a subsetting mistake; would need a 4th donor font with
-// broader Math Alphanumeric coverage to fix, if it ever matters in
-// practice (these render as jsPDF's default missing-glyph box, same
-// honest fallback behavior as the Python script has for these same 2
-// characters). Also note: the unifont subset is CONVERTED from its
-// original CFF/PostScript-outline OTF flavor to a real TrueType (glyf)
-// font via the `otf2ttf` tool -- confirmed necessary via a real render
-// test (2026-08-15), since jsPDF's font embedder crashes outright on a
-// CFF-flavored OTF. If a future book introduces a character outside
-// this set, it'll render as a missing-glyph box -- regenerate the
-// subsets from mystery-books/*.json + the 3 full source fonts if that
-// happens (ask Claude to redo the subsetting step).
+// NEW 4th FONT: MDSymbols (MDSymbols.ttf, ~1.5KB). Four symbols from the
+// books have no real Unicode character that looks like them, so they are
+// hand-drawn glyphs stored at private-use codepoints:
+//   U+E000  loopy "2"            (looks like a 2 with a small loop)
+//   U+E001  slanted arch/crescent
+//   U+E002  script S with a bar  (replaces U+1D4AE, which jsPDF can't draw)
+//   U+E003  Y / T-shaped symbol  (replaces U+1D730, which jsPDF can't draw)
+// U+E002 and U+E003 are filled in automatically by the substitution table
+// in lib/mysteryDecoderPdf.ts. U+E000 and U+E001 must be typed into the book
+// data wherever those two symbols are used (see the note in the chat).
 //
-// Fonts are currently served locally from public/fonts/ (see FONT_BASE
-// below) -- she saved them directly there rather than uploading to GCS:
+// The unifont subset is CONVERTED from its original CFF/PostScript-outline
+// OTF flavor to a real TrueType (glyf) font, because jsPDF's font embedder
+// crashes on a CFF-flavored OTF.
+//
+// Characters above U+FFFF (Mathematical Alphanumeric block etc.) are NOT
+// in any subset -- jsPDF can't draw them at all, so
+// SUPPLEMENTARY_PLANE_SUBSTITUTIONS in mysteryDecoderPdf.ts swaps them for
+// look-alike characters before drawing.
+//
+// If a future book introduces a character outside this set, it will render
+// as a missing-glyph box -- regenerate the subsets from the full-size
+// source fonts (ask Claude to redo the subsetting step).
+//
+// Fonts are served locally from public/fonts/ (see FONT_BASE below):
 //   public/fonts/DejaVuSans-subset.ttf
 //   public/fonts/FreeSans-subset.ttf
 //   public/fonts/unifont-subset.ttf
+//   public/fonts/MDSymbols.ttf        <-- NEW
+//
+// UPDATED 2026-12-04 (e): DejaVu subset now also has U+1E4D (o with tilde and acute).
+//
+// UPDATED 2026-12-04 (c): DejaVu subset now also holds two COPIED glyphs at private-use
+// codepoints: U+E010 = real double-struck 2 (from DejaVu), U+E011 = real bold script S
+// (from FreeSerif, scaled). They live in the DejaVu font itself, not MDSymbols.
+//
+// UPDATED 2026-12-04 (b): DejaVu subset rebuilt to also include U+03F4 (the real
+// Greek capital theta symbol), so it prints as itself instead of a look-alike.
+//
+// UPDATED 2026-12-04: added isCharCoveredBy() / isCharCoveredByAnyFont() so the
+// PDF code can detect uncovered characters before jsPDF crashes on them.
 //
 // Save this file as lib/mysteryDecoderFonts.ts (crea-bea-studio).
 
 import type jsPDF from "jspdf";
 
-// LOCAL DEV / SELF-HOSTED (2026-08-15): pointed at the site's own
-// public/fonts/ folder (served as /fonts/... by Next.js) instead of
-// GCS -- she saved the 3 subset font files there rather than
-// uploading to the crea-bea-public-assets bucket. If you later move
-// these to GCS instead, change this back to the bucket URL.
 const FONT_BASE = "/fonts";
 
-export type FontAlias = "MDDejaVu" | "MDFreeSans" | "MDUnifont";
+export type FontAlias = "MDDejaVu" | "MDFreeSans" | "MDUnifont" | "MDSymbols";
 
 interface FontDef {
   alias: FontAlias;
-  file: string; // filename on GCS, under FONT_BASE
+  file: string; // filename under FONT_BASE
   vfsName: string; // internal jsPDF VFS filename
-  // Coverage as [start, end] codepoint ranges (inclusive), compressed from
-  // the subset font's actual cmap -- regenerate alongside the font files
-  // if the subset ever changes.
+  // Coverage as [start, end] codepoint ranges (inclusive), taken from the
+  // subset font's actual cmap -- regenerate alongside the font files if
+  // the subset ever changes.
   ranges: [number, number][];
 }
 
@@ -80,19 +86,21 @@ const FONT_DEFS: FontDef[] = [
     file: "DejaVuSans-subset.ttf",
     vfsName: "MDDejaVu.ttf",
     ranges: [
-      [32, 126], [163, 163], [165, 165], [167, 167], [171, 171], [182, 182],
-      [187, 187], [216, 216], [294, 294], [338, 339], [442, 442], [446, 446],
-      [449, 449], [568, 568], [580, 580], [590, 590], [622, 622], [629, 631],
-      [649, 649], [677, 677], [916, 916], [931, 931], [934, 934], [936, 937],
-      [966, 966], [977, 977], [982, 982], [991, 991], [1002, 1002], [1034, 1034],
-      [1046, 1046], [1060, 1060], [1076, 1076], [1091, 1091], [1126, 1126],
-      [1130, 1130], [1137, 1137], [1193, 1193], [1411, 1411], [1513, 1513],
-      [7466, 7466], [7838, 7838], [8362, 8362], [8364, 8364], [8471, 8471],
-      [8486, 8486], [8710, 8710], [8776, 8776], [8800, 8800], [8810, 8811],
-      [8911, 8911], [8960, 8960], [9633, 9634], [9647, 9647], [9674, 9674],
-      [9786, 9786], [9788, 9788], [9792, 9792], [9794, 9794], [9824, 9825],
-      [9827, 9827], [9829, 9830], [9834, 9835], [9889, 9889], [42793, 42793],
-      [65038, 65039], [120139, 120139],
+      [32, 126], [163, 163], [165, 165], [167, 167], [169, 169], [171, 171],
+      [174, 174], [182, 182], [187, 187], [198, 198], [216, 216], [230, 230],
+      [294, 294], [338, 339], [405, 405], [442, 442], [446, 446], [449, 449],
+      [495, 495], [568, 568], [580, 580], [590, 590], [622, 622], [629, 631],
+      [649, 649], [677, 677], [679, 679], [916, 916], [931, 931], [934, 934],
+      [936, 937], [966, 966], [977, 977], [982, 982], [991, 991], [1002, 1002], [1012, 1012],
+      [1034, 1035], [1046, 1046], [1060, 1060], [1076, 1076], [1091, 1091],
+      [1126, 1126], [1130, 1130], [1137, 1137], [1193, 1193], [1300, 1300],
+      [1337, 1337], [1411, 1412], [1513, 1513], [7466, 7466], [7757, 7757], [7838, 7838],
+      [8361, 8362], [8364, 8364], [8366, 8366], [8372, 8372], [8471, 8471],
+      [8486, 8486], [8710, 8710], [8734, 8734], [8776, 8776], [8800, 8801],
+      [8804, 8805], [8810, 8811], [8911, 8911], [8960, 8960], [9580, 9580],
+      [9633, 9634], [9647, 9647], [9674, 9674], [9786, 9786], [9788, 9788],
+      [9792, 9792], [9794, 9794], [9824, 9825], [9827, 9827], [9829, 9830],
+      [9834, 9835], [9889, 9889], [10050, 10050], [11363, 11363], [42793, 42793], [57360, 57361],
     ],
   },
   {
@@ -100,8 +108,8 @@ const FONT_DEFS: FontDef[] = [
     file: "FreeSans-subset.ttf",
     vfsName: "MDFreeSans.ttf",
     ranges: [
-      [8380, 8380], [10160, 10160], [10625, 10625], [11046, 11046],
-      [120506, 120506], [120535, 120535],
+      [32, 32], [1423, 1423], [2546, 2546], [8380, 8380], [10160, 10160],
+      [10625, 10625], [10757, 10757], [11046, 11046],
     ],
   },
   {
@@ -109,8 +117,15 @@ const FONT_DEFS: FontDef[] = [
     file: "unifont-subset.ttf",
     vfsName: "MDUnifont.ttf",
     ranges: [
-      [7461, 7461], [7545, 7545], [10727, 10727], [12385, 12385],
+      [32, 32], [1421, 1421], [7461, 7461], [7545, 7545], [10664, 10665],
+      [10727, 10727], [12385, 12385], [65284, 65284],
     ],
+  },
+  {
+    alias: "MDSymbols",
+    file: "MDSymbols.ttf",
+    vfsName: "MDSymbols.ttf",
+    ranges: [[32, 32], [57344, 57347]],
   },
 ];
 
@@ -140,6 +155,19 @@ export function pickFontForText(text: string): FontAlias {
   return FONT_DEFS[0].alias;
 }
 
+/** True if the given registered font really has a glyph for this single
+ * character. Used by the PDF code to swap uncovered characters for a
+ * visible box instead of letting jsPDF crash on them. */
+export function isCharCoveredBy(alias: FontAlias, ch: string): boolean {
+  const def = FONT_DEFS.find((d) => d.alias === alias);
+  return def ? fontCoversText(ch, def.ranges) : false;
+}
+
+/** True if at least one of the 4 fonts covers this single character. */
+export function isCharCoveredByAnyFont(ch: string): boolean {
+  return FONT_DEFS.some((d) => fontCoversText(ch, d.ranges));
+}
+
 function arrayBufferToBase64(buf: ArrayBuffer): string {
   let binary = "";
   const bytes = new Uint8Array(buf);
@@ -152,15 +180,9 @@ function arrayBufferToBase64(buf: ArrayBuffer): string {
 
 // Keyed per jsPDF doc INSTANCE, not a module-level singleton -- each new
 // buildMysteryDecoderDoc() call creates a fresh jsPDF doc, and fonts must
-// be embedded into that specific doc's own VFS, not just "the first doc
-// ever built" (a module-level flag would silently skip registration on
-// every doc after the first, producing font-less/blank-glyph PDFs).
+// be embedded into that specific doc's own VFS.
 const registeredByDoc = new WeakMap<jsPDF, Promise<void>>();
 
-// The 3 subset font files are tiny (~62KB combined) but this still avoids
-// re-fetching them from GCS on every call within the same page session --
-// the browser's HTTP cache mostly handles this already, but caching the
-// parsed base64+VFS-registration work per-doc-instance is free to add here.
 const base64Cache = new Map<string, string>();
 
 async function fetchFontBase64(file: string): Promise<string> {
@@ -174,11 +196,8 @@ async function fetchFontBase64(file: string): Promise<string> {
   return base64;
 }
 
-/** Fetches and embeds the 3 subset fonts into a jsPDF doc, once per doc
- * instance. Call this before drawing any label/code text, and await it --
- * font registration is inherently async (fetch), which is why
- * buildMysteryDecoderDoc() is now an async function. Safe to call multiple
- * times on the same doc instance (only registers once per instance). */
+/** Fetches and embeds the 4 subset fonts into a jsPDF doc, once per doc
+ * instance. Call this before drawing any label/code text, and await it. */
 export async function registerDecoderFonts(doc: jsPDF): Promise<void> {
   const existing = registeredByDoc.get(doc);
   if (existing) return existing;
