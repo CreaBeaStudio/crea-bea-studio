@@ -1,16 +1,45 @@
 import type { PaperSize } from "@/lib/lemonSqueezyPricing";
 import type { Source, SwatchStyle, HeaderHolePos, CardPacking } from "@/lib/swatchPdf";
+import type { SwatchGroup } from "@/lib/swatchDocument";
+import type { SwatchShape } from "@/lib/swatchShapes";
 
-// Save this file as lib/swatchOrder.ts
+// Save this file as lib/swatchOrder.ts  (REPLACES the old file)
 //
-// The saved shape of a pre-payment Custom Swatch Card Set selection,
-// persisted to GCS by /api/submit-swatch-order and read back by both
-// /api/swatch-order-status and /swatch-download. Pulled out into its
-// own lib file (rather than living in the route.ts that first defined
-// it) because importing a type from inside app/api/.../route.ts isn't
-// reliably resolved by Next.js's build -- route files are special-cased
-// and aren't guaranteed to work as plain importable modules, even for
-// type-only imports that get erased at compile time.
+// [crea-bea-studio]
+//
+// The saved shape of a pre-payment Custom Swatch Card Set order,
+// persisted to GCS under swatch-orders/<orderId>/selection.json.
+// Pulled out into its own lib file (rather than living in a route.ts)
+// because importing a type from inside app/api/.../route.ts isn't
+// reliably resolved by Next.js's build.
+//
+// TWO shapes live here:
+//
+// 1. SwatchOrderJson (version 2) -- the NEW one, written by
+//    /api/submit-swatch-order for the new SwatchBuilder. It stores a
+//    snapshot of exactly what the customer saw: the groups (color
+//    families with their swatches, in the chosen order) plus the PDF
+//    options. The download page and the webhook just hand this snapshot
+//    to lib/swatchDocument.ts, so what is paid for is what is
+//    downloaded, and no color data has to be rebuilt from codes.
+//
+// 2. SwatchSelectionJson -- the OLD shape (items + paperSize +
+//    cardPacking) from the previous Swatch Creator. Kept ONLY so older
+//    files that still import it keep compiling. Remove it once nothing
+//    imports it any more.
+
+export interface SwatchOrderJson {
+  version: 2;
+  groups: SwatchGroup[];
+  options: {
+    headerHolePos: HeaderHolePos;
+    shape: SwatchShape;
+  };
+  colorCount: number; // total swatches over all groups, counted on the server
+  submittedAt: string;
+}
+
+// ---- OLD shape (kept for compatibility, see above) ----
 
 export interface SwatchSelectionItem {
   source: Source;

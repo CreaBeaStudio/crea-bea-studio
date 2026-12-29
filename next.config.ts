@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "10mb" },
   },
+  // ── MYSTERY DECODER EMAIL: the Stripe webhook reads these files from
+  // disk to build the PDF attachment, so Vercel has to ship them with it.
+  outputFileTracingIncludes: {
+    "/api/stripe-webhook": ["./public/fonts/**/*", "./public/mystery-decoder/*.json"],
+  },
   // ── PUBLIC ASSETS (2026-07-17): example-page comparison images (and,
   // once migrated, coloring-page assets) live in a public GCS bucket
   // instead of /public, to avoid baking large binary files into git

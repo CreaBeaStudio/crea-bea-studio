@@ -73,6 +73,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import WithdrawalConsent from "./WithdrawalConsent";
 import { LANGUO_PRETTY_LABELS } from "@/lib/languoSets";
 import { MYSTERY_DECODER_VARIANT } from "@/lib/mysteryDecoderPricing";
 import { buildFreePreviewDoc } from "@/lib/mysteryDecoderPdf";
@@ -104,6 +105,7 @@ export default function MysteryDecoderCustom() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isUnlocking, setIsUnlocking] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
 
   // Load the book list from public/mystery-decoder/books.json.
@@ -224,7 +226,7 @@ export default function MysteryDecoderCustom() {
       const checkoutRes = await fetch("/api/create-mystery-checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId: submitData.orderId, locale }),
+        body: JSON.stringify({ orderId: submitData.orderId, locale, withdrawalConsent: agreed }),
       });
       const checkoutData = await checkoutRes.json();
       if (!checkoutRes.ok || !checkoutData.url) {
@@ -243,7 +245,7 @@ export default function MysteryDecoderCustom() {
     } finally {
       setIsUnlocking(false);
     }
-  }, [selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText, locale, books, t]);
+  }, [selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText, locale, books, t, agreed]);
 
   return (
     <div>
@@ -379,9 +381,11 @@ export default function MysteryDecoderCustom() {
           {isGenerating ? t("generatingButton") : t("generatePreviewButton")}
         </button>
 
+        <WithdrawalConsent checked={agreed} onChange={setAgreed} />
+
         <button
           type="button"
-          disabled={isUnlocking}
+          disabled={isUnlocking || !agreed}
           onClick={handleUnlock}
           style={{
             padding: "10px 20px",
@@ -392,7 +396,7 @@ export default function MysteryDecoderCustom() {
             background: "white",
             color: "var(--pink)",
             cursor: isUnlocking ? "default" : "pointer",
-            opacity: isUnlocking ? 0.7 : 1,
+            opacity: !agreed ? 0.5 : isUnlocking ? 0.7 : 1,
           }}
         >
           {isUnlocking ? t("unlockingButton") : t("unlockFullDecoderButton", { price: MYSTERY_DECODER_VARIANT.price })}

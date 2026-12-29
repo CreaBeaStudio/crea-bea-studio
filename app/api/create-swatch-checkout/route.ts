@@ -1,126 +1,115 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSwatchBand } from "@/lib/lemonSqueezyPricing";
-import type { PaperSize } from "@/lib/lemonSqueezyPricing";
+import { createManagedCheckoutSession, SITE_URL } from "@/lib/stripe";
+import { calculateSwatchPriceCents } from "@/lib/swatchPricing";
+import { FREE_COLOR_LIMIT } from "@/lib/lemonSqueezyPricing";
+import { getStorageClient, GCS_BUCKET_NAME } from "@/lib/gcs";
+import type { SwatchOrderJson } from "@/lib/swatchOrder";
 
-// Save this file as app/api/create-swatch-checkout/route.ts
+// Save this file as app/api/create-swatch-checkout/route.ts  (REPLACES the earlier version)
 //
-// UPDATED (2026-07-27):
-//  - Returns error CODES ("ORDER_ID_REQUIRED", "INVALID_PAPER_SIZE",
-//    "COLOR_COUNT_REQUIRED", "WITHIN_FREE_TIER",
-//    "SWATCH_VARIANT_UNAVAILABLE", "CHECKOUT_UNAVAILABLE",
-//    "CHECKOUT_FAILED") instead of hardcoded English sentences -- see
-//    lib/apiErrors.ts.
-//  - redirectUrl now includes the customer's locale
-//    (/{locale}/swatch-download?order=...) instead of an unprefixed
-//    path -- previously this always sent the customer back to
-//    /swatch-download in whatever the app's default locale resolves
-//    to, regardless of what language they were actually using.
-//    Requires the caller (SwatchCreator.tsx's unlockFullSet()) to send
-//    a `locale` field in the request body -- same pattern create/
-//    page.tsx already uses via useParams(). Falls back to "en" if
-//    missing so older client code doesn't hard-fail, just loses the
-//    locale-correct redirect.
+// [crea-bea-studio]
 //
-// FIX (2026-07-24): this previously imported and called a
-// `getSwatchVariant(colorCount, paperSize)` function that doesn't exist
-// anywhere else in the codebase -- swatch-creator.tsx (and everything
-// else touching swatch pricing) only ever uses `getSwatchBand`, picking
-// `.variants.a4` or `.variants.us` off the returned band itself based on
-// paperSize. That mismatched import very likely crashed this route on
-// every call, which lines up with the "Unlock full Set" error. Rewritten
-// to use getSwatchBand the same way swatch-creator.tsx already does, so
-// there's one single source of truth for the pricing bands.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://creabeastudio.com";
+// REWRITTEN for Stripe, and for the new SwatchBuilder's saved order
+// (version 2, written by /api/submit-swatch-order).
+//
+// Request body: { orderId, email?, locale? }
+// Response:     { url }  -- the Stripe checkout page to send the customer to
+//
+// Price: no fixed price bands in Stripe. The amount is calculated by
+// calculateSwatchPriceCents() (lib/swatchPricing.ts) and attached to the
+// ONE "Swatch Card Set" product (STRIPE_SWATCH_PRODUCT_ID).
+//
+// Safety: the swatch count and the shape both come from the order SAVED
+// on the server, never from the browser, so nobody can pay the small-set
+// price for a big set by editing the request.
+//
+// Error codes: "ORDER_ID_REQUIRED", "WITHIN_FREE_TIER",
+// "CHECKOUT_UNAVAILABLE", "CHECKOUT_FAILED".
 
 export async function POST(req: NextRequest) {
   try {
-    const { orderId, colorCount, paperSize, email, locale } = (await req.json()) as {
+    const { orderId, email, locale, withdrawalConsent } = (await req.json()) as {
+      withdrawalConsent?: boolean;
       orderId: string;
-      colorCount: number;
-      paperSize: PaperSize;
       email?: string;
       locale?: string;
     };
 
+    // The customer must have ticked the checkbox (right of withdrawal).
+    if (withdrawalConsent !== true) {
+      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 400 });
+    }
     if (!orderId) {
       return NextResponse.json({ error: "ORDER_ID_REQUIRED" }, { status: 400 });
     }
-    if (paperSize !== "a4" && paperSize !== "letter") {
-      return NextResponse.json({ error: "INVALID_PAPER_SIZE" }, { status: 400 });
-    }
-    if (typeof colorCount !== "number") {
-      return NextResponse.json({ error: "COLOR_COUNT_REQUIRED" }, { status: 400 });
-    }
 
-    const band = getSwatchBand(colorCount);
-    if (!band) {
-      return NextResponse.json({ error: "WITHIN_FREE_TIER" }, { status: 400 });
-    }
-    const variant = paperSize === "letter" ? band.variants.us : band.variants.a4;
-    if (!variant?.variantId) {
-      console.error(`No LemonSqueezy variant configured for ${colorCount} colors / ${paperSize}`);
-      return NextResponse.json({ error: "SWATCH_VARIANT_UNAVAILABLE" }, { status: 500 });
-    }
-
-    const apiKey = process.env.LEMONSQUEEZY_API_KEY;
-    const storeId = process.env.LEMONSQUEEZY_STORE_ID;
-    if (!apiKey || !storeId) {
-      console.error("Missing LemonSqueezy credentials (LEMONSQUEEZY_API_KEY / LEMONSQUEEZY_STORE_ID)");
+    const productId = process.env.STRIPE_SWATCH_PRODUCT_ID;
+    if (!process.env.STRIPE_SECRET_KEY || !productId) {
+      console.error("Missing Stripe configuration (STRIPE_SECRET_KEY / STRIPE_SWATCH_PRODUCT_ID)");
       return NextResponse.json({ error: "CHECKOUT_UNAVAILABLE" }, { status: 500 });
     }
 
-    const resolvedLocale = locale || "en";
-    const redirectUrl = `${SITE_URL}/${resolvedLocale}/swatch-download?order=${encodeURIComponent(orderId)}`;
+    // Load the order the customer saved before paying.
+    let order: SwatchOrderJson;
+    try {
+      const bucket = getStorageClient().bucket(GCS_BUCKET_NAME);
+      const [raw] = await bucket.file(`swatch-orders/${orderId}/selection.json`).download();
+      order = JSON.parse(raw.toString("utf-8")) as SwatchOrderJson;
+    } catch (e: any) {
+      console.error(`create-swatch-checkout: could not load saved order ${orderId}:`, e.message);
+      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 400 });
+    }
+    if (order.version !== 2 || !Array.isArray(order.groups)) {
+      console.error(`create-swatch-checkout: order ${orderId} is not a version 2 order`);
+      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 400 });
+    }
 
-    const response = await fetch("https://api.lemonsqueezy.com/v1/checkouts", {
-      method: "POST",
-      headers: {
-        Accept: "application/vnd.api+json",
-        "Content-Type": "application/vnd.api+json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        data: {
-          type: "checkouts",
-          attributes: {
-            checkout_data: {
-              email: email || undefined,
-              custom: {
-                order_id: orderId,
-                product: "custom-swatch",
-              },
-            },
-            product_options: {
-              enabled_variants: [parseInt(variant.variantId, 10)],
-              redirect_url: redirectUrl,
-            },
-          },
-          relationships: {
-            store: {
-              data: { type: "stores", id: storeId.toString() },
-            },
-            variant: {
-              data: { type: "variants", id: variant.variantId.toString() },
-            },
+    // Count again from the saved groups (do not trust the stored number).
+    const colorCount = order.groups.reduce((sum, g) => sum + g.items.length, 0);
+    if (colorCount <= FREE_COLOR_LIMIT) {
+      return NextResponse.json({ error: "WITHIN_FREE_TIER" }, { status: 400 });
+    }
+
+    const differentShape = order.options.shape !== "rectangle";
+    const amountCents = calculateSwatchPriceCents(colorCount, differentShape);
+
+    // Only allow simple language codes into the redirect URL.
+    const resolvedLocale = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(locale || "") ? (locale as string) : "en";
+    const successUrl = `${SITE_URL}/${resolvedLocale}/swatch-download?order=${encodeURIComponent(orderId)}`;
+
+    const session = await createManagedCheckoutSession({
+      mode: "payment",
+      line_items: [
+        {
+          quantity: 1,
+          price_data: {
+            currency: "eur",
+            unit_amount: amountCents,
+            tax_behavior: "inclusive", // prices include VAT / sales tax
+            product: productId,
           },
         },
-      }),
+      ],
+      customer_email: email || undefined,
+      client_reference_id: orderId,
+      metadata: {
+        order_id: orderId,
+        product: "custom-swatch",
+        locale: resolvedLocale,
+        withdrawal_consent: new Date().toISOString(), // proof of consent
+        color_count: String(colorCount),
+        shape: order.options.shape,
+        expected_amount_cents: String(amountCents),
+      },
+      success_url: successUrl,
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error("LemonSqueezy swatch checkout error:", JSON.stringify(data));
+    if (!session.url) {
+      console.error("Stripe swatch checkout session had no URL:", session.id);
       return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });
     }
 
-    const checkoutUrl = data?.data?.attributes?.url;
-    if (!checkoutUrl) {
-      console.error("LemonSqueezy swatch checkout response had no URL:", JSON.stringify(data));
-      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });
-    }
-
-    return NextResponse.json({ url: checkoutUrl });
+    return NextResponse.json({ url: session.url });
   } catch (e: any) {
     console.error("create-swatch-checkout error:", e.message);
     return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });

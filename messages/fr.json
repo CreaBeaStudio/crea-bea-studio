@@ -55,7 +55,7 @@
     "wdygOutlineDesc": "Un modèle d'illustration au trait à imprimer, en haute résolution et prêt à être colorié.",
     "finalCta": "Crée ton Coloriage par Numéro →"
   },
-    "footer": {
+  "footer": {
     "footerTagline": "Colorie tes souvenirs, un numéro à la fois. 🐾",
     "footerCreate": "Créer",
     "footerConverter": "Convertisseur de couleurs",
@@ -72,7 +72,7 @@
     "footerTerms": "Conditions d'utilisation",
     "footerRefund": "Politique de remboursement",
     "footerRights": "© {year} CreaBeaStudio. Tous droits réservés.",
-     "footerCookieSettings": "Paramètres des cookies"
+    "footerCookieSettings": "Paramètres des cookies"
   },
   "nav": {
     "home": "Accueil",
@@ -123,90 +123,90 @@
     "stillQuestions": "Encore des questions ?",
     "contactUs": "Contacte-nous"
   },
-    "privacy": {
-      "title": "Politique de confidentialité",
-      "lastUpdated": "Dernière mise à jour le 24 juillet 2026",
-      "intro1": "Cette politique de confidentialité de CreaBeaStudio (\"nous\", \"notre\"), décrit comment et pourquoi nous pouvons accéder à, collecter, stocker, utiliser et/ou partager (\"traiter\") vos données personnelles lorsque vous utilisez nos services (\"Services\"), y compris lorsque vous :",
-      "bullet1": "Visitez notre site web à l'adresse <website>www.creabeastudio.com</website> ou tout autre site web nous appartenant qui renvoie à cette politique de confidentialité",
-      "bullet2": "Utilisez nos pages à colorier numériques. CreaBeaStudio propose un service permettant aux utilisateurs de téléverser des photos, qui sont traitées et transformées en pages à colorier personnalisées. Ces fichiers sont livrés numériquement pour un usage personnel.",
-      "bullet3": "Interagissez avec nous d'une autre manière liée à nos activités, y compris le marketing ou les événements",
-      "intro2": "Des questions ou des préoccupations ? La lecture de cette politique de confidentialité vous aidera à comprendre vos droits et choix en matière de confidentialité. Nous sommes responsables des décisions relatives au traitement de vos données personnelles. Si vous n'êtes pas d'accord avec nos politiques et pratiques, veuillez ne pas utiliser nos Services. Si vous avez d'autres questions ou préoccupations, veuillez nous contacter à <email>hello@creabeastudio.com</email>.",
-      "summaryHeading": "Résumé des points clés",
-      "sdpWhatQ": "Quelles données personnelles traitons-nous ?",
-      "sdpWhatA": "Lorsque vous visitez, utilisez ou naviguez sur nos Services, nous pouvons traiter des données personnelles selon la manière dont vous interagissez avec nous et les Services.",
-      "sdpSensitiveQ": "Traitons-nous des données personnelles sensibles ?",
-      "sdpSensitiveA": "Nous ne traitons pas de données personnelles sensibles.",
-      "sdpThirdPartyQ": "Collectons-nous des informations auprès de tiers ?",
-      "sdpThirdPartyA": "Nous ne collectons pas d'informations auprès de tiers.",
-      "sdpHowQ": "Comment traitons-nous vos données ?",
-      "sdpHowA": "Nous traitons vos données pour fournir, améliorer et administrer nos Services, communiquer avec vous, assurer la sécurité et la prévention de la fraude, et nous conformer à la loi.",
-      "sdpRightsQ": "Quels sont vos droits ?",
-      "sdpRightsA": "Selon votre localisation géographique, la législation applicable en matière de confidentialité peut vous accorder certains droits concernant vos données personnelles.",
-      "s1Heading": "1. Quelles informations collectons-nous ?",
-      "s1Intro": "Nous collectons les données personnelles que vous nous fournissez volontairement, notamment :",
-      "s1Bullet1": "Adresses e-mail",
-      "s1Bullet2": "Photos téléversées. Lorsque vous utilisez notre service de conversion de photo en page à colorier, nous collectons la ou les photos que vous téléversez. Celles-ci peuvent contenir des images de vous ou d'autres personnes identifiables.",
-      "s1SensitiveLabel": "Informations sensibles.",
-      "s1SensitiveText": "Nous ne traitons pas d'informations sensibles.",
-      "s1PaymentLabel": "Données de paiement.",
-      "s1PaymentText": "Nous pouvons collecter les données nécessaires au traitement de votre paiement si vous choisissez d'effectuer des achats. Les données de paiement sont gérées et stockées par Lemon Squeezy, notre prestataire de paiement et vendeur officiel (merchant of record). Vous trouverez leur politique de confidentialité ici : <lemon>Politique de confidentialité de Lemon Squeezy</lemon>.",
-      "s2Heading": "2. Comment traitons-nous vos données ?",
-      "s1ProcessorsLabel": "Autres prestataires de services.",
-      "s1ProcessorsText": "Vos photos téléversées et les fichiers générés sont stockés sur l'infrastructure Google Cloud Platform située dans l'Union européenne. Nous utilisons Resend pour envoyer les e-mails relatifs aux commandes et aux comptes.",
-      "s2Text": "Nous traitons vos données personnelles pour fournir, améliorer et administrer nos Services — y compris l'utilisation de votre photo téléversée pour générer (et, si vous demandez une correction, ajuster manuellement) le fichier que vous avez commandé —, communiquer avec vous, assurer la sécurité et la prévention de la fraude, et nous conformer à la loi. Nous pouvons également traiter vos données lorsque cela est nécessaire pour préserver ou protéger les intérêts vitaux d'une personne, par exemple pour prévenir un préjudice.",
-      "s3Heading": "3. Sur quelles bases légales nous appuyons-nous ?",
-      "s3Intro": "Si vous êtes situé dans l'UE ou au Royaume-Uni, nous nous appuyons sur les bases légales suivantes :",
-      "s3Bullet0Label": "Exécution d'un contrat —",
-      "s3Bullet0Text": "pour fournir les Services que vous avez achetés, y compris la conversion de votre photo téléversée en une page à colorier personnalisée et la livraison de vos fichiers.",
-      "s3Bullet1Label": "Consentement —",
-      "s3Bullet1Text": "vous pouvez retirer votre consentement à tout moment.",
-      "s3Bullet2Label": "Obligations légales —",
-      "s3Bullet2Text": "pour nous conformer aux exigences des autorités de police ou de réglementation.",
-      "s3Bullet3Label": "Intérêts vitaux —",
-      "s3Bullet3Text": "pour protéger vos intérêts vitaux ou ceux d'un tiers.",
-      "s4Heading": "4. Quand et avec qui partageons-nous vos données ?",
-      "s4Text": "Nous pouvons partager des informations dans le cadre, ou lors de négociations, d'une fusion, d'une vente d'actifs de l'entreprise, d'un financement ou d'une acquisition de tout ou partie de notre activité par une autre entreprise.",
-      "s5Heading": "5. Combien de temps conservons-nous vos données ?",
-      "s5Text": "Les photos téléversées sont stockées en toute sécurité et utilisées uniquement pour créer vos fichiers personnalisés. Nous les conservons pendant un maximum de 37 jours afin que vous puissiez accéder à vos résultats et les télécharger, et pour nous permettre de renvoyer votre lien de livraison si nécessaire. Après cela, elles sont définitivement supprimées.",
-      "s6Heading": "6. Cookies et technologies de suivi",
-      "s6Text": "Nous utilisons des cookies et des technologies de suivi similaires pour faire fonctionner et améliorer nos Services : des cookies essentiels, nécessaires au bon fonctionnement du site (ex. sécurité de la session) ; des cookies d'analyse (Google Analytics 4), utilisés pour comprendre l'utilisation du site ; et l'enregistrement de session (Microsoft Clarity), utilisé pour comprendre comment les visiteurs interagissent avec le site (ex. clics, défilement) — Clarity masque par défaut les champs de formulaire sensibles.",
-      "s7Heading": "7. Collectons-nous des données auprès de mineurs ?",
-      "s7Text": "Nous ne collectons, ne sollicitons ni ne commercialisons sciemment auprès d'enfants de moins de 18 ans. En utilisant les Services, vous déclarez avoir au moins 18 ans, ou être le parent ou le tuteur d'un tel mineur et consentir à son utilisation des Services.",
-      "s8Heading": "8. Quels sont vos droits en matière de confidentialité ?",
-      "s8Text1": "Dans certaines régions (EEE, Royaume-Uni, Suisse, Canada), vous disposez de droits, notamment le droit d'accéder à, de rectifier ou d'effacer vos données personnelles ; de limiter le traitement ; et de la portabilité des données. Contactez-nous à <email>hello@creabeastudio.com</email> pour exercer ces droits.",
-      "s8Text2": "Si vous êtes situé dans l'EEE ou au Royaume-Uni et pensez que nous traitons vos données de manière illicite, vous avez le droit de déposer une réclamation auprès de l'autorité de protection des données de votre État membre ou du Royaume-Uni. En Suisse, vous pouvez contacter le Préposé fédéral à la protection des données et à la transparence.",
-      "s9Heading": "9. Signaux Do-Not-Track",
-      "s9Text": "Nous ne répondons pas actuellement aux signaux Do-Not-Track des navigateurs, car aucune norme technologique uniforme pour la reconnaissance de ces signaux n'a encore été finalisée.",
-      "s10Heading": "10. Droits de confidentialité des résidents américains",
-      "s10Text": "Si vous êtes résident de Californie, du Colorado, du Connecticut ou d'autres États américains répertoriés, vous pouvez avoir le droit d'accéder à, de corriger, de supprimer ou d'obtenir une copie de vos données personnelles, et de refuser certains traitements. Nous n'avons pas vendu ni partagé de données personnelles avec des tiers à des fins commerciales au cours des 12 derniers mois, et nous ne le ferons pas à l'avenir. Pour exercer ces droits, envoyez un e-mail à <email>hello@creabeastudio.com</email>.",
-      "s11Heading": "11. Autres régions",
-      "s11Text": "Nous traitons les informations conformément au Privacy Act 1988 de l'Australie et au Privacy Act 2020 de la Nouvelle-Zélande, le cas échéant.",
-      "s12Heading": "12. Mises à jour de cette politique",
-      "s12Text": "Nous pouvons mettre à jour cette politique de confidentialité de temps à autre, comme indiqué par la date \"Dernière mise à jour\" ci-dessus.",
-      "s13Heading": "13. Nous contacter",
-      "s13Address": "CreaBeaStudio<br></br>Godfried van Rhenenlaan 27<br></br>Vollenhove, Overijssel 8325EV<br></br>Pays-Bas<br></br>E-mail : <email>hello@creabeastudio.com</email>",
-      "s13Rep": "Représentant EEE/Suisse : M van Veldhuizen — <email>hello@creabeastudio.com</email> — +31 631054925",
-      "s14Heading": "14. Consulter, mettre à jour ou supprimer vos données",
-      "s14Text": "Pour demander l'accès, la correction ou la suppression de vos données personnelles, veuillez nous envoyer un e-mail à <email>hello@creabeastudio.com</email>.",
-      "footerNote": "Cette politique de confidentialité a été créée à l'aide du générateur de politique de confidentialité de Termly."
-    },
-    "terms": {
-      "title": "Conditions d'utilisation",
-      "lastUpdated": "Dernière mise à jour le 24 juillet 2026",
-      "intro1": "Nous sommes CreaBeaStudio (\"Société\", \"nous\", \"notre\"), une société enregistrée aux Pays-Bas à l'adresse Godfried van Rhenenlaan 27, Vollenhove 8325EV.",
-      "intro2": "Nous exploitons le site web <website>www.creabeastudio.com</website> (le \"Site\"), ainsi que tout autre produit ou service connexe faisant référence ou renvoyant à ces conditions légales (les \"Conditions légales\") (collectivement, les \"Services\").",
-      "intro3": "CreaBeaStudio propose un service permettant aux utilisateurs de téléverser des photos, qui sont traitées et transformées en pages à colorier personnalisées. Ces fichiers sont livrés numériquement pour un usage personnel.",
-      "intro4": "En accédant aux Services, vous avez lu, compris et accepté d'être lié par l'ensemble de ces Conditions légales. Les Services sont destinés aux utilisateurs âgés d'au moins 18 ans.",
-      "s1Heading": "1. Nos Services",
-      "s1Text": "Les Services ne sont pas conçus pour se conformer à des réglementations sectorielles spécifiques (HIPAA, FISMA, etc.). Vous ne devez pas utiliser les Services d'une manière qui violerait le Gramm-Leach-Bliley Act.",
-      "s2Heading": "2. Droits de propriété intellectuelle",
-      "s2Text": "Nous possédons ou détenons une licence sur l'ensemble des droits de propriété intellectuelle relatifs à nos Services, y compris le code source, les designs et le contenu (\"Contenu\") et les marques (\"Marques\"). Nous vous accordons une licence non exclusive, non transférable et révocable pour accéder aux Services, exclusivement pour un usage personnel et non commercial.",
-      "s3Heading": "3. Déclarations de l'utilisateur",
-      "s3Text": "En utilisant les Services, vous déclarez que : vous avez la capacité légale d'accepter ces conditions ; vous n'êtes pas mineur ; vous n'accéderez pas aux Services par des moyens automatisés ; et votre utilisation sera conforme à la loi applicable.",
-      "s4Heading": "4. Produits",
-      "s4Text": "Tous les produits sont soumis à disponibilité. Nous nous réservons le droit d'arrêter tout produit à tout moment. Les prix sont susceptibles de changer.",
-      "s5Heading": "5. Achats et paiement",
-      "s5Text": "Nous acceptons les paiements via Lemon Squeezy. Lemon Squeezy agit en tant que vendeur officiel (merchant of record) pour tous les achats et est responsable de la collecte et du versement de la taxe sur les ventes et de la TVA applicables. Les prix sont affichés dans la devise applicable à la méthode de paiement sélectionnée. Vous acceptez de fournir des informations de facturation exactes. Nous nous réservons le droit de refuser ou de limiter toute commande, et de corriger les erreurs de tarification même après paiement.",
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "lastUpdated": "Dernière mise à jour le 28 décembre 2026",
+    "intro1": "Cette politique de confidentialité de CreaBeaStudio (\"nous\", \"notre\"), décrit comment et pourquoi nous pouvons accéder à, collecter, stocker, utiliser et/ou partager (\"traiter\") vos données personnelles lorsque vous utilisez nos services (\"Services\"), y compris lorsque vous :",
+    "bullet1": "Visitez notre site web à l'adresse <website>www.creabeastudio.com</website> ou tout autre site web nous appartenant qui renvoie à cette politique de confidentialité",
+    "bullet2": "Utilisez nos pages à colorier numériques. CreaBeaStudio propose un service permettant aux utilisateurs de téléverser des photos, qui sont traitées et transformées en pages à colorier personnalisées. Ces fichiers sont livrés numériquement pour un usage personnel.",
+    "bullet3": "Interagissez avec nous d'une autre manière liée à nos activités, y compris le marketing ou les événements",
+    "intro2": "Des questions ou des préoccupations ? La lecture de cette politique de confidentialité vous aidera à comprendre vos droits et choix en matière de confidentialité. Nous sommes responsables des décisions relatives au traitement de vos données personnelles. Si vous n'êtes pas d'accord avec nos politiques et pratiques, veuillez ne pas utiliser nos Services. Si vous avez d'autres questions ou préoccupations, veuillez nous contacter à <email>hello@creabeastudio.com</email>.",
+    "summaryHeading": "Résumé des points clés",
+    "sdpWhatQ": "Quelles données personnelles traitons-nous ?",
+    "sdpWhatA": "Lorsque vous visitez, utilisez ou naviguez sur nos Services, nous pouvons traiter des données personnelles selon la manière dont vous interagissez avec nous et les Services.",
+    "sdpSensitiveQ": "Traitons-nous des données personnelles sensibles ?",
+    "sdpSensitiveA": "Nous ne traitons pas de données personnelles sensibles.",
+    "sdpThirdPartyQ": "Collectons-nous des informations auprès de tiers ?",
+    "sdpThirdPartyA": "Nous ne collectons pas d'informations auprès de tiers.",
+    "sdpHowQ": "Comment traitons-nous vos données ?",
+    "sdpHowA": "Nous traitons vos données pour fournir, améliorer et administrer nos Services, communiquer avec vous, assurer la sécurité et la prévention de la fraude, et nous conformer à la loi.",
+    "sdpRightsQ": "Quels sont vos droits ?",
+    "sdpRightsA": "Selon votre localisation géographique, la législation applicable en matière de confidentialité peut vous accorder certains droits concernant vos données personnelles.",
+    "s1Heading": "1. Quelles informations collectons-nous ?",
+    "s1Intro": "Nous collectons les données personnelles que vous nous fournissez volontairement, notamment :",
+    "s1Bullet1": "Adresses e-mail",
+    "s1Bullet2": "Photos téléversées. Lorsque vous utilisez notre service de conversion de photo en page à colorier, nous collectons la ou les photos que vous téléversez. Celles-ci peuvent contenir des images de vous ou d'autres personnes identifiables.",
+    "s1SensitiveLabel": "Informations sensibles.",
+    "s1SensitiveText": "Nous ne traitons pas d'informations sensibles.",
+    "s1PaymentLabel": "Données de paiement.",
+    "s1PaymentText": "Lorsque vous effectuez un achat, le paiement est géré par Stripe Managed Payments. Stripe (affiché comme « Sold through Link ») est le vendeur officiel (merchant of record) et collecte votre nom, adresse e-mail, adresse de facturation, données de paiement et détails de commande. Nous recevons votre e-mail et les détails de la commande, mais pas vos données de carte complètes. Consultez la <stripe>Politique de confidentialité de Stripe</stripe>.",
+    "s2Heading": "2. Comment traitons-nous vos données ?",
+    "s1ProcessorsLabel": "Autres prestataires de services.",
+    "s1ProcessorsText": "Vos photos téléversées et les fichiers générés sont stockés sur l'infrastructure Google Cloud Platform située dans l'Union européenne. Nous utilisons Resend pour envoyer les e-mails relatifs aux commandes et aux comptes.",
+    "s2Text": "Nous traitons vos données personnelles pour fournir, améliorer et administrer nos Services — y compris l'utilisation de votre photo téléversée pour générer (et, si vous demandez une correction, ajuster manuellement) le fichier que vous avez commandé —, communiquer avec vous, assurer la sécurité et la prévention de la fraude, et nous conformer à la loi. Nous pouvons également traiter vos données lorsque cela est nécessaire pour préserver ou protéger les intérêts vitaux d'une personne, par exemple pour prévenir un préjudice.",
+    "s3Heading": "3. Sur quelles bases légales nous appuyons-nous ?",
+    "s3Intro": "Si vous êtes situé dans l'UE ou au Royaume-Uni, nous nous appuyons sur les bases légales suivantes :",
+    "s3Bullet0Label": "Exécution d'un contrat —",
+    "s3Bullet0Text": "pour fournir les Services que vous avez achetés, y compris la conversion de votre photo téléversée en une page à colorier personnalisée et la livraison de vos fichiers.",
+    "s3Bullet1Label": "Consentement —",
+    "s3Bullet1Text": "vous pouvez retirer votre consentement à tout moment.",
+    "s3Bullet2Label": "Obligations légales —",
+    "s3Bullet2Text": "pour nous conformer aux exigences des autorités de police ou de réglementation.",
+    "s3Bullet3Label": "Intérêts vitaux —",
+    "s3Bullet3Text": "pour protéger vos intérêts vitaux ou ceux d'un tiers.",
+    "s4Heading": "4. Quand et avec qui partageons-nous vos données ?",
+    "s4Text": "Nous pouvons partager des informations dans le cadre, ou lors de négociations, d'une fusion, d'une vente d'actifs de l'entreprise, d'un financement ou d'une acquisition de tout ou partie de notre activité par une autre entreprise.",
+    "s5Heading": "5. Combien de temps conservons-nous vos données ?",
+    "s5Text": "Les photos téléversées sont stockées en toute sécurité et utilisées uniquement pour créer vos fichiers personnalisés. Nous les conservons pendant un maximum de 37 jours afin que vous puissiez accéder à vos résultats et les télécharger, et pour nous permettre de renvoyer votre lien de livraison si nécessaire. Après cela, elles sont définitivement supprimées.",
+    "s6Heading": "6. Cookies et technologies de suivi",
+    "s6Text": "Nous utilisons des cookies et des technologies de suivi similaires pour faire fonctionner et améliorer nos Services : des cookies essentiels, nécessaires au bon fonctionnement du site (ex. sécurité de la session) ; des cookies d'analyse (Google Analytics 4), utilisés pour comprendre l'utilisation du site ; et l'enregistrement de session (Microsoft Clarity), utilisé pour comprendre comment les visiteurs interagissent avec le site (ex. clics, défilement) — Clarity masque par défaut les champs de formulaire sensibles.",
+    "s7Heading": "7. Collectons-nous des données auprès de mineurs ?",
+    "s7Text": "Nous ne collectons, ne sollicitons ni ne commercialisons sciemment auprès d'enfants de moins de 18 ans. En utilisant les Services, vous déclarez avoir au moins 18 ans, ou être le parent ou le tuteur d'un tel mineur et consentir à son utilisation des Services.",
+    "s8Heading": "8. Quels sont vos droits en matière de confidentialité ?",
+    "s8Text1": "Dans certaines régions (EEE, Royaume-Uni, Suisse, Canada), vous disposez de droits, notamment le droit d'accéder à, de rectifier ou d'effacer vos données personnelles ; de limiter le traitement ; et de la portabilité des données. Contactez-nous à <email>hello@creabeastudio.com</email> pour exercer ces droits.",
+    "s8Text2": "Si vous êtes situé dans l'EEE ou au Royaume-Uni et pensez que nous traitons vos données de manière illicite, vous avez le droit de déposer une réclamation auprès de l'autorité de protection des données de votre État membre ou du Royaume-Uni. En Suisse, vous pouvez contacter le Préposé fédéral à la protection des données et à la transparence.",
+    "s9Heading": "9. Signaux Do-Not-Track",
+    "s9Text": "Nous ne répondons pas actuellement aux signaux Do-Not-Track des navigateurs, car aucune norme technologique uniforme pour la reconnaissance de ces signaux n'a encore été finalisée.",
+    "s10Heading": "10. Droits de confidentialité des résidents américains",
+    "s10Text": "Si vous êtes résident de Californie, du Colorado, du Connecticut ou d'autres États américains répertoriés, vous pouvez avoir le droit d'accéder à, de corriger, de supprimer ou d'obtenir une copie de vos données personnelles, et de refuser certains traitements. Nous n'avons pas vendu ni partagé de données personnelles avec des tiers à des fins commerciales au cours des 12 derniers mois, et nous ne le ferons pas à l'avenir. Pour exercer ces droits, envoyez un e-mail à <email>hello@creabeastudio.com</email>.",
+    "s11Heading": "11. Autres régions",
+    "s11Text": "Nous traitons les informations conformément au Privacy Act 1988 de l'Australie et au Privacy Act 2020 de la Nouvelle-Zélande, le cas échéant.",
+    "s12Heading": "12. Mises à jour de cette politique",
+    "s12Text": "Nous pouvons mettre à jour cette politique de confidentialité de temps à autre, comme indiqué par la date \"Dernière mise à jour\" ci-dessus.",
+    "s13Heading": "13. Nous contacter",
+    "s13Address": "CreaBeaStudio<br></br>Godfried van Rhenenlaan 27<br></br>Vollenhove, Overijssel 8325EV<br></br>Pays-Bas<br></br>E-mail : <email>hello@creabeastudio.com</email>",
+    "s13Rep": "Représentant EEE/Suisse : M van Veldhuizen — <email>hello@creabeastudio.com</email> — +31 631054925",
+    "s14Heading": "14. Consulter, mettre à jour ou supprimer vos données",
+    "s14Text": "Pour demander l'accès, la correction ou la suppression de vos données personnelles, veuillez nous envoyer un e-mail à <email>hello@creabeastudio.com</email>.",
+    "footerNote": "Cette politique de confidentialité a été créée à l'aide du générateur de politique de confidentialité de Termly."
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "lastUpdated": "Dernière mise à jour le 28 décembre 2026",
+    "intro1": "Nous sommes CreaBeaStudio (\"Société\", \"nous\", \"notre\"), une société enregistrée aux Pays-Bas à l'adresse Godfried van Rhenenlaan 27, Vollenhove 8325EV.",
+    "intro2": "Nous exploitons le site web <website>www.creabeastudio.com</website> (le \"Site\"), ainsi que tout autre produit ou service connexe faisant référence ou renvoyant à ces conditions légales (les \"Conditions légales\") (collectivement, les \"Services\").",
+    "intro3": "CreaBeaStudio propose un service permettant aux utilisateurs de téléverser des photos, qui sont traitées et transformées en pages à colorier personnalisées. Ces fichiers sont livrés numériquement pour un usage personnel.",
+    "intro4": "En accédant aux Services, vous avez lu, compris et accepté d'être lié par l'ensemble de ces Conditions légales. Les Services sont destinés aux utilisateurs âgés d'au moins 18 ans.",
+    "s1Heading": "1. Nos Services",
+    "s1Text": "Les Services ne sont pas conçus pour se conformer à des réglementations sectorielles spécifiques (HIPAA, FISMA, etc.). Vous ne devez pas utiliser les Services d'une manière qui violerait le Gramm-Leach-Bliley Act.",
+    "s2Heading": "2. Droits de propriété intellectuelle",
+    "s2Text": "Nous possédons ou détenons une licence sur l'ensemble des droits de propriété intellectuelle relatifs à nos Services, y compris le code source, les designs et le contenu (\"Contenu\") et les marques (\"Marques\"). Nous vous accordons une licence non exclusive, non transférable et révocable pour accéder aux Services, exclusivement pour un usage personnel et non commercial.",
+    "s3Heading": "3. Déclarations de l'utilisateur",
+    "s3Text": "En utilisant les Services, vous déclarez que : vous avez la capacité légale d'accepter ces conditions ; vous n'êtes pas mineur ; vous n'accéderez pas aux Services par des moyens automatisés ; et votre utilisation sera conforme à la loi applicable.",
+    "s4Heading": "4. Produits",
+    "s4Text": "Tous les produits sont soumis à disponibilité. Nous nous réservons le droit d'arrêter tout produit à tout moment. Les prix sont susceptibles de changer.",
+    "s5Heading": "5. Achats et paiement",
+    "s5Text": "Les achats sont traités par Stripe Managed Payments. Sold through Link, LLC, une société affiliée à Stripe, est le vendeur officiel (merchant of record) : elle encaisse votre paiement, collecte et reverse la TVA et la taxe de vente, et vous envoie votre reçu. Les prix incluent la TVA / taxe de vente le cas échéant. Vous vous engagez à fournir des informations de facturation exactes. Nous nous réservons le droit de refuser ou de limiter une commande et de corriger les erreurs de prix, même après le paiement.",
     "s6Heading": "6. Activités interdites",
     "s6Intro": "Vous acceptez de ne pas faire un usage abusif des Services, y compris (sans s'y limiter) tenter de nous frauder ou de frauder d'autres utilisateurs, contourner les fonctionnalités de sécurité, téléverser du code malveillant, ou utiliser des outils automatisés pour accéder aux Services. Spécifiquement pour nos Services :",
     "s6Bullet1Label": "Restrictions de contenu :",
@@ -257,19 +257,19 @@
   },
   "refund": {
     "title": "Politique de remboursement",
-    "lastUpdated": "Dernière mise à jour : 31 octobre 2026",
+    "lastUpdated": "Dernière mise à jour le 28 décembre 2026",
     "intro": "Tous les produits de CreaBeaStudio sont des téléchargements numériques : fichiers Color by Number personnalisés réalisés à partir de votre photo, Mystery Decoders, swatch cards et fiches de référence au format PDF. Les fichiers numériques étant livrés immédiatement et ne pouvant pas être retournés, nous ne proposons en général aucun remboursement une fois qu’un fichier a été produit ou livré.",
     "s1Heading": "Produits concernés",
     "s1Intro": "Cette politique s’applique à tous les produits téléchargeables que nous vendons :",
     "s1Bullet1": "Fichiers Color by Number personnalisés réalisés à partir de votre photo téléchargée",
-    "s1Bullet2": "Packs de swatch cards prêts à l’emploi",
-    "s1Bullet3": "Swatch cards personnalisées que vous créez vous-même, y compris les swatch cards combinées",
-    "s1Bullet4": "Mystery Decoders prêts à l’emploi et Mystery Decoders que vous créez vous-même",
+    "s1Bullet2": "Nuanciers et fiches de référence pour vos sets de feutres",
+    "s1Bullet3": "Nuanciers combinés à partir de plusieurs sets ou de codes individuels",
+    "s1Bullet4": "Mystery Decoders créés pour vos propres feutres",
     "s1Bullet5": "Tout autre fichier PDF ou numérique vendu sur notre site",
     "s2Heading": "Fichiers Color by Number personnalisés",
     "s2Text": "Chaque fichier est réalisé sur mesure à partir de votre photo ; nous ne pouvons donc pas proposer de remboursement une fois la production commencée. Si vous n’êtes pas satisfait du résultat, consultez « En cas de problème avec votre commande » ci-dessous.",
-    "s3Heading": "Swatch cards, Mystery Decoders et téléchargements prêts à l’emploi",
-    "s3Text": "Les swatch cards, les Mystery Decoders et les autres PDF prêts à l’emploi sont disponibles au téléchargement immédiatement après le paiement. Pour cette raison, nous ne proposons pas de remboursement pour simple changement d’avis une fois le lien de téléchargement livré. Veuillez vérifier la description du produit avant d’acheter, notamment les sets de marqueurs ou les couleurs inclus et la façon dont les couleurs sont organisées. Pour les produits que vous personnalisez vous-même, comme les swatch cards personnalisées et les Mystery Decoders à créer soi-même, veuillez bien vérifier les sets de marqueurs sélectionnés avant de payer. Si un fichier ne correspond pas à sa description, consultez la section suivante.",
+    "s3Heading": "Nuanciers et Mystery Decoders",
+    "s3Text": "Ces PDF sont créés à partir de votre sélection et disponibles immédiatement après le paiement. Nous ne remboursons donc pas en cas de changement d’avis. Vérifiez les sets sélectionnés avant de payer. Si un fichier ne correspond pas à sa description, consultez la section suivante.",
     "s4Heading": "En cas de problème avec votre commande",
     "s4Text": "Si vous recevez un fichier incorrect, un fichier qui ne correspond pas à la description du produit, un fichier qui ne s’ouvre pas ou ne se télécharge pas, ou si vous n’êtes pas satisfait du résultat pour toute autre raison, contactez-nous dans les 7 jours suivant la livraison à <email>hello@creabeastudio.com</email>. Indiquez-nous les détails de votre commande et ce qui ne va pas. Nous chercherons une solution avec vous, par exemple en envoyant un fichier corrigé ou, le cas échéant, en procédant à un remboursement.",
     "s5Heading": "Clients de l’UE et du Royaume-Uni",
@@ -279,7 +279,7 @@
     "s7Heading": "Restrictions de contenu",
     "s7Text": "Si votre photo téléchargée contient un contenu interdit par nos <termsLink>Conditions d’utilisation</termsLink> (p. ex. contenu explicite, violent ou haineux), votre commande sera annulée et remboursée automatiquement.",
     "s8Heading": "Modalités de remboursement",
-    "s8Text": "Les remboursements approuvés sont effectués sur votre moyen de paiement d’origine via Lemon Squeezy, généralement sous 5 à 10 jours ouvrés.",
+    "s8Text": "Les remboursements approuvés sont versés sur votre moyen de paiement d’origine via Stripe (Link), généralement sous 5 à 10 jours ouvrés. En tant que vendeur, Link peut aussi traiter les demandes de remboursement selon sa propre politique.",
     "s9Heading": "Nous contacter",
     "s9Address": "CreaBeaStudio<br></br>Godfried van Rhenenlaan 27<br></br>Vollenhove 8325EV<br></br>Pays-Bas<br></br>E-mail : <email>hello@creabeastudio.com</email>"
   },
@@ -329,7 +329,7 @@
     "labelBeginner": "Débutant",
     "labelIntermediate": "Intermédiaire",
     "labelAdvanced": "Avancé",
-   "categoryFamily": "Famille",
+    "categoryFamily": "Famille",
     "categoryPets": "animaux de compagnie",
     "categoryCelebrations": "célébrations",
     "categoryOthers": "autres",
@@ -348,7 +348,7 @@
     },
     "setsSelected": "{count} ensemble(s) sélectionné(s)"
   },
-"ColorConverter": {
+  "ColorConverter": {
     "title": "Convertisseur de couleurs",
     "subtitle": "Saisis une couleur et trouve le feutre le plus proche disponible, et, si tu le souhaites, parmi ta propre collection.",
     "disclaimer": "Les correspondances sont calculées en trouvant le marqueur le plus proche de votre couleur saisie, à l'aide du Delta E (CIE 1976). S'agissant d'une comparaison numérique, les résultats visuels varient selon votre écran, l'éclairage et le type de papier. Nos valeurs chromatiques mesurées peuvent légèrement différer de l'encre réelle, veuillez donc toujours tester vos feutres sur un brouillon. Considérez ces correspondances comme une bonne base de départ plutôt que comme une garantie absolue.",
@@ -415,7 +415,7 @@
     "subtitle": "Téléchargez le nuancier d'un coloriage, cliquez sur chaque pastille et obtenez un guide de marqueurs prêt à l'emploi.",
     "disclaimer": "Les correspondances sont calculées en échantillonnant les couleurs que vous cliquez dans votre nuancier importé et en trouvant le marqueur le plus proche pour chacune, à l'aide du Delta E (CIE 1976). S'agissant d'une comparaison numérique, les résultats visuels varient selon votre écran, l'éclairage et le type de papier. Nos valeurs chromatiques mesurées peuvent légèrement différer de l'encre réelle, veuillez donc toujours tester vos feutres sur un brouillon. Considérez ces correspondances comme une bonne base de départ plutôt que comme une garantie absolue.",
     "resetButton": "Réinitialiser",
-      "crossLink": {
+    "crossLink": {
       "text": "Besoin de vérifier une seule couleur ?",
       "linkText": "Essayez le convertisseur de couleurs →"
     },
@@ -493,7 +493,7 @@
       "linkText": "Essayez Crée ta page Coloriage par Numéro →"
     }
   },
- "BrandConverter": {
+  "BrandConverter": {
     "title": "Convertisseur de Marques",
     "subtitle": "Convertissez entre Languo et Guangna — un code à la fois, ou faites correspondre un set entier en une seule fois.",
     "disclaimer": "Les correspondances sont calculées en convertissant les valeurs de couleur mesurées et en recherchant les marqueurs les plus proches selon la distance colorimétrique, à l'aide de Delta E (CIE 1976). Comme il s'agit d'une comparaison numérique, les résultats visuels varieront selon votre écran, l'éclairage et le type de papier. Nos valeurs de couleur mesurées peuvent légèrement différer de l'encre réelle ; testez donc toujours vos marqueurs sur une feuille de brouillon. Considérez ces correspondances comme un point de départ utile plutôt qu'une garantie parfaite.",
@@ -579,205 +579,85 @@
       "text": "Si cela vous a fait gagner du temps, un café est toujours apprécié ☕",
       "button": "Offrez-moi un café"
     }
-},
-"ReferenceGuide": {
-  "title": "Guide de référence",
-  "subtitle": "Recherchez le code d'un feutre, parcourez les couleurs d'un set ou comparez deux sets. Pour Guangna et Languo.",
-  "byCode": {
-    "heading": "Rechercher un code",
-    "description": "Saisissez un code Guangna ou Languo pour voir sa couleur et dans quels sets il se trouve.",
-    "placeholder": "p. ex. 330, HG-A01 ou BR-702",
-    "button": "Rechercher",
-    "metallicNote": "Il s'agit d'un feutre métallique.",
-    "glitterNote": "Il s'agit d'un stylo à paillettes.",
-    "hgNote": "Il s'agit d'un feutre High Gloss.",
-    "foundIn": "Présent dans {count, plural, one {# set} other {# sets}} :",
-    "notInAnySet": "Ce code ne figure dans aucun set."
   },
-  "bySet": {
-    "heading": "Parcourir un set",
-    "description": "Choisissez une marque et un set pour voir toutes ses couleurs.",
-    "noneSelected": "Choisir un set...",
-    "codeCount": "{count} couleurs"
+  "ReferenceGuide": {
+    "title": "Guide de référence",
+    "subtitle": "Recherchez le code d'un feutre, parcourez les couleurs d'un set ou comparez deux sets. Pour Guangna et Languo.",
+    "byCode": {
+      "heading": "Rechercher un code",
+      "description": "Saisissez un code Guangna ou Languo pour voir sa couleur et dans quels sets il se trouve.",
+      "placeholder": "p. ex. 330, HG-A01 ou BR-702",
+      "button": "Rechercher",
+      "metallicNote": "Il s'agit d'un feutre métallique.",
+      "glitterNote": "Il s'agit d'un stylo à paillettes.",
+      "hgNote": "Il s'agit d'un feutre High Gloss.",
+      "foundIn": "Présent dans {count, plural, one {# set} other {# sets}} :",
+      "notInAnySet": "Ce code ne figure dans aucun set."
+    },
+    "bySet": {
+      "heading": "Parcourir un set",
+      "description": "Choisissez une marque et un set pour voir toutes ses couleurs.",
+      "noneSelected": "Choisir un set...",
+      "codeCount": "{count} couleurs"
+    },
+    "compare": {
+      "heading": "Comparer deux sets",
+      "description": "Choisissez une marque et deux sets de cette marque pour voir quelles couleurs ne se trouvent que dans l'un des deux et lesquelles ils partagent, par exemple Guangna 168 contre 360.",
+      "setA": "Set A",
+      "setB": "Set B",
+      "noneSelected": "Choisir un set...",
+      "sameSetWarning": "Vous avez choisi deux fois le même set. Choisissez deux sets différents à comparer.",
+      "totalColors": "{count} couleurs",
+      "inBoth": "Dans les deux sets : {count} couleurs",
+      "identical": "Ces deux sets contiennent exactement les mêmes couleurs.",
+      "subset": "{small} est entièrement inclus dans {big}.",
+      "noOverlap": "Ces deux sets n'ont aucune couleur en commun.",
+      "onlyIn": "Uniquement dans {set} ({count})",
+      "bothHeading": "Dans les deux sets ({count})",
+      "nothingHere": "Aucune couleur."
+    },
+    "errors": {
+      "codeNotFound": "Le code {code} est introuvable."
+    },
+    "crossLink": {
+      "swatchText": "Envie d'organiser ou de tester vos feutres ?",
+      "swatchLink": "Essayez le Créateur de cartes d'échantillons",
+      "brandText": "Vous cherchez des couleurs proches entre Guangna et Languo ?",
+      "brandLink": "Essayez le Convertisseur de marques"
+    },
+    "donate": {
+      "text": "Ce guide vous est utile ? Vous pouvez soutenir CreaBeaStudio avec un café.",
+      "button": "Offrez-moi un café"
+    }
   },
-  "compare": {
-    "heading": "Comparer deux sets",
-    "description": "Choisissez une marque et deux sets de cette marque pour voir quelles couleurs ne se trouvent que dans l'un des deux et lesquelles ils partagent, par exemple Guangna 168 contre 360.",
-    "setA": "Set A",
-    "setB": "Set B",
-    "noneSelected": "Choisir un set...",
-    "sameSetWarning": "Vous avez choisi deux fois le même set. Choisissez deux sets différents à comparer.",
-    "totalColors": "{count} couleurs",
-    "inBoth": "Dans les deux sets : {count} couleurs",
-    "identical": "Ces deux sets contiennent exactement les mêmes couleurs.",
-    "subset": "{small} est entièrement inclus dans {big}.",
-    "noOverlap": "Ces deux sets n'ont aucune couleur en commun.",
-    "onlyIn": "Uniquement dans {set} ({count})",
-    "bothHeading": "Dans les deux sets ({count})",
-    "nothingHere": "Aucune couleur."
+  "cookieConsent": {
+    "heading": "Cookies",
+    "body": "Nous utilisons des cookies pour faire fonctionner ce site et, si tu l'acceptes, pour comprendre comment les visiteurs l'utilisent. Les cookies essentiels sont toujours activés.",
+    "essentialLabel": "Essentiels",
+    "essentialDesc": "Nécessaires au fonctionnement du site (ex. sécurité de la session). Toujours activés.",
+    "analyticsLabel": "Analytique & enregistrement de session",
+    "analyticsDesc": "Google Analytics 4 et Microsoft Clarity, pour comprendre comment les visiteurs utilisent le site.",
+    "acceptAll": "Tout accepter",
+    "essentialOnly": "Essentiels uniquement",
+    "managePreferences": "Gérer les préférences",
+    "savePreferences": "Enregistrer les préférences"
   },
-  "errors": {
-    "codeNotFound": "Le code {code} est introuvable."
-  },
-  "crossLink": {
-    "swatchText": "Envie d'organiser ou de tester vos feutres ?",
-    "swatchLink": "Essayez le Créateur de cartes d'échantillons",
-    "brandText": "Vous cherchez des couleurs proches entre Guangna et Languo ?",
-    "brandLink": "Essayez le Convertisseur de marques"
-  },
-  "donate": {
-    "text": "Ce guide vous est utile ? Vous pouvez soutenir CreaBeaStudio avec un café.",
-    "button": "Offrez-moi un café"
-  }
-},
-    "cookieConsent": {
-  "heading": "Cookies",
-  "body": "Nous utilisons des cookies pour faire fonctionner ce site et, si tu l'acceptes, pour comprendre comment les visiteurs l'utilisent. Les cookies essentiels sont toujours activés.",
-  "essentialLabel": "Essentiels",
-  "essentialDesc": "Nécessaires au fonctionnement du site (ex. sécurité de la session). Toujours activés.",
-  "analyticsLabel": "Analytique & enregistrement de session",
-  "analyticsDesc": "Google Analytics 4 et Microsoft Clarity, pour comprendre comment les visiteurs utilisent le site.",
-  "acceptAll": "Tout accepter",
-  "essentialOnly": "Essentiels uniquement",
-  "managePreferences": "Gérer les préférences",
-  "savePreferences": "Enregistrer les préférences"
-},
-"readyMadePacks": {
-    "heading": "🎨 Cartes de nuancier préorganisées",
-    "description": "Obtiens un ensemble complet, déjà organisé par famille de couleurs et classé du plus clair au plus foncé.",
-    "colorCount": "{count} couleurs",
-    "buy": "Acheter",
-    "comboHeading": "Set mixte combiné Guangna / Languo",
-    "comingSoon": "Bientôt disponible",
-    "disclaimer": "Chaque pack comprend le modèle précoloré, le modèle vierge, la fiche de référence et les instructions d'impression et d'assemblage.",
-    "linkNotSetUp": "Lien de paiement pas encore configuré",
-    "linkNeeded": "Lien manquant",
-    "a4Label": "A4",
-    "usLabel": "US"
+  "readyMadePacks": {
+    "colorCount": "{count} couleurs"
   },
   "swatchCreator": {
     "pageTitle": "Créateur de cartes de nuancier",
     "pageSubtitle": "Choisis un ensemble de cartes préorganisées ou crée tes propres cartes personnalisées à imprimer pour n'importe quelle collection de marqueurs Guangna ou Languo.",
     "brushAlt": "Feutre pinceau Guangna",
-    "diyToggleTitle": "🎨 Cartes de nuancier personnalisées",
-    "howToUse": {
-      "title": "Comment utiliser cet outil ?",
-      "intro": "Tu peux générer des cartes de nuancier personnalisées, spécialement conçues pour tes marqueurs pinceaux acryliques Guangna et Languo.",
-      "steps": [
-        {
-          "text": "Sélectionne tes marqueurs : Choisis les sets spécifiques ou les codes couleur individuels que tu possèdes.",
-          "subSteps": [
-            "Les marqueurs sont regroupés par famille de couleurs et classés du plus clair au plus foncé.",
-            "Si un marqueur appartient à plusieurs familles de couleurs, cela est indiqué dans sa case.",
-            "Glisse-dépose pour réorganiser les couleurs au sein d'une même famille, ou supprime celles dont tu n'as pas besoin."
-          ]
-        },
-        {
-          "text": "Télécharge et imprime : Clique sur le bouton de téléchargement pour générer tes cartes personnalisées, imprime-les et amuse-toi à créer ton nuancier !"
-        }
-      ]
-    },
-    "pricingNote": "🎁 Essaye gratuitement ! Crée et télécharge tes {freeLimit} premières couleurs (une page entière) 100 % gratuitement. Pour un prix minime, tu peux débloquer l'ensemble de ton nuancier sur mesure. Si tu souhaites télécharger l'aperçu gratuit, règle d'abord la disposition des cartes sur « Plusieurs familles par carte ».",
-    "colorFamilyMethod": {
-      "title": "Comment les familles de couleurs sont créées",
-      "intro": "Afin de concevoir le système d'organisation le plus intuitif possible, les regroupements de couleurs ont été définis selon un processus en trois étapes :",
-      "steps": [
-        "Mesure : Nous avons relevé les valeurs de couleur et les avons converties en teinte, saturation et luminosité (HSL) pour analyser chaque nuance de manière mathématique.",
-        "Contexte de la marque : Nous avons croisé ces valeurs avec les noms et codes d'origine utilisés par la marque.",
-        "Évaluation visuelle : Enfin, nous avons ajusté l'ordre à l'œil nu."
-      ],
-      "closing": "L'ordre obtenu est délibérément pensé pour créer un dégradé fluide et agréable à l'œil, plutôt qu'une disposition strictement mathématique. Comme certaines couleurs se situent naturellement entre deux familles (comme un bleu-vert éclatant), elles sont incluses dans les deux afin que tu ne les manques pas.",
-      "tip": "Vois ces cartes comme un point de départ expert et pratique — tu peux les personnaliser selon ta propre interprétation des couleurs !",
-      "note": "Remarque : Les couleurs métalliques ne sont pas incluses dans le regroupement par familles de couleurs."
-    },
-    "tabs": {
-      "guangnaSet": "Set Guangna",
-      "guangnaCodes": "Codes Guangna",
-      "languoSet": "Set Languo",
-      "languoCodes": "Codes Languo",
-      "colorFamily": "Famille de couleurs"
-    },
-    "resetFilters": "↺ Réinitialiser les filtres",
-    "placeholders": {
-      "guangnaSetSearch": "Rechercher un set Guangna…",
-      "languoSetSearch": "Rechercher un set Languo…",
-      "guangnaCodeSearch": "Rechercher par code ou nom…",
-      "languoCodeSearch": "Rechercher par code Languo…"
-    },
-    "hints": {
-      "pickSet": "Choisis un set ci-dessus pour parcourir ses couleurs.",
-      "typeGuangnaCode": "Commence à taper pour rechercher des codes Guangna.",
-      "typeLanguoCode": "Commence à taper pour rechercher des codes Languo.",
-      "pickFamily": "Choisis une famille de couleurs ci-dessus pour parcourir ses couleurs."
-    },
-    "metallicNote": "Remarque : Les feutres métalliques ne sont pas inclus.",
-    "addAll": "Ajouter {count, plural, one {# couleur} other {# couleurs}}",
-    "selectFamilyPlaceholder": "— Sélectionner une famille de couleurs —",
-    "autocomplete": {
-      "clearSelection": "✕ Effacer la sélection",
-      "noMatches": "Aucun résultat"
-    },
-    "selectedColors": "Sélection ({count, plural, one {# couleur} other {# couleurs}})",
-    "selectedColorsWithFamilies": "Sélection ({count, plural, one {# couleur} other {# couleurs}}, {familyCount, plural, one {# famille de couleurs} other {# familles de couleurs}})",
-    "undo": "↺ Annuler",
-    "clearAll": "Tout effacer",
-    "dragHint": "💡 Glisse une couleur sur une autre au sein de sa famille pour la réorganiser.",
-    "emptySelection": "Glisse des couleurs ici, ou clique sur une pastille à gauche pour l'ajouter.",
-    "familyActions": {
-      "downloadFamily": "Télécharger uniquement cette famille de couleurs",
-      "downloadFamilyLocked": "Inclus dans le téléchargement complet une fois ton set débloqué ci-dessous",
-      "removeFamily": "Retirer cette famille de couleurs de la sélection"
-    },
-    "a11y": {
-      "removeFromFamily": "Retirer {code} de {family}",
-      "moveBack": "Remettre {code} à sa position d'origine"
-    },
-    "alsoIn": "aussi dans : {families}",
-    "toast": {
-      "added": "Ajouté à ta sélection",
-      "addedMany": "{count, plural, one {# couleur ajoutée à ta sélection} other {# couleurs ajoutées à ta sélection}}"
-    },
-    "undoLabels": {
-      "removedItem": "{label} supprimé",
-      "removedItemFromFamily": "{label} retiré de {family}",
-      "removedFamily": "{family} supprimée ({count, plural, one {# couleur} other {# couleurs}})",
-      "clearedAll": "Tout effacé ({count, plural, one {# couleur} other {# couleurs}})"
-    },
     "options": {
-      "swatchStyle": "Style de pastille",
-      "swatchStyleFilled": "Remplie (affiche la couleur)",
-      "swatchStyleBlank": "Vide (contour seul, pour un nuançage manuel)",
       "bundleHole": "Trou de regroupement (en-tête)",
       "holeNone": "Aucun",
       "holeLeft": "Gauche",
       "holeCenter": "Centre",
-      "holeRight": "Droite",
-      "cardLayout": "Disposition des cartes",
-      "layoutPerFamily": "Une famille de couleurs par carte",
-      "layoutPacked": "Plusieurs familles par carte",
-      "paperSize": "Format de papier",
-      "paperA4": "A4",
-      "paperLetter": "US Letter"
+      "holeRight": "Droite"
     },
-    "cardCountSummary": "{cardCount, plural, one {# carte} other {# cartes}} ({colorCount, plural, one {# pastille} other {# pastilles}}, jusqu'à 12 par carte, 4 par page paysage)",
-    "errors": {
-      "saveSelection": "Impossible d'enregistrer ta sélection. Réessaie ou contacte hello@creabeastudio.com.",
-      "startCheckout": "Impossible de lancer le paiement. Réessaie ou contacte hello@creabeastudio.com.",
-      "generic": "Une erreur s'est produite. Réessaie ou contacte hello@creabeastudio.com."
-    },
-    "checkoutOpened": {
-      "line1": "🔗 Le paiement s'est ouvert dans un nouvel onglet — termine ton paiement là-bas pour débloquer ton set. Ne t'inquiète pas, cette page reste ouverte ici.",
-      "line2": "📧 Téléchargement instantané : ton fichier se télécharge automatiquement après le paiement, et un lien de secours te sera envoyé par e-mail par Lemon Squeezy (notre prestataire de paiement).",
-      "orderReference": "Référence de commande : {id}"
-    },
-    "paywallStatus": "Tu as sélectionné {count, plural, one {# couleur} other {# couleurs}} — les {limit} premières (une page complète) sont gratuites. Débloque l'ensemble complet pour {price}.",
     "actions": {
-      "downloadFreePreview": "Télécharger l'aperçu gratuit (les {limit} premières)",
-      "unlockFullSet": "Débloquer l'ensemble complet — {price}",
-      "downloadBlankTemplate": "Télécharger le modèle vierge",
-      "downloadAll": "Télécharger tout en PDF",
-      "generating": "Génération en cours…",
-      "redirecting": "Redirection…"
+      "generating": "Génération en cours…"
     }
   },
   "create": {
@@ -848,7 +728,9 @@
       "largerAreas": "Zones de coloriage plus grandes",
       "ultraDetailed": "Design ultra détaillé",
       "revertPrevious": "↺ Le précédent était mieux",
-      "individualMarkers": "{count, plural, one {# feutre individuel} other {# feutres individuels}}"
+      "individualMarkers": "{count, plural, one {# feutre individuel} other {# feutres individuels}}",
+      "naturalPreviewLabel": "Aperçu en couleurs naturelles",
+      "naturalPreviewNote": "Cet aperçu utilise les couleurs de votre photo. Elles ne sont pas associées à des feutres précis."
     },
     "step4": {
       "title": "Étape 4 : 📄 Format de papier",
@@ -930,7 +812,7 @@
       "preparingCheckout": "⏳ Préparation du paiement…"
     }
   },
- "apiErrors": {
+  "apiErrors": {
     "NO_IMAGE": "Aucune image fournie.",
     "EMAIL_REQUIRED": "Merci de saisir ton adresse e-mail.",
     "SAVE_FAILED": "Une erreur s'est produite lors de l'enregistrement de ta commande. Réessaie ou contacte hello@creabeastudio.com.",
@@ -982,7 +864,7 @@
         "shopLinkLanguo": "Acheter des marqueurs Languo →",
         "languoAffiliateDisclosure": "Il s'agit d'un lien d'affiliation : si tu achètes quelque chose via ce lien, je perçois une petite commission, sans frais supplémentaires pour toi."
       },
-      "footerNote": "💡 Des questions sur ta commande ? Réponds simplement à cet e-mail ou contacte-nous à hello@creabeastudio.com."
+      "footerNote": "💡 Des questions sur ta commande ? Réponds simplement à cet e-mail ou contacte-nous à hello@creabeastudio.com. Vous avez accepté la livraison immédiate de votre fichier numérique et reconnu que vous perdez ainsi votre droit de rétractation de 14 jours."
     },
     "reminder": {
       "subject": "🎨 Petit rappel — tes fichiers Coloriage par Numéro t'attendent (Commande #{orderId})",
@@ -1012,46 +894,12 @@
     "errorNoRefSuffix": "pour obtenir de l'aide.",
     "pdfGenerationError": "Une erreur s'est produite lors de la génération de ton PDF. Réessaie, ou contacte hello@creabeastudio.com avec ta référence de commande."
   },
-    "mysteryDecoder": {
-      "pageTitle": "Moins de temps à assortir, plus de temps à colorier",
-      "modeReadyMadeLabel": "Nuanciers prêts à l'emploi",
-      "modeCustomLabel": "Crée le tien",
-      "intro": "Si vous aimez le coloriage mystère numéroté mais que l'association des couleurs vous freine — ou que vous n'êtes tout simplement pas sûr(e) d'avoir choisi les meilleures teintes — nous avons la solution. Pour obtenir instantanément les meilleurs résultats avec vos feutres, nous avons créé des guides de décodage couleur complets pour les livres de coloriage mystère les plus populaires, de Princesses aux Grands Classiques.",
-      "whatsIncludedTitle": "Que contiennent les fichiers de décodage ?",
-      "featureA4Letter": "Mise en page parfaite à l'impression, aussi bien en A4 qu'en US Letter.",
-      "featureDualCoding": "Double codage couleur : chaque page indique à la fois les codes couleur d'origine et les codes marqueurs correspondants de votre marque, pour choisir la bonne teinte sans deviner.",
-      "featureCompleteCoverage": "Couverture intégrale du livre : nuancier décodeur pour toutes les pages mystères par tome.",
-      "featureFreePreviewLabel": "À l'essai avant d'acheter :",
-      "featureFreePreviewText": "téléchargez gratuitement le décodage de la première page.",
-      "priceNote": "Tome complet — nuancier décodeur pour l'intégralité des pages — 7,50 €",
-      "selectBookLabel": "Choisissez un livre",
-      "selectSetLabel": "Choisissez votre set Guangna",
-      "selectBrandLabel": "Choisissez votre marque",
-      "freePreview": "Aperçu gratuit (page 1)",
-      "buy": "Acheter",
-      "comingSoon": "Bientôt disponible",
-      "linkNotSetUp": "Lien de paiement pas encore configuré",
-      "linkNeeded": "Lien manquant",
-      "metallicsNote": "Même assortiment que le set 360 — les marqueurs métalliques ne sont pas utilisés.",
-      "disclaimer": "Référence indépendante d'assortiment de couleurs, réalisée par des passionné(e)s. Aucune affiliation, approbation ou licence avec un éditeur, illustrateur ou marque de livre de coloriage.",
-      "books": {
-        "princess": "Princesses Tome 1",
-        "princessVol2": "Princesses Tome 2",
-        "greatClassicsVol1": "Les Grands Classiques Tome 1",
-        "greatClassicsVol2": "Les Grands Classiques Tome 2",
-        "greatClassicsVol3": "Les Grands Classiques Tome 3",
-        "greatClassicsVol4": "Les Grands Classiques Tome 4",
-        "greatClassicsVol11": "Les Grands Classiques Tome 11",
-        "greatClassicsVol13": "Les Grands Classiques Tome 13",
-        "fantastiques": "Fantastiques",
-        "tresgrandsclassiques": "Tres Grands Classiques",
-        "herosvillains": "Héros vs Méchants",
-        "mondesfantastiques": "Mondes Fantastiques",
-        "specialportraits": "Special Portraits",
-        "pokemon": "Pokemon"
-    }
+  "mysteryDecoder": {
+    "pageTitle": "Moins de temps à assortir, plus de temps à colorier",
+    "intro": "Vous aimez le coloriage mystère numéroté, mais pas l’association des couleurs ? Choisissez votre livre et les feutres que vous possédez, découvrez un aperçu gratuit et téléchargez un décodeur de couleurs adapté à vos feutres.",
+    "disclaimer": "Référence indépendante d'assortiment de couleurs, réalisée par des passionné(e)s. Aucune affiliation, approbation ou licence avec un éditeur, illustrateur ou marque de livre de coloriage."
   },
-      "mysteryDecoderCustom": {
+  "mysteryDecoderCustom": {
     "selectBookLabel": "Choisis ton livre",
     "selectGuangnaSetsLabel": "Tes sets de feutres Guangna",
     "selectLanguoSetsLabel": "Tes sets de feutres Languo",
@@ -1061,7 +909,7 @@
     "generatePreviewButton": "Générer un aperçu gratuit",
     "generatingButton": "Génération de l'aperçu...",
     "resetButton": "Réinitialiser",
-    "unlockFullDecoderButton": "Débloquer le nuancier complet ({price})",
+    "unlockFullDecoderButton": "Débloquer le nuancier complet ({price}",
     "unlockingButton": "Redirection vers le paiement...",
     "noSetsSelectedError": "Choisis au moins un set de feutres (ou saisis quelques codes en ta possession) avant de générer un aperçu.",
     "noMatchError": "Aucun code ne correspond à ce livre — essaie de sélectionner un autre set.",
@@ -1104,5 +952,86 @@
       "GENERATION_FAILED": "Impossible de générer ton nuancier. Rafraîchis la page ou contacte-nous.",
       "UNKNOWN": "Rafraîchis la page ou contacte-nous pour obtenir de l'aide."
     }
+  },
+  "swatchSets": {
+    "heading": "🎨 Nuanciers pour vos sets de feutres",
+    "description": "Sélectionnez les sets de feutres que vous possédez et téléchargez des nuanciers classés par couleur, avec les instructions d’impression, une vue d’ensemble de référence et des cartes vierges pour A4 et US Letter.",
+    "tilesHint": "Vous pouvez choisir un ou plusieurs sets. Plusieurs sets sont réunis en un seul nuancier, et les couleurs en double n’apparaissent qu’une fois.",
+    "otherSetsTitle": "Pas dans la liste ? Ajoutez un autre set",
+    "otherSetsHint": "Cela comprend tous les sets et séries plus petits.",
+    "guangnaOther": "Guangna",
+    "languoOther": "Languo",
+    "addAnotherSet": "ajouter un autre set…",
+    "removeSet": "Retirer {name}",
+    "start": "Aperçu",
+    "pickSetsHint": "Cochez au moins un set pour commencer.",
+    "summary": "{pens, plural, one {# feutre} other {# feutres}} sur {cards, plural, one {# carte} other {# cartes}}",
+    "notInColorOrder": "Les feutres métallisés et pailletés ne suivent pas l’ordre des couleurs. Ils sont placés à la fin, par marque.",
+    "overviewTitle": "Vos nuanciers",
+    "overviewHint": "Voici l’ordre de vos nuanciers, du clair au foncé dans chaque famille de couleurs. Vous voulez d’autres feutres ou un autre ordre ? Cliquez sur Personnaliser / changer l’ordre.",
+    "backToSets": "← Modifier les sets",
+    "backToOverview": "← Retour à la vue d’ensemble",
+    "customize": "Personnaliser / changer l’ordre",
+    "downloadPreview": "Télécharger l’aperçu gratuit",
+    "downloadFull": "Télécharger le set complet",
+    "comingSoon": "Le paiement sera bientôt disponible.",
+    "generating": "Génération…",
+    "fullSetPrice": "Set complet : €{price}",
+    "openingCheckout": "Ouverture du paiement…",
+    "checkoutError": "Impossible de lancer le paiement. Veuillez réessayer ou écrire à hello@creabeastudio.com.",
+    "previewNote": "Le téléchargement gratuit contient les instructions d’impression et jusqu’à {limit} couleurs sur des cartes en continu. Le set complet contient tous les nuanciers par famille de couleurs et une vue d’ensemble.",
+    "downloadError": "Impossible de créer le PDF. Veuillez réessayer.",
+    "colorsGuide": "Les couleurs à l’écran et sur papier sont indicatives. Elles ne correspondent jamais exactement à l’encre réelle.",
+    "reset": "Réinitialiser",
+    "codesLabel": "Ajouter des feutres par code",
+    "codesAdd": "Ajouter",
+    "codesUnknown": "Non reconnu : {codes}",
+    "shapeLabel": "Forme des cases (set complet)",
+    "shapeNote": "Le téléchargement gratuit utilise toujours des rectangles.",
+    "shapes": {
+      "rectangle": "Rectangle - par défaut",
+      "heart": "Cœur",
+      "star": "Étoile",
+      "cloud": "Nuage",
+      "flower": "Fleur",
+      "butterfly": "Papillon",
+      "cat": "Chat"
     }
+  },
+  "swatchCustom": {
+    "howTo": {
+      "steps": [
+        {
+          "text": "Ajoutez vos feutres.",
+          "subSteps": [
+            "Ajoutez un set entier, saisissez ou collez des codes de feutres, ou ajoutez une famille de couleurs complète.",
+            "Un feutre ajouté deux fois n’apparaît qu’une fois."
+          ]
+        },
+        {
+          "text": "Organisez-les (facultatif).",
+          "subSteps": [
+            "Faites glisser un feutre vers une autre famille de couleurs pour l’y déplacer, ou déposez-le devant un autre feutre pour changer l’ordre.",
+            "Sur téléphone ou tablette : touchez un feutre, puis touchez Déplacer ici sur la famille voulue.",
+            "Utilisez le bouton flèche d’un feutre déplacé pour le remettre à sa place d’origine."
+          ]
+        },
+        {
+          "text": "Téléchargez et imprimez : vous recevez les instructions d’impression, une vue d’ensemble de référence et des nuanciers vierges. Un seul fichier s’imprime en A4 et en US Letter."
+        }
+      ]
+    },
+    "a11y": {
+      "remove": "Retirer {code}",
+      "moveBack": "Remettre {code} à sa place d’origine"
+    },
+    "undo": "↺ Annuler",
+    "moveHere": "Déplacer ici",
+    "removeFamily": "Retirer cette famille",
+    "emptySelection": "Rien ici pour l’instant. Revenez en arrière pour choisir des sets ou ajouter des codes.",
+    "notInColorOrderShort": "hors ordre des couleurs"
+  },
+  "consent": {
+    "withdrawal": "J’accepte que mon fichier numérique soit créé et livré immédiatement, et je comprends que je perds alors mon droit de rétractation de 14 jours."
   }
+}

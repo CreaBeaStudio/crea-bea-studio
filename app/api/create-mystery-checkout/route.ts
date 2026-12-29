@@ -1,103 +1,77 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getMysteryDecoderVariant } from "@/lib/mysteryDecoderPricing";
+import { createManagedCheckoutSession, getPriceIdByLookupKey, SITE_URL } from "@/lib/stripe";
 
 // Save this file as app/api/create-mystery-checkout/route.ts
 //
 // [crea-bea-studio]
 //
-// Mirrors create-swatch-checkout/route.ts's pattern, simplified for a
-// flat-price single-variant product -- no band/variant lookup by
-// colorCount or paperSize, just the one Mystery Decoder variant every
-// time.
+// REWRITTEN for Stripe (Lemon Squeezy -> Stripe migration). Same request
+// body ({ orderId, email, locale }) and same locale-aware redirect as
+// before (/{locale}/mystery-decoder-download?order=...), so the client
+// code needs no change.
 //
-// redirectUrl is locale-aware (/{locale}/mystery-decoder-download?...),
-// same fix as the swatch route's 2026-07-27 update -- caller sends a
-// `locale` field ("en" or "fr"), falls back to "en" if missing or
-// unrecognized. `locale` is also written into the LemonSqueezy
-// checkout's custom_data so the webhook can send the backup email in
-// the right language.
+// The price (EUR 7.50 excl. VAT) lives in Stripe and is found by the
+// lookup key "mystery-decoder". To change the price later, change it in
+// the Stripe dashboard; no code change needed.
+//
+// Error codes: "ORDER_ID_REQUIRED", "MYSTERY_VARIANT_UNAVAILABLE" (kept
+// as the code for "price not found" so existing translations still apply),
+// "CHECKOUT_UNAVAILABLE", "CHECKOUT_FAILED".
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://creabeastudio.com";
 const SUPPORTED_LOCALES = new Set(["en", "fr"]);
+const PRICE_LOOKUP_KEY = "mystery-decoder";
 
 export async function POST(req: NextRequest) {
   try {
-    const { orderId, email, locale } = (await req.json()) as {
+    const { orderId, email, locale, withdrawalConsent } = (await req.json()) as {
+      withdrawalConsent?: boolean;
       orderId: string;
       email?: string;
       locale?: string;
     };
 
+    // The customer must have ticked the checkbox (right of withdrawal).
+    if (withdrawalConsent !== true) {
+      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 400 });
+    }
     if (!orderId) {
       return NextResponse.json({ error: "ORDER_ID_REQUIRED" }, { status: 400 });
     }
 
-    const variant = getMysteryDecoderVariant();
-    if (!variant?.variantId) {
-      console.error("No LemonSqueezy variant configured for Custom Mystery Decoder");
-      return NextResponse.json({ error: "MYSTERY_VARIANT_UNAVAILABLE" }, { status: 500 });
-    }
-
-    const apiKey = process.env.LEMONSQUEEZY_API_KEY;
-    const storeId = process.env.LEMONSQUEEZY_STORE_ID;
-    if (!apiKey || !storeId) {
-      console.error("Missing LemonSqueezy credentials (LEMONSQUEEZY_API_KEY / LEMONSQUEEZY_STORE_ID)");
+    if (!process.env.STRIPE_SECRET_KEY) {
+      console.error("Missing Stripe credentials (STRIPE_SECRET_KEY)");
       return NextResponse.json({ error: "CHECKOUT_UNAVAILABLE" }, { status: 500 });
     }
 
-    const resolvedLocale = SUPPORTED_LOCALES.has(locale || "") ? (locale as string) : "en";
-    const redirectUrl = `${SITE_URL}/${resolvedLocale}/mystery-decoder-download?order=${encodeURIComponent(orderId)}`;
+    const priceId = await getPriceIdByLookupKey(PRICE_LOOKUP_KEY);
+    if (!priceId) {
+      console.error(`No active Stripe price with lookup key "${PRICE_LOOKUP_KEY}" for the Custom Mystery Decoder`);
+      return NextResponse.json({ error: "MYSTERY_VARIANT_UNAVAILABLE" }, { status: 500 });
+    }
 
-    const response = await fetch("https://api.lemonsqueezy.com/v1/checkouts", {
-      method: "POST",
-      headers: {
-        Accept: "application/vnd.api+json",
-        "Content-Type": "application/vnd.api+json",
-        Authorization: `Bearer ${apiKey}`,
+    const resolvedLocale = SUPPORTED_LOCALES.has(locale || "") ? (locale as string) : "en";
+    const successUrl = `${SITE_URL}/${resolvedLocale}/mystery-decoder-download?order=${encodeURIComponent(orderId)}`;
+
+    const session = await createManagedCheckoutSession({
+      mode: "payment",
+      line_items: [{ price: priceId, quantity: 1 }],
+      customer_email: email || undefined,
+      client_reference_id: orderId,
+      metadata: {
+        order_id: orderId,
+        product: "custom-mystery-decoder",
+        locale: resolvedLocale,
+        withdrawal_consent: new Date().toISOString(), // proof of consent
       },
-      body: JSON.stringify({
-        data: {
-          type: "checkouts",
-          attributes: {
-            checkout_data: {
-              email: email || undefined,
-              custom: {
-                order_id: orderId,
-                product: "custom-mystery-decoder",
-                locale: resolvedLocale,
-              },
-            },
-            product_options: {
-              enabled_variants: [parseInt(variant.variantId, 10)],
-              redirect_url: redirectUrl,
-            },
-          },
-          relationships: {
-            store: {
-              data: { type: "stores", id: storeId.toString() },
-            },
-            variant: {
-              data: { type: "variants", id: variant.variantId.toString() },
-            },
-          },
-        },
-      }),
+      success_url: successUrl,
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error("LemonSqueezy mystery-decoder checkout error:", JSON.stringify(data));
+    if (!session.url) {
+      console.error("Stripe mystery-decoder checkout session had no URL:", session.id);
       return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });
     }
 
-    const checkoutUrl = data?.data?.attributes?.url;
-    if (!checkoutUrl) {
-      console.error("LemonSqueezy mystery-decoder checkout response had no URL:", JSON.stringify(data));
-      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });
-    }
-
-    return NextResponse.json({ url: checkoutUrl });
+    return NextResponse.json({ url: session.url });
   } catch (e: any) {
     console.error("create-mystery-checkout error:", e.message);
     return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });

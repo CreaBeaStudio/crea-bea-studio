@@ -1,31 +1,48 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getGuangnaByNumberVariant } from "@/lib/lemonSqueezyPricing";
-import type { PaperSize } from "@/lib/lemonSqueezyPricing";
+import { createManagedCheckoutSession, getPriceIdByLookupKey, SITE_URL } from "@/lib/stripe";
 
 // Save this file as app/api/create-checkout/route.ts
 //
-// UPDATED (2026-07-27): returns error CODES ("NO_LEVELS",
-// "MULTI_ORDER_NOT_SUPPORTED", "INVALID_PAPER_SIZE",
-// "CHECKOUT_UNAVAILABLE", "CHECKOUT_FAILED") instead of hardcoded
-// English sentences -- see lib/apiErrors.ts. The missing-credentials
-// case in particular used to say "Missing LemonSqueezy credentials",
-// which is internal/technical wording that was never appropriate to
-// show a customer in any language; it's now CHECKOUT_UNAVAILABLE with
-// the real reason logged server-side instead.
+// [crea-bea-studio]
 //
-// UPDATED (2026-07-23): pricing is now flat by paper size (A4/US
-// Letter) instead of by difficulty tier -- difficulty is still picked
-// by the customer and still affects generation, but no longer changes
-// price, so the old LEVEL_TO_VARIANT_ID / COMBO_TO_VARIANT_ID tables
-// are gone. Cart bundling (multiple photos in one checkout) is dropped
-// for now per Mirjam's call -- one checkout = one order. If `levels`
-// has more than one entry, this returns MULTI_ORDER_NOT_SUPPORTED
-// rather than silently picking one.
+// REWRITTEN for Stripe (Lemon Squeezy -> Stripe migration). Same request
+// body and same error codes as before ("NO_LEVELS",
+// "MULTI_ORDER_NOT_SUPPORTED", "INVALID_PAPER_SIZE",
+// "CHECKOUT_UNAVAILABLE", "CHECKOUT_FAILED"), so the client code in
+// create/page.tsx and confirm-page.tsx keeps working.
+//
+// Prices live in Stripe, found by lookup key:
+//   cbn-a4  -> Custom by Number, A4      (EUR 8.00 excl. VAT)
+//   cbn-us  -> Custom by Number, US Letter (EUR 9.00 excl. VAT)
+// To change a price later, change it in the Stripe dashboard; no code
+// change needed.
+//
+// NEW optional field in the request body: `locale` (en, nl, de, es, fr,
+// it). It decides which language the thank-you page opens in after
+// payment. If the client doesn't send it yet, it falls back to "en" --
+// the one-line client change is to add `locale` next to `orderId` in the
+// fetch body (create/page.tsx already has the locale via useParams()).
+//
+// Stripe needs a success URL (Lemon Squeezy used its own confirmation
+// page), so customers land on the new /{locale}/order-thanks page.
+//
+// Cart bundling is still dropped: one checkout = one order.
+
+const LOOKUP_KEYS = {
+  a4: "cbn-a4",
+  letter: "cbn-us",
+} as const;
+
+const SUPPORTED_LOCALES = new Set(["en", "nl", "de", "es", "fr", "it"]);
 
 export async function POST(req: NextRequest) {
   try {
-    const { levels, paperSize, email, orderId, levelLabel } = await req.json();
+    const { levels, paperSize, email, orderId, levelLabel, locale, withdrawalConsent } = await req.json();
 
+    // The customer must have ticked the checkbox (right of withdrawal).
+    if (withdrawalConsent !== true) {
+      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 400 });
+    }
     if (!Array.isArray(levels) || levels.length === 0) {
       return NextResponse.json({ error: "NO_LEVELS" }, { status: 400 });
     }
@@ -35,67 +52,48 @@ export async function POST(req: NextRequest) {
     if (paperSize !== "a4" && paperSize !== "letter") {
       return NextResponse.json({ error: "INVALID_PAPER_SIZE" }, { status: 400 });
     }
+    if (!orderId) {
+      // Without an order ID the webhook couldn't fulfil the order.
+      console.error("create-checkout: missing orderId");
+      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 400 });
+    }
 
-    const variant = getGuangnaByNumberVariant(paperSize as PaperSize);
-
-    const apiKey  = process.env.LEMONSQUEEZY_API_KEY;
-    const storeId = process.env.LEMONSQUEEZY_STORE_ID;
-
-    if (!apiKey || !storeId) {
-      console.error("Missing LemonSqueezy credentials (LEMONSQUEEZY_API_KEY / LEMONSQUEEZY_STORE_ID)");
+    if (!process.env.STRIPE_SECRET_KEY) {
+      console.error("Missing Stripe credentials (STRIPE_SECRET_KEY)");
       return NextResponse.json({ error: "CHECKOUT_UNAVAILABLE" }, { status: 500 });
     }
 
-    const response = await fetch("https://api.lemonsqueezy.com/v1/checkouts", {
-      method: "POST",
-      headers: {
-        Accept: "application/vnd.api+json",
-        "Content-Type": "application/vnd.api+json",
-        Authorization: `Bearer ${apiKey}`,
+    const lookupKey = LOOKUP_KEYS[paperSize as "a4" | "letter"];
+    const priceId = await getPriceIdByLookupKey(lookupKey);
+    if (!priceId) {
+      console.error(`create-checkout: no active Stripe price with lookup key "${lookupKey}"`);
+      return NextResponse.json({ error: "CHECKOUT_UNAVAILABLE" }, { status: 500 });
+    }
+
+    const resolvedLocale = SUPPORTED_LOCALES.has(locale || "") ? (locale as string) : "en";
+    const successUrl = `${SITE_URL}/${resolvedLocale}/order-thanks?order=${encodeURIComponent(orderId)}`;
+
+    const session = await createManagedCheckoutSession({
+      mode: "payment",
+      line_items: [{ price: priceId, quantity: 1 }],
+      customer_email: email || undefined,
+      client_reference_id: orderId,
+      metadata: {
+        order_id: orderId,
+        level_label: levelLabel || "",
+        product: "guangna-by-number",
+        locale: resolvedLocale,
+        withdrawal_consent: new Date().toISOString(), // proof of consent
       },
-      body: JSON.stringify({
-        data: {
-          type: "checkouts",
-          attributes: {
-            checkout_data: {
-              email: email || undefined,
-              custom: {
-                order_id: orderId || "",
-                level_label: levelLabel || "",
-                product: "guangna-by-number",
-              },
-            },
-            product_options: {
-              enabled_variants: [parseInt(variant.variantId, 10)],
-            },
-          },
-          relationships: {
-            store: {
-              data: { type: "stores", id: storeId.toString() },
-            },
-            variant: {
-              data: { type: "variants", id: variant.variantId.toString() },
-            },
-          },
-        },
-      }),
+      success_url: successUrl,
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error("LemonSqueezy checkout error:", JSON.stringify(data));
+    if (!session.url) {
+      console.error("Stripe checkout session had no URL:", session.id);
       return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });
     }
 
-    const checkoutUrl = data?.data?.attributes?.url;
-    if (!checkoutUrl) {
-      console.error("LemonSqueezy checkout response had no URL:", JSON.stringify(data));
-      return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });
-    }
-
-    return NextResponse.json({ url: checkoutUrl });
-
+    return NextResponse.json({ url: session.url });
   } catch (e: any) {
     console.error("create-checkout error:", e.message);
     return NextResponse.json({ error: "CHECKOUT_FAILED" }, { status: 500 });

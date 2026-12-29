@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStorageClient, GCS_BUCKET_NAME } from "@/lib/gcs";
-import type { SwatchSelectionJson } from "@/lib/swatchOrder";
+import type { SwatchOrderJson, SwatchSelectionJson } from "@/lib/swatchOrder";
 
 // Save this file as app/api/swatch-order-status/route.ts
 //
@@ -9,7 +9,7 @@ import type { SwatchSelectionJson } from "@/lib/swatchOrder";
 // instead of hardcoded English sentences -- see lib/apiErrors.ts.
 //
 // Polled by /swatch-download?order=... after a customer returns from
-// LemonSqueezy checkout. Payment confirmation itself happens
+// Stripe checkout. Payment confirmation itself happens
 // asynchronously via the webhook (which writes paid.json) -- this route
 // just reports whether that's landed yet, plus the saved selection once
 // it has, so the download page can rebuild and trigger the PDF.
@@ -20,7 +20,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "ORDER_ID_REQUIRED" }, { status: 400 });
   }
   // Basic shape check -- these are only ever our own generated IDs.
-  if (!/^SWATCH-\d+-[a-f0-9]{6}$/.test(orderId)) {
+  // New orders end in 12 characters, old ones in 6.
+  if (!/^SWATCH-\d+-(?:[a-f0-9]{6}){1,2}$/.test(orderId)) {
     return NextResponse.json({ error: "INVALID_ORDER_ID" }, { status: 400 });
   }
 
@@ -42,7 +43,7 @@ export async function GET(req: NextRequest) {
     }
 
     const [raw] = await selectionFile.download();
-    const selection = JSON.parse(raw.toString("utf-8")) as SwatchSelectionJson;
+    const selection = JSON.parse(raw.toString("utf-8")) as SwatchOrderJson | SwatchSelectionJson;
 
     return NextResponse.json({ paid: true, selection });
   } catch (e: any) {

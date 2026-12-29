@@ -60,6 +60,10 @@
 // UPDATED 2026-12-04: added isCharCoveredBy() / isCharCoveredByAnyFont() so the
 // PDF code can detect uncovered characters before jsPDF crashes on them.
 //
+// UPDATED (Stripe migration): the font loader can be swapped. The browser
+// fetches the files from /fonts; lib/mysteryDecoderServer.ts reads them
+// from disk so the webhook can build the PDF for the order email.
+//
 // Save this file as lib/mysteryDecoderFonts.ts (crea-bea-studio).
 
 import type jsPDF from "jspdf";
@@ -185,13 +189,24 @@ const registeredByDoc = new WeakMap<jsPDF, Promise<void>>();
 
 const base64Cache = new Map<string, string>();
 
+type FontLoader = (file: string) => Promise<ArrayBuffer>;
+
+// Default: the browser downloads the font from public/fonts.
+let loadFont: FontLoader = async (file) => {
+  const res = await fetch(`${FONT_BASE}/${file}`);
+  if (!res.ok) throw new Error(`Failed to fetch font ${file}: ${res.status}`);
+  return res.arrayBuffer();
+};
+
+/** Used on the server, where a relative address like /fonts cannot be fetched. */
+export function setFontLoader(loader: FontLoader): void {
+  loadFont = loader;
+}
+
 async function fetchFontBase64(file: string): Promise<string> {
   const cached = base64Cache.get(file);
   if (cached) return cached;
-  const res = await fetch(`${FONT_BASE}/${file}`);
-  if (!res.ok) throw new Error(`Failed to fetch font ${file}: ${res.status}`);
-  const buf = await res.arrayBuffer();
-  const base64 = arrayBufferToBase64(buf);
+  const base64 = arrayBufferToBase64(await loadFont(file));
   base64Cache.set(file, base64);
   return base64;
 }

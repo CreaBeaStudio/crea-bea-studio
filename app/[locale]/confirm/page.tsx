@@ -51,7 +51,8 @@ import Image from "next/image";
 import Navbar from "../components/Navbar";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import WithdrawalConsent from "../components/WithdrawalConsent";
 import { GUANGNA_BY_NUMBER, toUsdEstimate } from "@/lib/lemonSqueezyPricing";
 import type { PaperSize } from "@/lib/lemonSqueezyPricing";
 import { isApiErrorCode } from "@/lib/apiErrors";
@@ -84,6 +85,8 @@ function ConfirmContent() {
   const router  = useRouter();
   const params  = useSearchParams();
   const [loading, setLoading] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const locale = useLocale();
   const [checkoutError, setCheckoutError] = useState("");
   const [checkoutOpened, setCheckoutOpened] = useState(false);
 
@@ -153,6 +156,8 @@ function ConfirmContent() {
           email,
           orderId,
           levelLabel,
+          locale,
+          withdrawalConsent: agreed,
         }),
       });
       const data = await res.json();
@@ -348,11 +353,13 @@ function ConfirmContent() {
             {t("buttons.orderAnother")}
           </button>
 
+          <WithdrawalConsent checked={agreed} onChange={setAgreed} />
+
           <button onClick={goToCheckout} className="btn-primary"
-            disabled={loading}
+            disabled={loading || !agreed}
             style={{ width:"100%", fontSize:16, padding:"16px 24px", borderRadius:14,
-              cursor: loading ? "default" : "pointer",
-              opacity: loading ? 0.6 : 1 }}>
+              cursor: loading || !agreed ? "default" : "pointer",
+              opacity: loading || !agreed ? 0.6 : 1 }}>
             {loading ? t("buttons.preparingCheckout") : t("buttons.checkout", { price: variant.price })}
           </button>
 

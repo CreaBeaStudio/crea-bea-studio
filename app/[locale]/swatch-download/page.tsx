@@ -12,21 +12,21 @@
 // as its own key in this namespace rather than joining that shared
 // list.
 //
-// Where a customer lands after LemonSqueezy checkout for a paid Custom
-// Swatch Card Set order. Payment confirmation itself happens
-// asynchronously via the webhook (which writes paid.json to GCS,
-// usually within a couple seconds) -- this page polls for that, then
-// reconstructs the exact same SwatchItem list + options the customer
-// built and runs it through the SAME renderCards() used everywhere
-// else (lib/swatchPdf.ts), unlocked to the full selection instead of
-// just the free 48-color preview.
+// UPDATED (Stripe migration): builds the PDF from the saved version 2
+// order with lib/swatchDocument.ts, the same generator the Swatch Creator
+// and the Stripe webhook use. Orders from the old Swatch Creator (Lemon
+// Squeezy download links) still work through lib/swatchPdf.ts.
+//
+// Payment is confirmed by the webhook, which writes paid.json. This page
+// polls until that has happened, then starts the download.
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import Navbar from "../components/Navbar";
 import { guangnaItem, languoItem, buildCards, renderCards, type SwatchItem } from "@/lib/swatchPdf";
-import type { SwatchSelectionJson } from "@/lib/swatchOrder";
+import { renderSwatchDocument } from "@/lib/swatchDocument";
+import type { SwatchOrderJson, SwatchSelectionJson } from "@/lib/swatchOrder";
 
 const POLL_INTERVAL_MS = 2500;
 const MAX_POLLS = 24; // ~60s -- generous, since the webhook is usually near-instant
@@ -39,7 +39,7 @@ function SwatchDownloadContent() {
   const orderId = params.get("order") ?? "";
 
   const [status, setStatus] = useState<Status>("checking");
-  const [selection, setSelection] = useState<SwatchSelectionJson | null>(null);
+  const [selection, setSelection] = useState<SwatchOrderJson | SwatchSelectionJson | null>(null);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState("");
   const pollCount = useRef(0);
@@ -64,7 +64,7 @@ function SwatchDownloadContent() {
           return;
         }
         if (data.paid && data.selection) {
-          setSelection(data.selection as SwatchSelectionJson);
+          setSelection(data.selection as SwatchOrderJson | SwatchSelectionJson);
           setStatus("ready");
           return;
         }
@@ -92,12 +92,18 @@ function SwatchDownloadContent() {
     setDownloading(true);
     setDownloadError("");
     try {
-      const items: SwatchItem[] = selection.items
-        .map((i) => (i.source === "guangna" ? guangnaItem(i.code, i.origin) : languoItem(i.code, i.origin)))
-        .filter((x): x is SwatchItem => x !== null);
-      const excluded = new Set(selection.excluded || []);
-      const cards = buildCards(items, selection.options.cardPacking, excluded);
-      await renderCards(cards, selection.options, "creabeastudio-swatch-cards-full.pdf");
+      const filename = "creabeastudio-swatch-cards-full.pdf";
+      if ("groups" in selection) {
+        await renderSwatchDocument(selection.groups, selection.options, filename);
+      } else {
+        // Order from the old Swatch Creator.
+        const items: SwatchItem[] = selection.items
+          .map((i) => (i.source === "guangna" ? guangnaItem(i.code, i.origin) : languoItem(i.code, i.origin)))
+          .filter((x): x is SwatchItem => x !== null);
+        const excluded = new Set(selection.excluded || []);
+        const cards = buildCards(items, selection.options.cardPacking, excluded);
+        await renderCards(cards, selection.options, filename);
+      }
     } catch {
       setDownloadError(t("pdfGenerationError"));
     } finally {

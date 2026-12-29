@@ -2,76 +2,112 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { getStorageClient, GCS_BUCKET_NAME } from "@/lib/gcs";
 import { FREE_COLOR_LIMIT } from "@/lib/lemonSqueezyPricing";
-import type { PaperSize } from "@/lib/lemonSqueezyPricing";
-import type { SwatchSelectionItem, SwatchSelectionJson } from "@/lib/swatchOrder";
+import { calculateSwatchPriceCents } from "@/lib/swatchPricing";
+import { SWATCH_SHAPES, type SwatchShape } from "@/lib/swatchShapes";
+import type { SwatchGroup } from "@/lib/swatchDocument";
+import type { HeaderHolePos } from "@/lib/swatchPdf";
+import type { SwatchOrderJson } from "@/lib/swatchOrder";
 
-// Save this file as app/api/submit-swatch-order/route.ts
+// Save this file as app/api/submit-swatch-order/route.ts  (REPLACES the old file)
 //
-// UPDATED (2026-07-27): returns error CODES ("NO_ITEMS",
-// "INVALID_PAPER_SIZE", "COLOR_COUNT_MISMATCH", "WITHIN_FREE_TIER",
-// "SAVE_FAILED") instead of hardcoded English sentences -- see
-// lib/apiErrors.ts.
+// [crea-bea-studio]
 //
-// Pre-payment step for the Custom Swatch Card Set flow: persists the
-// customer's built selection (item codes + PDF options) to GCS under a
-// fresh order ID, so it can be re-loaded on /swatch-download once
-// LemonSqueezy confirms payment. Doesn't touch LemonSqueezy at all --
-// see create-swatch-checkout for that.
+// REWRITTEN for the new SwatchBuilder. Pre-payment step: saves a snapshot
+// of the customer's finished selection (the groups exactly as shown, plus
+// the PDF options) to GCS under a fresh order ID. After payment the
+// download page and the webhook read this snapshot back and build the PDF
+// from it. Doesn't touch Stripe at all -- see create-swatch-checkout for
+// that.
 //
-// The saved-order shape (SwatchSelectionJson) lives in lib/swatchOrder.ts,
-// not here -- importing a type from inside a route.ts file isn't
-// reliably resolved by Next.js's build, even for type-only imports.
+// Request body: { groups: SwatchGroup[], options: { headerHolePos, shape } }
+// Response:     { orderId, colorCount, amountCents }
+//
+// The swatch count (and with it the price) is counted HERE from the
+// groups, never taken from the browser.
+//
+// Error codes reuse the existing ones so no new translations are needed:
+// "NO_ITEMS" (nothing usable to save), "WITHIN_FREE_TIER" (nothing to
+// sell), "SAVE_FAILED" (invalid options or a storage problem; the real
+// reason is logged on the server).
 
-interface SubmitBody {
-  items: SwatchSelectionItem[];
-  excluded: string[]; // "itemId::family" membership keys hidden from one family -- see lib/swatchPdf.ts's membershipKey
-  options: {
-    swatchStyle: SwatchSelectionJson["options"]["swatchStyle"];
-    headerHolePos: SwatchSelectionJson["options"]["headerHolePos"];
-    cardPacking: SwatchSelectionJson["options"]["cardPacking"];
-    paperSize: PaperSize;
-  };
-  colorCount: number;
+const MAX_GROUPS = 100;
+const MAX_SWATCHES = 3000;
+const HOLE_POSITIONS: HeaderHolePos[] = ["none", "left", "center", "right"];
+
+function isValidGroups(groups: unknown): groups is SwatchGroup[] {
+  if (!Array.isArray(groups) || groups.length === 0 || groups.length > MAX_GROUPS) return false;
+  return groups.every(
+    (g) =>
+      g &&
+      typeof g === "object" &&
+      typeof g.key === "string" &&
+      typeof g.label === "string" &&
+      typeof g.colorOrder === "boolean" &&
+      Array.isArray(g.items) &&
+      g.items.every(
+        (it: any) =>
+          it &&
+          typeof it === "object" &&
+          Array.isArray(it.rgb) &&
+          it.rgb.length === 3 &&
+          it.rgb.every((n: unknown) => typeof n === "number" && n >= 0 && n <= 255),
+      ),
+  );
 }
 
 function makeOrderId(): string {
-  return `SWATCH-${Date.now()}-${crypto.randomBytes(3).toString("hex")}`;
+  return `SWATCH-${Date.now()}-${crypto.randomBytes(6).toString("hex")}`;
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json()) as SubmitBody;
+    const body = (await req.json()) as {
+      groups?: unknown;
+      options?: { headerHolePos?: unknown; shape?: unknown };
+    };
 
-    if (!Array.isArray(body.items) || body.items.length === 0) {
+    if (!isValidGroups(body.groups)) {
+      console.error("submit-swatch-order: invalid or empty groups");
       return NextResponse.json({ error: "NO_ITEMS" }, { status: 400 });
     }
-    if (!body.options || (body.options.paperSize !== "a4" && body.options.paperSize !== "letter")) {
-      return NextResponse.json({ error: "INVALID_PAPER_SIZE" }, { status: 400 });
+    const groups = body.groups;
+
+    const headerHolePos = body.options?.headerHolePos as HeaderHolePos;
+    const shape = body.options?.shape as SwatchShape;
+    if (!HOLE_POSITIONS.includes(headerHolePos) || !SWATCH_SHAPES.includes(shape)) {
+      console.error("submit-swatch-order: invalid options", JSON.stringify(body.options));
+      return NextResponse.json({ error: "SAVE_FAILED" }, { status: 400 });
     }
-    if (typeof body.colorCount !== "number" || body.colorCount !== body.items.length) {
-      return NextResponse.json({ error: "COLOR_COUNT_MISMATCH" }, { status: 400 });
+
+    const colorCount = groups.reduce((sum, g) => sum + g.items.length, 0);
+    if (colorCount === 0 || colorCount > MAX_SWATCHES) {
+      console.error(`submit-swatch-order: unusable swatch count ${colorCount}`);
+      return NextResponse.json({ error: "NO_ITEMS" }, { status: 400 });
     }
-    if (body.colorCount <= FREE_COLOR_LIMIT) {
-      // Nothing to sell -- this selection is already free, no order needed.
+    if (colorCount <= FREE_COLOR_LIMIT) {
+      // Nothing to sell -- this selection is free, no order needed.
       return NextResponse.json({ error: "WITHIN_FREE_TIER" }, { status: 400 });
     }
 
     const orderId = makeOrderId();
-    const selection: SwatchSelectionJson = {
-      items: body.items,
-      excluded: Array.isArray(body.excluded) ? body.excluded : [],
-      options: body.options,
-      colorCount: body.colorCount,
+    const order: SwatchOrderJson = {
+      version: 2,
+      groups,
+      options: { headerHolePos, shape },
+      colorCount,
       submittedAt: new Date().toISOString(),
     };
 
-    const storage = getStorageClient();
-    await storage.bucket(GCS_BUCKET_NAME).file(`swatch-orders/${orderId}/selection.json`).save(
-      JSON.stringify(selection, null, 2),
-      { contentType: "application/json", resumable: false },
-    );
+    await getStorageClient()
+      .bucket(GCS_BUCKET_NAME)
+      .file(`swatch-orders/${orderId}/selection.json`)
+      .save(JSON.stringify(order), { contentType: "application/json", resumable: false });
 
-    return NextResponse.json({ orderId });
+    return NextResponse.json({
+      orderId,
+      colorCount,
+      amountCents: calculateSwatchPriceCents(colorCount, shape !== "rectangle"),
+    });
   } catch (e: any) {
     console.error("submit-swatch-order error:", e.message);
     return NextResponse.json({ error: "SAVE_FAILED" }, { status: 500 });

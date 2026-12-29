@@ -1,111 +1,61 @@
-// Shared pricing/variant-ID lookup for the two "custom generated" LS
-// products (Custom Swatch Card Set, Guangna-by-Number). Both the client
-// (for displaying prices / deciding what's free) and the API routes
-// (for picking the right LS variant to check out) import from here, so
-// the numbers only live in one place.
+// Save this file as lib/lemonSqueezyPricing.ts  (REPLACES the old file)
 //
-// Save this file as lib/lemonSqueezyPricing.ts
+// [crea-bea-studio]
+//
+// REWRITTEN for the Lemon Squeezy -> Stripe migration. The file name is
+// kept on purpose so none of the existing imports have to change (you can
+// rename it to lib/pricing.ts later, after launch).
+//
+// What is GONE from the old file:
+//  - all Lemon Squeezy variant IDs
+//  - the swatch price bands (SWATCH_BANDS, getSwatchBand, getSwatchVariant).
+//    Swatch prices are now calculated by lib/swatchPricing.ts.
+//  - getGuangnaByNumberVariant(). The checkout route now finds the Stripe
+//    price by lookup key ("cbn-a4" / "cbn-us").
+//
+// What is KEPT (still imported around the site):
+//  - PaperSize (type)
+//  - FREE_COLOR_LIMIT
+//  - GUANGNA_BY_NUMBER (display prices only)
+//  - EUR_TO_USD_RATE, parseEuroPrice, toUsdEstimate
+//
+// IMPORTANT: the display prices below are only what the website SHOWS.
+// The amount customers are actually charged is the price stored in Stripe.
+// If you ever change a price in Stripe, change it here too.
+//
+// All prices are EXCLUDING VAT / sales tax. Stripe adds the tax at
+// checkout, so the website should say "excl. VAT" next to these prices.
 
 export type PaperSize = "a4" | "letter";
 
-interface VariantInfo {
-  price: string; // display string, e.g. "5,75€"
-  variantId: string;
+interface PriceInfo {
+  price: string; // display string, e.g. "8,00€" (excl. VAT)
 }
 
-interface PaperVariants {
-  a4: VariantInfo;
-  us: VariantInfo; // "us" key matches the "letter" PaperSize value's meaning
+interface PaperPrices {
+  a4: PriceInfo;
+  us: PriceInfo; // "us" key matches the "letter" PaperSize value's meaning
 }
 
-function forPaper(v: PaperVariants, paperSize: PaperSize): VariantInfo {
-  return paperSize === "letter" ? v.us : v.a4;
-}
-
-// ---- Custom Swatch Card Set (LS product 1240836) ----
-// First 48 colors (one full page: 4 cards x 12 swatches) are free --
-// see FREE_COLOR_LIMIT. Everything above that falls into one of these
-// four paid bands, priced by final color count.
+// First 48 colors (one full page: 4 cards x 12 swatches) are free.
+// Everything above that is paid -- see lib/swatchPricing.ts.
 export const FREE_COLOR_LIMIT = 48;
 
-interface SwatchBand {
-  min: number;
-  max: number; // Infinity for the top band
-  label: string;
-  variants: PaperVariants;
-}
-
-export const SWATCH_BANDS: SwatchBand[] = [
-  {
-    min: 49,
-    max: 192,
-    label: "49–192 colors",
-    variants: {
-      a4: { price: "5,75€", variantId: "1939594" },
-      us: { price: "6,50€", variantId: "1939615" },
-    },
-  },
-  {
-    min: 193,
-    max: 288,
-    label: "193–288 colors",
-    variants: {
-      a4: { price: "6,25€", variantId: "1939616" },
-      us: { price: "7,00€", variantId: "1939618" },
-    },
-  },
-  {
-    min: 289,
-    max: 432,
-    label: "289–432 colors",
-    variants: {
-      a4: { price: "8,50€", variantId: "1939628" },
-      us: { price: "9,50€", variantId: "1939631" },
-    },
-  },
-  {
-    min: 433,
-    max: Infinity,
-    label: "More than 432 colors",
-    variants: {
-      a4: { price: "9,00€", variantId: "1939635" },
-      us: { price: "10,00€", variantId: "1939642" },
-    },
-  },
-];
-
-/** Returns null if colorCount is within the free tier (<= FREE_COLOR_LIMIT). */
-export function getSwatchBand(colorCount: number): SwatchBand | null {
-  if (colorCount <= FREE_COLOR_LIMIT) return null;
-  return SWATCH_BANDS.find((b) => colorCount >= b.min && colorCount <= b.max) ?? SWATCH_BANDS[SWATCH_BANDS.length - 1];
-}
-
-/** Convenience: variant/price for a given color count + paper size. Null if free. */
-export function getSwatchVariant(colorCount: number, paperSize: PaperSize): VariantInfo | null {
-  const band = getSwatchBand(colorCount);
-  return band ? forPaper(band.variants, paperSize) : null;
-}
-
-// ---- Guangna-by-Number (LS product 1240861) ----
+// ---- Custom by Number ----
 // Flat price by paper size only -- difficulty (Beginner/Intermediate/
 // Advanced) is still selected by the customer and still affects
-// generation, but no longer affects price.
-export const GUANGNA_BY_NUMBER: PaperVariants = {
-  a4: { price: "8,00€", variantId: "1939647" },
-  us: { price: "9,00€", variantId: "1939648" },
+// generation, but does not affect price.
+// Stripe price lookup keys: "cbn-a4" and "cbn-us".
+export const GUANGNA_BY_NUMBER: PaperPrices = {
+  a4: { price: "8,00€" },
+  us: { price: "9,00€" },
 };
 
-export function getGuangnaByNumberVariant(paperSize: PaperSize): VariantInfo {
-  return forPaper(GUANGNA_BY_NUMBER, paperSize);
-}
-
-// ---- USD display estimate (confirm page only -- LemonSqueezy itself
-// handles real currency conversion at checkout; this is purely so the
-// confirm page can show an approximate USD figure alongside the real
-// EUR price). Static rate, same approach as the old USD_PRICES table
-// that used to live in confirm/page.tsx -- update this number
-// periodically rather than wiring a live FX API for what's just an
-// estimate disclaimer.
+// ---- USD display estimate (confirm page only). Stripe shows customers
+// outside the euro area the price in their own currency at Stripe's own
+// exchange rate, so this is purely an approximate figure, same approach
+// as before: a static rate, updated now and then rather than a live FX
+// feed. Keep the wording "approximately" wherever it is shown.
 //
 // Rate as of 2026-07-23 (EUR/USD mid-market, via Xe): ~1.14
 export const EUR_TO_USD_RATE = 1.14;
