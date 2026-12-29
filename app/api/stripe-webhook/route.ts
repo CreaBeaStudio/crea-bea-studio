@@ -308,10 +308,10 @@ async function handleCustomMysteryDecoder(
         : undefined,
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;">
-          <div style="background:#6a4c93;padding:20px 24px;border-radius:12px 12px 0 0;">
+          <div style="background:#e75480;padding:20px 24px;border-radius:12px 12px 0 0;">
             <h1 style="color:white;margin:0;font-size:22px;">🔎 ${resolvedLocale === "fr" ? "Merci pour votre commande !" : "Thank you for your order!"}</h1>
           </div>
-          <div style="background:#F8F6FB;padding:24px;border:1px solid #ded0e8;border-top:none;border-radius:0 0 12px 12px;">
+          <div style="background:#FFF8F9;padding:24px;border:1px solid #f0d0d8;border-top:none;border-radius:0 0 12px 12px;">
             <p style="font-size:16px;color:#444;line-height:1.7;">
               ${attachmentBuffer
                 ? resolvedLocale === "fr"
@@ -322,17 +322,17 @@ async function handleCustomMysteryDecoder(
                 : "If the download didn't start automatically after checkout, use the link below."}
             </p>
             <p style="text-align:center;margin:24px 0;">
-              <a href="${downloadUrl}" style="background:#6a4c93;color:white;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:600;">
+              <a href="${downloadUrl}" style="background:#e75480;color:white;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:600;">
                 ${resolvedLocale === "fr" ? "Télécharger mon décodeur" : "Download your decoder"}
               </a>
             </p>
-            <div style="margin-top:24px;padding:16px;background:#F0EBF6;border-radius:10px;">
-              <p style="margin:0;font-size:14px;color:#888;">🔖 ${resolvedLocale === "fr" ? "Référence de commande" : "Order reference"}: <strong style="color:#6a4c93;">${orderId}</strong></p>
+            <div style="margin-top:24px;padding:16px;background:#FFF0F3;border-radius:10px;">
+              <p style="margin:0;font-size:14px;color:#888;">🔖 ${resolvedLocale === "fr" ? "Référence de commande" : "Order reference"}: <strong style="color:#e75480;">${orderId}</strong></p>
             </div>
             ${consentLine(locale)}
             <p style="margin-top:24px;font-size:13px;color:#aaa;text-align:center;">
               ${resolvedLocale === "fr" ? "Des questions" : "Questions"}? ${resolvedLocale === "fr" ? "Répondez à cet e-mail ou contactez-nous à" : "Reply to this email or contact us at"}
-              <a href="mailto:hello@creabeastudio.com" style="color:#6a4c93;">hello@creabeastudio.com</a>
+              <a href="mailto:hello@creabeastudio.com" style="color:#e75480;">hello@creabeastudio.com</a>
             </p>
           </div>
         </div>
