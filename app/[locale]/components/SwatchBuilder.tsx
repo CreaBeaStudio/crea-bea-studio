@@ -118,8 +118,11 @@ export default function SwatchBuilder() {
   }, [selectedIds, byId, extra]);
   const pickGroups = useMemo(() => toGroups(pickState), [pickState]);
 
-  const groups = useMemo(() => toGroups(cust), [cust]);
-  const penCount = countPens(cust);
+  // On the first screen the buttons act on the ticked sets; after "Preview"
+  // they act on the (possibly customised) selection.
+  const activeState = phase === "pick" ? pickState : cust;
+  const groups = useMemo(() => toGroups(activeState), [activeState]);
+  const penCount = countPens(activeState);
   const cardCount = countSwatchCards(groups);
   const hasSpecial = groups.some((g) => !g.colorOrder);
 
@@ -227,8 +230,8 @@ export default function SwatchBuilder() {
     </>
   );
 
-  const actions = (
-    <div style={{ marginTop: 16, background: "white", border: "1px solid var(--border)", borderRadius: 12, padding: "14px 16px" }}>
+  const options = (
+    <>
       <label style={{ display: "inline-flex", flexDirection: "column", gap: 4, fontSize: 13, fontWeight: 600, marginBottom: 12 }}>
         {tOpt("options.bundleHole")}
         <select value={holePos} onChange={(e) => setHolePos(e.target.value as HeaderHolePos)}>
@@ -249,9 +252,16 @@ export default function SwatchBuilder() {
         </select>
       </label>
       {shape !== "rectangle" && <p style={{ fontSize: 12, color: "var(--muted)", margin: "0 0 8px" }}>{t("shapeNote")}</p>}
+    </>
+  );
+
+  // Consent, buttons and price. "first" is the button that differs per screen.
+  const purchase = (first: React.ReactNode, last?: React.ReactNode) => (
+    <>
       {error && <div style={{ background: "#FFF0F0", border: "1.5px solid var(--pink)", borderRadius: 12, padding: 10, color: "#c62828", fontSize: 13, marginBottom: 10 }}>⚠️ {error}</div>}
       {!isFreeSet && ENABLE_PURCHASE && <WithdrawalConsent checked={agreed} onChange={setAgreed} />}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        {first}
         <button className="btn-outline" onClick={downloadPreview} disabled={generating || penCount === 0} style={{ padding: "8px 18px", fontSize: 13 }}>
           {generating ? t("generating") : t("downloadPreview")}
         </button>
@@ -267,14 +277,10 @@ export default function SwatchBuilder() {
             title={ENABLE_PURCHASE ? undefined : t("comingSoon")}
             style={{ padding: "8px 18px", fontSize: 13, opacity: agreed ? 1 : 0.5 }}
           >
-            {buying ? t("openingCheckout") : t("downloadFull")}
+            {buying ? t("openingCheckout") : t("buy")}
           </button>
         )}
-        {phase === "overview" ? (
-          <button className="btn-outline" onClick={() => setPhase("customize")} style={{ padding: "8px 18px", fontSize: 13 }}>{t("customize")}</button>
-        ) : (
-          <button className="btn-outline" onClick={() => setPhase("overview")} style={{ padding: "8px 18px", fontSize: 13 }}>{t("backToOverview")}</button>
-        )}
+        {last}
       </div>
       {!isFreeSet && ENABLE_PURCHASE && penCount > 0 && (
         <p style={{ fontSize: 13, fontWeight: 600, margin: "10px 0 0" }}>{t("fullSetPrice", { price: (priceCents / 100).toFixed(2) })}</p>
@@ -284,6 +290,20 @@ export default function SwatchBuilder() {
       )}
       <p style={{ fontSize: 11.5, color: "var(--muted)", marginTop: 8, fontStyle: "italic" }}>{t("previewNote", { limit: FREE_COLOR_LIMIT })}</p>
       {!isFreeSet && !ENABLE_PURCHASE && <p style={{ fontSize: 11.5, color: "var(--muted)", margin: "4px 0 0", fontStyle: "italic" }}>{t("comingSoon")}</p>}
+    </>
+  );
+
+  const actions = (
+    <div style={{ marginTop: 16, background: "white", border: "1px solid var(--border)", borderRadius: 12, padding: "14px 16px" }}>
+      {options}
+      {purchase(
+        null,
+        phase === "overview" ? (
+          <button className="btn-outline" onClick={() => setPhase("customize")} style={{ padding: "8px 18px", fontSize: 13 }}>{t("customize")}</button>
+        ) : (
+          <button className="btn-outline" onClick={() => setPhase("overview")} style={{ padding: "8px 18px", fontSize: 13 }}>{t("backToOverview")}</button>
+        ),
+      )}
     </div>
   );
 
@@ -316,16 +336,21 @@ export default function SwatchBuilder() {
               ))}
             </div>
           </div>
-          <div style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-            <button className="btn-primary" onClick={start} disabled={countPens(pickState) === 0} style={{ padding: "10px 28px", fontSize: 14 }}>
-              {t("start")}
-            </button>
-            <button className="btn-outline" onClick={reset} disabled={selectedIds.length === 0 && extra.length === 0} style={{ padding: "8px 20px", fontSize: 14 }}>
-              {t("reset")}
-            </button>
-            <span style={{ fontSize: 13, color: "var(--muted)" }}>
-              {countPens(pickState) === 0 ? t("pickSetsHint") : t("summary", { pens: countPens(pickState), cards: countSwatchCards(pickGroups) })}
-            </span>
+          <p style={{ fontSize: 13, color: "var(--muted)", margin: "16px 0 0" }}>
+            {penCount === 0 ? t("pickSetsHint") : t("summary", { pens: penCount, cards: countSwatchCards(pickGroups) })}
+          </p>
+          <div style={{ marginTop: 10, background: "white", border: "1px solid var(--border)", borderRadius: 12, padding: "14px 16px" }}>
+            <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end" }}>
+              <div>{options}</div>
+              <button className="btn-outline" onClick={reset} disabled={selectedIds.length === 0 && extra.length === 0} style={{ padding: "8px 20px", fontSize: 13, marginBottom: 12 }}>
+                {t("reset")}
+              </button>
+            </div>
+            {purchase(
+              <button className="btn-outline" onClick={start} disabled={penCount === 0} style={{ padding: "8px 18px", fontSize: 13 }}>
+                {t("start")}
+              </button>,
+            )}
           </div>
         </>
       )}

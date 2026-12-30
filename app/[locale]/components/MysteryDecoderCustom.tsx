@@ -74,6 +74,7 @@ import { useState, useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import WithdrawalConsent from "./WithdrawalConsent";
+import { parseExtraCodesText } from "@/lib/mysteryDecoderExtraCodes";
 import { LANGUO_PRETTY_LABELS } from "@/lib/languoSets";
 import { MYSTERY_DECODER_VARIANT } from "@/lib/mysteryDecoderPricing";
 import { buildFreePreviewDoc } from "@/lib/mysteryDecoderPdf";
@@ -148,8 +149,16 @@ export default function MysteryDecoderCustom() {
     setUnlockError(null);
   };
 
+  // Second header line of the PDF, with the brand name before each set.
   const setLabelFor = (guangnaKeys: string[], languoKeys: string[]): string => {
-    const pickedLabels = [...guangnaKeys, ...languoKeys];
+    const withBrand = (brand: string, key: string) => (key.startsWith(brand) ? key : `${brand} ${key}`);
+    const pickedLabels = [
+      ...guangnaKeys.map((key) => withBrand("Guangna", key)),
+      ...languoKeys.map((key) => withBrand("Languo", key)),
+    ];
+    const extra = parseExtraCodesText(extraCodesText);
+    if (extra.guangnaCodes.length) pickedLabels.push("Guangna extra markers");
+    if (extra.languoCodes.length) pickedLabels.push("Languo extra markers");
     return pickedLabels.length ? pickedLabels.join(" + ") : t("defaultSetLabel");
   };
 

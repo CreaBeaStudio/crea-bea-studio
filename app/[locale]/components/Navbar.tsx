@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import { FaHouse } from "react-icons/fa6";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Navbar() {
@@ -10,27 +11,9 @@ export default function Navbar() {
   const t = useTranslations("nav");
   const locale = useLocale();
 
-  // UPDATED (2026-07-23): "Create" is now a dropdown grouping the two
-  // paid-generation features (Guangna-by-Number, Swatch Card Creator's
-  // paywalled unlock) -- previously "Guangna-by-Number" was a bare
-  // top-level link and "Swatch Card Creator" lived under Tools
-  // alongside the genuinely free converters. Moving it out of Tools
-  // reflects that Tools = free, Create = paid.
-  //
-  // UPDATED (earlier session): "mysteryDecoder" added as its own
-  // top-level link (not nested in the Create dropdown) -- a dedicated
-  // page for the Mystery Coloring Page Decoder, placed right after
-  // Create since it's another paid product, but standalone per her
-  // request. Its label is long ("Mystery Coloring Page Decoder" / FR
-  // equivalent) and is allowed to wrap to two lines on desktop -- see
-  // the width/whiteSpace override below, applied only to this link.
-  //
-  // UPDATED (2026-07-29): navbar was getting too long. Added a new
-  // "helpCenter" dropdown grouping Examples, Tips & Tricks, and FAQ
-  // (informational/support content) -- same pattern as the Tools
-  // dropdown. Mystery Decoder and Free Coloring Pages stay top-level
-  // (Free Coloring Pages is a conversion/lead-gen page, not a help
-  // page, per her call).
+  // UPDATED (2026-12-29): condensed menu. Home is a house icon, the three
+  // paid products are top-level links, and all free items (converters,
+  // reference guide, coloring pages) sit under "Free Tools".
   //
   // UPDATED (mobile language fix): the mobile menu had grown taller
   // than a phone screen, and because the navbar is sticky it could not
@@ -40,18 +23,16 @@ export default function Navbar() {
   // its own scrolling (.mobile-menu rule in the <style> block).
   const LINKS = [
     ["home", "/"],
-    { labelKey: "create", children: [
-      ["createGuangna", "/create"],
-      ["swatchCreator", "/swatch-creator"],
-    ]},
+    ["createGuangna", "/create"],
+    ["swatchCreator", "/swatch-creator"],
     ["mysteryDecoder", "/mystery-decoder"],
-    { labelKey: "tools", children: [
+    { labelKey: "freeTools", children: [
       ["colorConverter", "/color-converter"],
       ["legendConverter", "/legend-converter"],
       ["languoConverter", "/languo-converter"],
       ["guangnaReference", "/guangna-reference"],
+      ["freeColoringPages", "/free-coloring-pages"],
     ]},
-    ["freeColoringPages", "/free-coloring-pages"],
     { labelKey: "helpCenter", children: [
       ["examples", "/examples"],
       ["tips", "/tips"],
@@ -174,22 +155,15 @@ export default function Navbar() {
                   </div>
                 );
               }
-              const isFreePages = item[0] === "freeColoringPages";
-              // Long two-line label -- allowed to wrap instead of the
-              // usual single-line nowrap treatment every other
-              // top-level link uses.
-              const isMysteryDecoder = item[0] === "mysteryDecoder";
+              const isHome = item[0] === "home";
               return (
-                <Link key={item[0]} href={item[1]} className="nav-link" style={{
-                  textDecoration: "none",
-                  color: isFreePages ? "var(--pink)" : "var(--ink)",
-                  fontSize: 15,
-                  fontWeight: isFreePages ? 700 : 500,
-                  padding: "6px 12px", borderRadius: 8,
-                  whiteSpace: isMysteryDecoder ? "normal" : "nowrap",
-                  ...(isMysteryDecoder ? { maxWidth: 120, textAlign: "center", lineHeight: 1.25 } : {}),
+                <Link key={item[0]} href={item[1]} className="nav-link" title={isHome ? t("home") : undefined} aria-label={isHome ? t("home") : undefined} style={{
+                  textDecoration: "none", color: "var(--ink)",
+                  fontSize: 15, fontWeight: 500,
+                  padding: "6px 12px", borderRadius: 8, whiteSpace: "nowrap",
+                  display: "flex", alignItems: "center",
                 }}>
-                  {t(item[0])}
+                  {isHome ? <FaHouse size={18} aria-hidden="true" /> : t(item[0])}
                 </Link>
               );
             })}
@@ -267,15 +241,13 @@ export default function Navbar() {
                 </div>
               );
             }
-            const isFreePagesMobile = item[0] === "freeColoringPages";
+            const isHomeMobile = item[0] === "home";
             return (
-              <Link key={item[0]} href={item[1]} onClick={() => setOpen(false)} style={{
-                textDecoration: "none",
-                color: isFreePagesMobile ? "var(--pink)" : "var(--ink)",
-                fontSize: 17,
-                fontWeight: isFreePagesMobile ? 700 : 500,
+              <Link key={item[0]} href={item[1]} onClick={() => setOpen(false)} aria-label={isHomeMobile ? t("home") : undefined} style={{
+                textDecoration: "none", color: "var(--ink)",
+                fontSize: 17, fontWeight: 500,
                 padding: "12px 8px", borderRadius: 8,
-              }}>{t(item[0])}</Link>
+              }}>{isHomeMobile ? <FaHouse size={20} aria-hidden="true" /> : t(item[0])}</Link>
             );
           })}
 

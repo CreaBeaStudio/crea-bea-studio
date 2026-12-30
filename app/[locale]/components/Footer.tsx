@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { FaInstagram, FaPinterest, FaTiktok } from "react-icons/fa6";
 import { reopenConsentBanner } from "@/lib/cookieConsent";
 
 // Shared footer -- same pattern as Navbar. Import this into every page.tsx
@@ -27,6 +28,12 @@ import { reopenConsentBanner } from "@/lib/cookieConsent";
 // "/Tips&Tricks", which doesn't match the actual route -- the page
 // lives at app/[locale]/tips/page.tsx, same as every other footer link
 // here matches its real folder name. Changed to "/tips".
+
+const SOCIALS = [
+  { name: "TikTok", href: "https://www.tiktok.com/@creabea.studio", Icon: FaTiktok },
+  { name: "Instagram", href: "https://www.instagram.com/creabeastudio/", Icon: FaInstagram },
+  { name: "Pinterest", href: "https://nl.pinterest.com/creabeastudio/", Icon: FaPinterest },
+];
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -70,9 +77,13 @@ export default function Footer() {
           <a href="/tips" style={linkStyle}>{t("footerTips")}</a>
           <a href="/faq" style={linkStyle}>{t("footerFaq")}</a>
         </div>
-        <a href="https://www.tiktok.com/@CreaBeaStudio" target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          {t("footerTiktok")}
-        </a>
+        <div style={{ display: "flex", gap: 16, marginTop: 12 }}>
+          {SOCIALS.map(({ name, href, Icon }) => (
+            <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name} style={{ color: "white", display: "flex", padding: 2 }}>
+              <Icon size={22} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 12, marginTop: 8, alignItems: "center" }}>
           <a href="/privacy" style={linkStyle}>{t("footerPrivacy")}</a>
           <a href="/terms" style={linkStyle}>{t("footerTerms")}</a>
@@ -87,7 +98,7 @@ export default function Footer() {
         </p>
       </div>
       <Image
-        src="/marketing/logo-full.png"
+        src="/marketing/logo-footer.png"
         alt="CreaBeaStudio"
         width={0}
         height={0}

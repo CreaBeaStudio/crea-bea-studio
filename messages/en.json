@@ -93,7 +93,8 @@
     "taglineShort": "CreaBeaStudio",
     "contactUs": "Contact us",
     "freeColoringPages": "Free Coloring Pages",
-    "guangnaReference": "Reference Guide"
+    "guangnaReference": "Reference Guide",
+    "freeTools": "Free Tools"
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -698,7 +699,7 @@
     "backToSets": "← Change sets",
     "backToOverview": "← Back to overview",
     "customize": "Customize / change order",
-    "downloadPreview": "Download free preview",
+    "downloadPreview": "Download free sample",
     "downloadFull": "Download full set",
     "comingSoon": "Checkout is coming soon.",
     "generating": "Generating…",
@@ -722,7 +723,8 @@
       "flower": "Flower",
       "butterfly": "Butterfly",
       "cat": "Cat"
-    }
+    },
+    "buy": "Buy swatch cards"
   },
   "swatchCreator": {
     "pageTitle": "Swatch Card Creator",

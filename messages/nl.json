@@ -93,7 +93,8 @@
     "taglineShort": "CreaBeaStudio",
     "contactUs": "Contact",
     "freeColoringPages": "Gratis Kleurplaten",
-    "guangnaReference": "Referentie Guide"
+    "guangnaReference": "Referentie Guide",
+    "freeTools": "Gratis Tools"
   },
   "faq": {
     "title": "Veelgestelde Vragen",
@@ -997,7 +998,8 @@
       "flower": "Bloem",
       "butterfly": "Vlinder",
       "cat": "Kat"
-    }
+    },
+    "buy": "Swatchkaarten kopen"
   },
   "swatchCustom": {
     "howTo": {

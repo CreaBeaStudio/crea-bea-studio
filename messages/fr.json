@@ -80,7 +80,7 @@
     "tools": "Outils",
     "mysteryDecoder": "Décodeur Mystère",
     "languoConverter": "Convertisseur de Marques",
-    "createGuangna": "un Coloriage par Numéro",
+    "createGuangna": "Coloriage par Numéro",
     "colorConverter": "Convertisseur de couleurs",
     "legendConverter": "Convertisseur de Nuancier",
     "swatchCreator": "Cartes de Nuancier",
@@ -92,7 +92,8 @@
     "taglineShort": "CreaBeaStudio",
     "contactUs": "Contactez-nous",
     "freeColoringPages": "Coloriages Gratuits",
-    "guangnaReference": "Guide de référence"
+    "guangnaReference": "Guide de référence",
+    "freeTools": "Outils gratuits"
   },
   "faq": {
     "title": "Questions fréquentes",
@@ -972,7 +973,7 @@
     "backToSets": "← Modifier les sets",
     "backToOverview": "← Retour à la vue d’ensemble",
     "customize": "Personnaliser / changer l’ordre",
-    "downloadPreview": "Télécharger l’aperçu gratuit",
+    "downloadPreview": "Télécharger un échantillon gratuit",
     "downloadFull": "Télécharger le set complet",
     "comingSoon": "Le paiement sera bientôt disponible.",
     "generating": "Génération…",
@@ -996,7 +997,8 @@
       "flower": "Fleur",
       "butterfly": "Papillon",
       "cat": "Chat"
-    }
+    },
+    "buy": "Acheter les nuanciers"
   },
   "swatchCustom": {
     "howTo": {

@@ -92,7 +92,8 @@
     "contactUs": "Contattaci",
     "freeColoringPages": "Disegni Gratis",
     "guangnaReference": "Guida di riferimento",
-    "helpCenter": "Centro Assistenza"
+    "helpCenter": "Centro Assistenza",
+    "freeTools": "Strumenti gratuiti"
   },
   "faq": {
     "title": "Domande frequenti",
@@ -972,7 +973,7 @@
     "backToSets": "← Cambia set",
     "backToOverview": "← Torna alla panoramica",
     "customize": "Personalizza / cambia ordine",
-    "downloadPreview": "Scarica l’anteprima gratuita",
+    "downloadPreview": "Scarica un campione gratuito",
     "downloadFull": "Scarica il set completo",
     "comingSoon": "Il pagamento sarà disponibile a breve.",
     "generating": "Creazione in corso…",
@@ -996,7 +997,8 @@
       "flower": "Fiore",
       "butterfly": "Farfalla",
       "cat": "Gatto"
-    }
+    },
+    "buy": "Acquista le cartelle colori"
   },
   "swatchCustom": {
     "howTo": {

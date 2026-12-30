@@ -92,7 +92,8 @@
     "contactUs": "Kontakt",
     "freeColoringPages": "GRATIS Ausmalbilder",
     "guangnaReference": "Referenz Guide",
-    "swatchCreator": "Farbkarten"
+    "swatchCreator": "Farbkarten",
+    "freeTools": "Gratis-Tools"
   },
   "faq": {
     "title": "Häufig gestellte Fragen",
@@ -972,7 +973,7 @@
     "backToSets": "← Sets ändern",
     "backToOverview": "← Zurück zur Übersicht",
     "customize": "Anpassen / Reihenfolge ändern",
-    "downloadPreview": "Kostenlose Vorschau herunterladen",
+    "downloadPreview": "Kostenloses Muster herunterladen",
     "downloadFull": "Komplettes Set herunterladen",
     "comingSoon": "Die Bezahlung ist bald verfügbar.",
     "generating": "Wird erstellt…",
@@ -996,7 +997,8 @@
       "flower": "Blume",
       "butterfly": "Schmetterling",
       "cat": "Katze"
-    }
+    },
+    "buy": "Farbkarten kaufen"
   },
   "swatchCustom": {
     "howTo": {

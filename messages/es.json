@@ -92,7 +92,8 @@
     "freeColoringPages": "Páginas Gratis",
     "swatchCreator": "Cartas de colores",
     "guangnaReference": "Guía de referencia",
-    "helpCenter": "Centro de Ayuda"
+    "helpCenter": "Centro de Ayuda",
+    "freeTools": "Herramientas gratis"
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -972,7 +973,7 @@
     "backToSets": "← Cambiar sets",
     "backToOverview": "← Volver a la vista general",
     "customize": "Personalizar / cambiar orden",
-    "downloadPreview": "Descargar vista previa gratis",
+    "downloadPreview": "Descargar muestra gratis",
     "downloadFull": "Descargar set completo",
     "comingSoon": "El pago estará disponible pronto.",
     "generating": "Generando…",
@@ -996,7 +997,8 @@
       "flower": "Flor",
       "butterfly": "Mariposa",
       "cat": "Gato"
-    }
+    },
+    "buy": "Comprar cartas de muestra"
   },
   "swatchCustom": {
     "howTo": {
