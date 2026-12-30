@@ -1,14 +1,15 @@
 "use client";
 // Save as app/[locale]/components/MarcaAdmin.tsx (crea-bea-studio)
-// One unlock, three tabs. The swatch and decoder parts pick up the saved key themselves.
+// One unlock, four tabs. The swatch and decoder parts pick up the saved key themselves.
 
 import { useEffect, useState } from "react";
 import SwatchAdmin from "./SwatchAdmin";
 import CbnAdmin from "./CbnAdmin";
 import MysteryDecoderAdmin from "./MysteryDecoderAdmin";
+import SocialAdmin from "./SocialAdmin";
 
 const KEY_STORAGE = "mdAdminKey";
-const TABS = ["Swatch cards", "Color by Number", "Mystery Decoder"];
+const TABS = ["Swatch cards", "Color by Number", "Mystery Decoder", "Social images"];
 
 export default function MarcaAdmin() {
   const [input, setInput] = useState("");
@@ -49,10 +50,11 @@ export default function MarcaAdmin() {
           </button>
         ))}
       </div>
-      {/* All three stay loaded, so switching tabs keeps what you filled in. */}
+      {/* All stay loaded, so switching tabs keeps what you filled in. */}
       <div hidden={tab !== 0}><SwatchAdmin /></div>
       <div hidden={tab !== 1}><CbnAdmin adminKey={key} /></div>
       <div hidden={tab !== 2}><MysteryDecoderAdmin /></div>
+      <div hidden={tab !== 3}><SocialAdmin /></div>
     </div>
   );
 }
