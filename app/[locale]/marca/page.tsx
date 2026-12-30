@@ -1,17 +1,17 @@
-// Save as app/[locale]/swatch-admin/page.tsx (crea-bea-studio)
+// Save as app/[locale]/marca/page.tsx (crea-bea-studio)
 import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import SwatchAdmin from "../components/SwatchAdmin";
+import MarcaAdmin from "../components/MarcaAdmin";
 
-export const metadata: Metadata = { title: "Swatch card admin", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Marca", robots: { index: false, follow: false } };
 
-export default function SwatchAdminPage() {
+export default function MarcaPage() {
   return (
     <div>
       <Navbar />
       <main style={{ maxWidth: 900, margin: "0 auto", padding: "32px 20px 48px" }}>
-        <SwatchAdmin />
+        <MarcaAdmin />
       </main>
       <Footer />
     </div>
