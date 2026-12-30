@@ -44,7 +44,7 @@ type SetOption = { key: string; label: string };
 // Loose casts so this page doesn't depend on the exact declared types
 // of the set tables; both are "set key -> list of codes".
 const GN_SETS = GUANGNA_SETS as unknown as Record<string, string[]>;
-const LG_SETS = LANGUO_SETS as unknown as Record<string, string[]>;
+const LG_SETS: Record<string, string[]> = Object.fromEntries(Object.entries(LANGUO_SETS).map(([k, v]) => [k, v.codes]));
 const LG_RAW_OPTIONS = LANGUO_SET_OPTIONS as unknown as { key: string; label?: string }[];
 
 const naturalSort = (a: string, b: string) =>
