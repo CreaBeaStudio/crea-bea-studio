@@ -1,19 +1,15 @@
 "use client";
 import { useState, useEffect, useRef, useMemo } from "react";
 
-// Shared "pick a Guangna set" input, replacing the plain <select> that
-// used to list every SET_OPTIONS entry natively. That list has grown
-// past 45+ entries (Classic Brush, Dual tip, Macaron, and now the 15
-// High Gloss entries), so a native dropdown means a lot of scrolling.
-// This mirrors the same filtered-suggestion pattern already used for
-// code lookup in GuangnaReferenceGuide and LanguoConverter: a text
-// input, a short filtered dropdown, onMouseDown selection (fires before
-// the input's onBlur, so the click registers before the list closes).
+// Save as app/[locale]/components/SetAutocomplete.tsx (crea-bea-studio)
 //
-// It's intentionally options-agnostic -- callers pass in whatever
-// {label,key} pairs they want shown (e.g. GuangnaReferenceGuide maps
-// SET_OPTIONS through its own setDisplayLabel() first), so this
-// component has no opinion on how labels are built.
+// Shared "pick a set" input: a text box with a filtered, scrollable list.
+// onMouseDown selection fires before the input's onBlur, so the click
+// registers before the list closes. Callers pass in {label,key} pairs.
+//
+// The list shows EVERY matching set (it used to stop at 10, which hid
+// High Gloss, Gel Pens and PLUS). After picking a set, focusing the box
+// shows the full list again.
 
 export type SetOption = { label: string; key: string };
 
@@ -23,32 +19,83 @@ type Props = {
   options: SetOption[];
   noneLabel: string;             // shown as placeholder + as the "clear" row
   placeholder?: string;          // overrides noneLabel as the empty-input placeholder, if given
-  maxSuggestions?: number;
+  maxSuggestions?: number;       // optional limit; default is no limit
   style?: React.CSSProperties;   // applied to the wrapping <div>, e.g. for marginBottom
 };
 
+// The most common sets come first, in this order. Every other set follows,
+// grouped by type (see groupOf), largest first within each group.
+// The names are the set keys from lib/guangna.ts and lib/languoSets.ts.
+const TOP_SETS = [
+  // Guangna Classic brush 488 to 168
+  "GN.8101-488 (488 colors)",
+  "GN.8101-408 (360 colors)",
+  "GN.8101-366 (366 colors)",
+  "GN.8101-360 (360 colors)",
+  "GN.8101-288 (288 colors)",
+  "GN.8101-240 (240 colors)",
+  "GN.8101-168 (168 colors)",
+  // Guangna High Gloss
+  "GN.586-288 (288 colors)",
+  "GN.586-168 (168 colors)",
+  // Languo Paint 432 to 192
+  "432 Set",
+  "384 Set",
+  "Brush 288 Set",
+  "240 Set",
+  "192 Set",
+  // Languo Gel Pens and Plus
+  "Gel 234 Set",
+  "Gel 168/162 Set",
+  "PLUS 144 Set",
+];
+
+const rankOf = (key: string) => {
+  const i = TOP_SETS.indexOf(key);
+  return i === -1 ? TOP_SETS.length : i;
+};
+const sizeOf = (key: string) =>
+  Number(key.match(/\((\d+) colors\)/)?.[1] ?? key.match(/\d+/)?.[0] ?? 0);
+
+// Order of the other sets. Guangna: Brush (incl. skin sets), High Gloss,
+// Dual Tip (incl. Dual colors), Macaron, Metallic.
+// Languo: Qimiart, Paint, Gel, Plus.
+const groupOf = (key: string) => {
+  if (key.startsWith("GN.")) {
+    if (key.startsWith("GN.586")) return 1;
+    if (/^GN\.(8109|8102|8106)/.test(key)) return 2;
+    if (key.startsWith("GN.8201M")) return 3;
+    if (key.startsWith("GN.8301")) return 4;
+    return 0;
+  }
+  if (/qimiart/i.test(key)) return 0;
+  if (/^gel/i.test(key)) return 2;
+  if (/^plus/i.test(key)) return 3;
+  return 1;
+};
+
 export default function SetAutocomplete({
-  value, onChange, options, noneLabel, placeholder, maxSuggestions = 10, style,
+  value, onChange, options, noneLabel, placeholder, maxSuggestions, style,
 }: Props) {
   const [inputText, setInputText] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
   const blurTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Keep the displayed text in sync whenever `value` changes from
-  // outside this component (e.g. a page-level reset, or switching
-  // between two converter modes that share the same mySet state).
+  // outside this component.
   useEffect(() => {
     const match = options.find(o => o.key === value);
     setInputText(match ? match.label : "");
   }, [value, options]);
 
   const suggestions = useMemo(() => {
-    const q = inputText.trim().toLowerCase();
-    if (!q) return options.slice(0, maxSuggestions);
-    return options
-      .filter(o => o.label.toLowerCase().includes(q) || o.key.toLowerCase().includes(q))
-      .slice(0, maxSuggestions);
-  }, [inputText, options, maxSuggestions]);
+    const q = value ? "" : inputText.trim().toLowerCase();
+    const sorted = [...options].sort((a, b) => rankOf(a.key) - rankOf(b.key) || groupOf(a.key) - groupOf(b.key) || sizeOf(b.key) - sizeOf(a.key));
+    const found = q
+      ? sorted.filter(o => o.label.toLowerCase().includes(q) || o.key.toLowerCase().includes(q))
+      : sorted;
+    return found.slice(0, maxSuggestions);
+  }, [value, inputText, options, maxSuggestions]);
 
   const selectOption = (opt: SetOption | null) => {
     if (opt) {
@@ -69,9 +116,8 @@ export default function SetAutocomplete({
         onChange={e => {
           setInputText(e.target.value);
           setShowSuggestions(true);
-          // Typing over a previously-selected value clears the actual
-          // selection immediately, so stale results/matches don't
-          // linger under a half-edited set name.
+          // Typing over a selected value clears the selection right away,
+          // so old results don't linger under a half-edited set name.
           if (value) onChange("");
         }}
         onFocus={() => setShowSuggestions(true)}
@@ -84,7 +130,7 @@ export default function SetAutocomplete({
         <div style={{
           position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0, zIndex: 10,
           background: "white", border: "2px solid var(--border)", borderRadius: 10,
-          boxShadow: "0 8px 24px rgba(0,0,0,0.1)", overflow: "hidden", maxHeight: 260, overflowY: "auto",
+          boxShadow: "0 8px 24px rgba(0,0,0,0.1)", maxHeight: 260, overflowY: "auto",
         }}>
           <button
             onMouseDown={() => { if (blurTimeout.current) clearTimeout(blurTimeout.current); selectOption(null); }}
