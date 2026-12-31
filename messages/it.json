@@ -496,7 +496,7 @@
   },
   "BrandConverter": {
     "title": "Convertitore di marchi",
-    "subtitle": "Converti tra Languo e Guangna — un codice alla volta, oppure abbina un intero set in un colpo solo.",
+    "subtitle": "Confronta set di pennarelli della stessa marca o tra Languo e Guangna, un codice alla volta o un set intero.",
     "disclaimer": "Le corrispondenze vengono calcolate convertendo i valori di colore misurati e trovando i marker più vicini in base alla distanza cromatica, usando Delta E (CIE 1976). Trattandosi di un confronto digitale, i risultati visivi varieranno in base al tuo schermo, all'illuminazione e al tipo di carta. I nostri valori di colore misurati potrebbero differire leggermente dall'inchiostro reale, quindi testa sempre i tuoi marker su un foglio di prova. Considera queste corrispondenze come un utile punto di partenza, non come una garanzia perfetta.",
     "mode": {
       "single": "Codice singolo",
@@ -534,7 +534,7 @@
       "yourSetDescriptionToGuangna": "Scegli il set Languo che possiedi — ogni codice al suo interno verrà abbinato.",
       "yourSetDescriptionToLanguo": "Scegli il set Guangna che possiedi — ogni codice al suo interno verrà abbinato.",
       "matchToHeading": "2 · Abbina a",
-      "matchToDescription": "Lascia vuoto per confrontare con il set completo Guangna 366 o Languo Brush 288.",
+      "matchToDescription": "Lascia il set vuoto per confrontare con l’intera linea di prodotti.",
       "matchButton": "Abbina il mio set",
       "matching": "Abbinamento del tuo set…",
       "defaultGuangna": "Guangna 366 (set completo)",
@@ -549,7 +549,13 @@
       "orderNoticeToLanguo": "Pronto/a a procurarti questi marker Languo?",
       "paperSize": "Formato carta",
       "paperA4": "A4",
-      "paperLetter": "US Letter"
+      "paperLetter": "US Letter",
+      "yourSetDescription": "Scegli il set che possiedi. Ogni codice verrà abbinato.",
+      "lineLabel": "Linea di prodotti",
+      "setLabel": "Set",
+      "wholeLine": "Tutti i colori {line}",
+      "yourCodeLabel": "Il tuo codice",
+      "sameCode": "Stesso codice in entrambi i set"
     },
     "results": {
       "codeLabelToGuangna": "Codice Languo",

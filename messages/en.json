@@ -497,7 +497,7 @@
   },
   "BrandConverter": {
     "title": "Brand Converter",
-    "subtitle": "Convert between Languo and Guangna — one code at a time, or match a whole set at once.",
+    "subtitle": "Compare marker sets within one brand or across Languo and Guangna, one code at a time or a whole set at once.",
     "disclaimer": "Matches are calculated by converting the measured color values and finding the closest markers by color distance, using Delta E (CIE 1976). Because this is a digital comparison, visual results will vary depending on your screen, lighting, and paper type. Our measured color values may differ slightly from the actual ink, so please always test your markers on a scrap piece. Treat these matches as a helpful starting point rather than a perfect guarantee.",
     "mode": {
       "single": "Single Code",
@@ -535,7 +535,7 @@
       "yourSetDescriptionToGuangna": "Pick the Languo set you have — every code in it will be matched.",
       "yourSetDescriptionToLanguo": "Pick the Guangna set you have — every code in it will be matched.",
       "matchToHeading": "2 · Match to",
-      "matchToDescription": "Leave empty to match against the full Guangna 366 or Languo Paint 288 set.",
+      "matchToDescription": "Leave the set empty to match against the whole product line.",
       "matchButton": "Match my set",
       "matching": "Matching your set…",
       "defaultGuangna": "Guangna 366 (full set)",
@@ -550,7 +550,13 @@
       "orderNoticeToLanguo": "Ready to get these Languo markers?",
       "paperSize": "Paper size",
       "paperA4": "A4",
-      "paperLetter": "US Letter"
+      "paperLetter": "US Letter",
+      "yourSetDescription": "Pick the set you have. Every code in it will be matched.",
+      "lineLabel": "Product line",
+      "setLabel": "Set",
+      "wholeLine": "All {line} colors",
+      "yourCodeLabel": "Your code",
+      "sameCode": "Same code in both sets"
     },
     "results": {
       "codeLabelToGuangna": "Languo code",

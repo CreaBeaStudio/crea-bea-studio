@@ -496,7 +496,7 @@
   },
   "BrandConverter": {
     "title": "Marken-Konverter",
-    "subtitle": "Konvertiere zwischen Languo und Guangna — einzeln oder als komplettes Set.",
+    "subtitle": "Vergleiche Markersets innerhalb einer Marke oder zwischen Languo und Guangna, Code für Code oder ein ganzes Set auf einmal.",
     "disclaimer": "Die Treffer werden berechnet, indem die gemessenen Farbwerte umgerechnet und die nächstliegenden Stifte anhand des Farbabstands (Delta E, CIE 1976) ermittelt werden. Da es sich um einen digitalen Vergleich handelt, können die visuellen Ergebnisse je nach Bildschirm, Beleuchtung und Papierart variieren. Unsere gemessenen Farbwerte können leicht von der tatsächlichen Tinte abweichen — teste deine Stifte daher immer zuerst auf einem Probeblatt. Betrachte diese Treffer als hilfreichen Ausgangspunkt und nicht als perfekte Garantie.",
     "mode": {
       "single": "Einzelner Code",
@@ -534,7 +534,7 @@
       "yourSetDescriptionToGuangna": "Wähle dein Languo-Set aus — jeder darin enthaltene Code wird abgeglichen.",
       "yourSetDescriptionToLanguo": "Wähle dein Guangna-Set aus — jeder darin enthaltene Code wird abgeglichen.",
       "matchToHeading": "2 · Abgleichen mit",
-      "matchToDescription": "Leer lassen, um mit dem vollständigen Guangna-366- oder Languo-Brush-288-Set abzugleichen.",
+      "matchToDescription": "Lass das Set leer, um mit der ganzen Produktlinie abzugleichen.",
       "matchButton": "Mein Set abgleichen",
       "matching": "Dein Set wird abgeglichen…",
       "defaultGuangna": "Guangna 366 (vollständiges Set)",
@@ -549,7 +549,13 @@
       "orderNoticeToLanguo": "Bereit, diese Languo-Stifte zu bestellen?",
       "paperSize": "Papierformat",
       "paperA4": "A4",
-      "paperLetter": "US Letter"
+      "paperLetter": "US Letter",
+      "yourSetDescription": "Wähle das Set, das du besitzt. Jeder Code darin wird abgeglichen.",
+      "lineLabel": "Produktlinie",
+      "setLabel": "Set",
+      "wholeLine": "Alle Farben von {line}",
+      "yourCodeLabel": "Dein Code",
+      "sameCode": "Gleicher Code in beiden Sets"
     },
     "results": {
       "codeLabelToGuangna": "Languo-Code",

@@ -6,12 +6,12 @@ import SetAutocomplete from "../components/SetAutocomplete";
 import { useState, useMemo, useRef, useId } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import {
-  GN_COLORS, GN_366_IDS, GN_ALL_MATCHING_IDS, GN_MATCHING_IDS, GUANGNA_SETS, SET_OPTIONS,
+  GN_COLORS, GN_366_IDS, GN_ALL_MATCHING_IDS, GN_MATCHING_IDS, GN_METALLIC_IDS, GUANGNA_SETS, SET_OPTIONS,
   findClosest, findClosestN, rgbToHex, normalizeExtraCode,
   type MatchResult,
 } from "@/lib/guangna";
 import {
-  LANGUO_COLORS, LANGUO_NON_GLITTER_IDS, findClosestLanguoN, normalizeLanguoExtraCode,
+  LANGUO_COLORS, LANGUO_NON_GLITTER_IDS, LANGUO_METALLIC_IDS, findClosestLanguoN, normalizeLanguoExtraCode,
   type LanguoMatchResult,
 } from "@/lib/languo";
 import { LANGUO_SETS, LANGUO_SET_OPTIONS } from "@/lib/languoSets";
@@ -23,7 +23,52 @@ type Direction = "toGuangna" | "toLanguo";
 type Mode = "single" | "set";
 
 const LANGUO_NON_GLITTER_SET = new Set(LANGUO_NON_GLITTER_IDS);
-const LANGUO_BRUSH_288_DEFAULT = (LANGUO_SETS["Brush 288 Set"]?.codes || []).filter(id => LANGUO_NON_GLITTER_SET.has(id));
+const METALLIC_SET = new Set([...GN_METALLIC_IDS, ...LANGUO_METALLIC_IDS]);
+
+// Product lines offered in "Match Full Set". Names are product names, so they are not translated.
+type LineKey = "gnPaint" | "gnGloss" | "lgPaint" | "lgGel" | "lgPlus";
+const LINE_KEYS: LineKey[] = ["gnPaint", "gnGloss", "lgPaint", "lgGel", "lgPlus"];
+const LINE_NAMES: Record<LineKey, string> = {
+  gnPaint: "Guangna Paint",
+  gnGloss: "Guangna High Gloss",
+  lgPaint: "Languo Paint",
+  lgGel: "Languo Gel Pens",
+  lgPlus: "Languo PLUS / Qimiart",
+};
+const isGuangnaLine = (line: LineKey) => line === "gnPaint" || line === "gnGloss";
+
+function lineSetOptions(line: LineKey): { key: string; label: string }[] {
+  if (isGuangnaLine(line)) {
+    return SET_OPTIONS.filter(o => o.key.startsWith("GN.586") === (line === "gnGloss"));
+  }
+  const wanted = line === "lgPaint" ? ["paint"] : line === "lgGel" ? ["gel"] : ["plus", "qimiart"];
+  return LANGUO_SET_OPTIONS.filter(o => wanted.includes(LANGUO_SETS[o.key]?.line));
+}
+
+function setCodes(line: LineKey, key: string): string[] {
+  if (isGuangnaLine(line)) return (GUANGNA_SETS[key] || []).filter(id => GN_COLORS[id]);
+  return (LANGUO_SETS[key]?.codes || []).filter(id => LANGUO_COLORS[id] && LANGUO_NON_GLITTER_SET.has(id));
+}
+
+// Used when no target set is chosen.
+function wholeLineCodes(line: LineKey): string[] {
+  if (line === "gnPaint") return GN_MATCHING_IDS;
+  if (line === "gnGloss") return GN_ALL_MATCHING_IDS.filter(id => id.startsWith("HG-"));
+  if (line === "lgPaint") return setCodes(line, "Brush 288 Set");
+  return Array.from(new Set(lineSetOptions(line).flatMap(o => setCodes(line, o.key))));
+}
+
+// Metallics are only suggested when the chosen target set is entirely metallic.
+function withoutMetallics(ids: string[]): string[] {
+  const plain = ids.filter(id => !METALLIC_SET.has(id));
+  return plain.length > 0 ? plain : ids;
+}
+
+const rgbFor = (line: LineKey, id: string): [number, number, number] => {
+  if (!isGuangnaLine(line)) return LANGUO_COLORS[id];
+  const c = GN_COLORS[id];
+  return [c[0], c[1], c[2]];
+};
 
 function Swatch({ rgb, size = 56 }: { rgb: [number, number, number]; size?: number }) {
   const filterId = useId();
@@ -75,7 +120,8 @@ type SetMatchRow = {
 };
 
 type SetResults = {
-  direction: Direction;
+  fromLine: LineKey;
+  toLine: LineKey;
   yourSetLabel: string;
   matchToLabel: string;
   rows: SetMatchRow[];
@@ -97,6 +143,8 @@ export default function BrandConverter() {
   const [matching, setMatching] = useState(false);
   const blurTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [fromLine, setFromLine] = useState<LineKey>("lgPaint");
+  const [toLine, setToLine] = useState<LineKey>("gnPaint");
   const [yourSet, setYourSet] = useState("");
   const [matchToSet, setMatchToSet] = useState("");
   const [setModeResults, setSetResults] = useState<SetResults | null>(null);
@@ -112,10 +160,6 @@ export default function BrandConverter() {
     setExtraCodes("");
     setResults(null);
     setError(null);
-    setYourSet("");
-    setMatchToSet("");
-    setSetResults(null);
-    setSetError(null);
   };
 
   const switchMode = (m: Mode) => {
@@ -231,9 +275,8 @@ export default function BrandConverter() {
     const swatchSize = 8;
     const footerReserve = 46;
 
-    const isToGuangna = setModeResults.direction === "toGuangna";
-    const referenceBrand = isToGuangna ? "Languo" : "Guangna";
-    const targetBrand = isToGuangna ? "Guangna" : "Languo";
+    const fromName = LINE_NAMES[setModeResults.fromLine];
+    const toName = LINE_NAMES[setModeResults.toLine];
 
     const logo = await loadLogoDataUrl();
 
@@ -247,10 +290,9 @@ export default function BrandConverter() {
 
       doc.setFontSize(11);
       doc.setTextColor(20, 20, 20);
-      doc.text(
-        `${setModeResults.yourSetLabel} - ${referenceBrand}  vs  ${setModeResults.matchToLabel} - ${targetBrand}`,
-        margin, y
-      );
+      doc.text(`Your set: ${fromName} - ${setModeResults.yourSetLabel}`, margin, y);
+      y += 14;
+      doc.text(`Matched to: ${toName} - ${setModeResults.matchToLabel}`, margin, y);
       y += 16;
 
       doc.setFont("helvetica", "normal");
@@ -268,8 +310,8 @@ export default function BrandConverter() {
       for (let col = 0; col < numColumns; col++) {
         const x = margin + col * (columnWidth + columnGap);
         const matchX = x + columnWidth * 0.56;
-        doc.text(referenceBrand, x, y);
-        doc.text(targetBrand, matchX, y);
+        doc.text(fromName, x, y);
+        doc.text(toName, matchX, y);
       }
       y += 12;
 
@@ -320,7 +362,8 @@ export default function BrandConverter() {
     });
     drawFooter();
 
-    doc.save(`brand-converter-${setModeResults.direction}-${pdfPaperSize}.pdf`);
+    const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    doc.save(`brand-converter-${slug(fromName)}-to-${slug(toName)}-${pdfPaperSize}.pdf`);
   };
 
   const selectSuggestion = (code: string) => {
@@ -335,55 +378,46 @@ export default function BrandConverter() {
   const setOptions = direction === "toGuangna" ? SET_OPTIONS : LANGUO_SET_OPTIONS;
   const glitterOrMetallicNote = direction === "toGuangna" ? t("myMarkers.metallicNote") : t("myMarkers.glitterNote");
 
-  const yourSetOptions = direction === "toGuangna" ? LANGUO_SET_OPTIONS : SET_OPTIONS;
-  const matchToOptions = setOptions;
+  const yourSetOptions = lineSetOptions(fromLine);
+  const matchToOptions = lineSetOptions(toLine);
+  const wholeLineLabel = t("setMatch.wholeLine", { line: LINE_NAMES[toLine] });
 
   const labelForSetKey = (key: string, options: { label: string; key: string }[]): string =>
     options.find(o => o.key === key)?.label || key;
 
-  const handleSetMatch = () => {
-    setSetError(null);
+  const resetSetResults = () => {
     setSetResults(null);
+    setSetError(null);
+  };
+
+  const handleSetMatch = () => {
+    resetSetResults();
     if (!yourSet) {
       setSetError(t("errors.noSetSelected"));
       return;
     }
     setSetMatching(true);
     try {
-      const isToGuangna = direction === "toGuangna";
-
-      const sourceIds = isToGuangna
-      ? (LANGUO_SETS[yourSet]?.codes || []).filter(id => LANGUO_NON_GLITTER_SET.has(id))
-        : (GUANGNA_SETS[yourSet] || []);
-
-      const targetIds = isToGuangna
-        ? (matchToSet ? (GUANGNA_SETS[matchToSet] || []) : GN_MATCHING_IDS)
-        : (matchToSet
-          ? (LANGUO_SETS[matchToSet]?.codes || []).filter(id => LANGUO_NON_GLITTER_SET.has(id))
-          : LANGUO_BRUSH_288_DEFAULT);
+      const sourceIds = setCodes(fromLine, yourSet);
+      const targetIds = withoutMetallics(matchToSet ? setCodes(toLine, matchToSet) : wholeLineCodes(toLine));
 
       const rows: SetMatchRow[] = [];
       for (const id of sourceIds) {
-        if (isToGuangna) {
-          const rgb = LANGUO_COLORS[id];
-          if (!rgb) continue;
+        const rgb = rgbFor(fromLine, id);
+        if (isGuangnaLine(toLine)) {
           const [m] = findClosestN(rgb, targetIds, 1);
           if (m) rows.push({ sourceCode: id, sourceRgb: rgb, matchCode: m.code, matchName: m.name, matchRgb: m.rgb });
         } else {
-          const c = GN_COLORS[id];
-          if (!c) continue;
-          const rgb: [number, number, number] = [c[0], c[1], c[2]];
           const [m] = findClosestLanguoN(rgb, targetIds, 1);
           if (m) rows.push({ sourceCode: id, sourceRgb: rgb, matchCode: m.code, matchRgb: m.rgb });
         }
       }
 
       setSetResults({
-        direction,
+        fromLine,
+        toLine,
         yourSetLabel: labelForSetKey(yourSet, yourSetOptions),
-        matchToLabel: matchToSet
-          ? labelForSetKey(matchToSet, matchToOptions)
-          : (isToGuangna ? t("setMatch.defaultGuangna") : t("setMatch.defaultLanguo")),
+        matchToLabel: matchToSet ? labelForSetKey(matchToSet, matchToOptions) : wholeLineLabel,
         rows,
       });
     } finally {
@@ -424,18 +458,20 @@ export default function BrandConverter() {
           ))}
         </div>
 
-        <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
-          {(["toGuangna", "toLanguo"] as Direction[]).map(d => (
-            <button key={d} onClick={() => switchDirection(d)} style={{
-              padding: "8px 18px", borderRadius: 20, border: "2px solid var(--pink)",
-              background: direction === d ? "var(--pink)" : "white",
-              color: direction === d ? "white" : "var(--pink)",
-              fontWeight: 700, cursor: "pointer", fontSize: 13,
-            }}>
-              {t(`direction.${d}`)}
-            </button>
-          ))}
-        </div>
+        {mode === "single" && (
+          <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
+            {(["toGuangna", "toLanguo"] as Direction[]).map(d => (
+              <button key={d} onClick={() => switchDirection(d)} style={{
+                padding: "8px 18px", borderRadius: 20, border: "2px solid var(--pink)",
+                background: direction === d ? "var(--pink)" : "white",
+                color: direction === d ? "white" : "var(--pink)",
+                fontWeight: 700, cursor: "pointer", fontSize: 13,
+              }}>
+                {t(`direction.${d}`)}
+              </button>
+            ))}
+          </div>
+        )}
 
         <p style={{ fontSize: 13, marginBottom: 8 }}>
           {t("crossLink.text")}{" "}
@@ -609,9 +645,19 @@ export default function BrandConverter() {
               <div className="card">
                 <h3 style={{ fontWeight: 800, fontSize: 15, marginBottom: 4 }}>{t("setMatch.yourSetHeading")}</h3>
                 <p style={{ fontSize: 12, color: "var(--muted)", marginBottom: 12 }}>
-                  {t(`setMatch.yourSetDescription${direction === "toGuangna" ? "ToGuangna" : "ToLanguo"}`)}
+                  {t("setMatch.yourSetDescription")}
                 </p>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 4 }}>{t("setMatch.lineLabel")}</label>
+                <select
+                  value={fromLine}
+                  onChange={e => { setFromLine(e.target.value as LineKey); setYourSet(""); resetSetResults(); }}
+                  style={{ width: "100%", marginBottom: 12 }}
+                >
+                  {LINE_KEYS.map(line => <option key={line} value={line}>{LINE_NAMES[line]}</option>)}
+                </select>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 4 }}>{t("setMatch.setLabel")}</label>
                 <SetAutocomplete
+                  key={fromLine}
                   value={yourSet}
                   onChange={key => { setYourSet(key); setSetResults(null); setSetError(null); }}
                   options={yourSetOptions}
@@ -628,11 +674,21 @@ export default function BrandConverter() {
                   {t("setMatch.matchToHeading")} <span style={{ fontWeight: 400, fontSize: 12, color: "var(--muted)" }}>{t("myMarkers.optional")}</span>
                 </h3>
                 <p style={{ fontSize: 12, color: "var(--muted)", marginBottom: 12 }}>{t("setMatch.matchToDescription")}</p>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 4 }}>{t("setMatch.lineLabel")}</label>
+                <select
+                  value={toLine}
+                  onChange={e => { setToLine(e.target.value as LineKey); setMatchToSet(""); resetSetResults(); }}
+                  style={{ width: "100%", marginBottom: 12 }}
+                >
+                  {LINE_KEYS.map(line => <option key={line} value={line}>{LINE_NAMES[line]}</option>)}
+                </select>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 4 }}>{t("setMatch.setLabel")}</label>
                 <SetAutocomplete
+                  key={toLine}
                   value={matchToSet}
                   onChange={key => { setMatchToSet(key); setSetResults(null); }}
                   options={matchToOptions}
-                  noneLabel={direction === "toGuangna" ? t("setMatch.defaultGuangna") : t("setMatch.defaultLanguo")}
+                  noneLabel={wholeLineLabel}
                   style={{ marginBottom: 4 }}
                 />
               </div>
@@ -667,7 +723,7 @@ export default function BrandConverter() {
                   </button>
                 </div>
 
-                {setModeResults.direction === "toGuangna" ? (
+                {isGuangnaLine(setModeResults.toLine) ? (
                   <div style={{ marginTop: 14, padding: "10px 14px", borderRadius: 10, background: "#fff7f9", border: "1px solid var(--pink)", fontSize: 13, color: "var(--muted)" }}>
                     💡 {t("setMatch.orderNoticeToGuangna")}{" "}
                     <a href="https://www.guangna.eu" target="_blank" rel="noopener noreferrer"
@@ -709,9 +765,9 @@ export default function BrandConverter() {
                   <table className="set-results-table">
                     <thead>
                       <tr style={{ fontSize: 11, color: "var(--muted)", textAlign: "left" }}>
-                        <th>{t(`setMatch.sourceCodeLabel${setModeResults.direction === "toGuangna" ? "ToGuangna" : "ToLanguo"}`)}</th>
+                        <th>{t("setMatch.yourCodeLabel")}<br />{LINE_NAMES[setModeResults.fromLine]}</th>
                         <th></th>
-                        <th>{t("setMatch.matchedCodeLabel")}</th>
+                        <th>{t("setMatch.matchedCodeLabel")}<br />{LINE_NAMES[setModeResults.toLine]}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -730,6 +786,9 @@ export default function BrandConverter() {
                               <div>
                                 <div style={{ fontWeight: 800 }}>{row.matchCode}</div>
                                 {row.matchName && <div style={{ color: "#555", fontSize: 12 }}>{row.matchName}</div>}
+                                {setModeResults.fromLine === setModeResults.toLine && row.matchCode === row.sourceCode && (
+                                  <div style={{ color: "var(--pink)", fontSize: 12, fontWeight: 700 }}>{t("setMatch.sameCode")}</div>
+                                )}
                               </div>
                             </div>
                           </td>

@@ -497,7 +497,7 @@
   },
   "BrandConverter": {
     "title": "Brand Converter",
-    "subtitle": "Languo-codes naar Guangna-codes omzetten, en omgekeerd — één code tegelijk, of match een hele set in één keer.",
+    "subtitle": "Vergelijk markersets binnen één merk of tussen Languo en Guangna, per code of een hele set tegelijk.",
     "disclaimer": "De matches worden berekend door de gemeten kleurwaarden om te zetten en de dichtstbijzijnde stiften te vinden op basis van kleurafstand, met Delta E (CIE 1976). Omdat dit een digitale vergelijking is, kunnen de visuele resultaten verschillen afhankelijk van je scherm, belichting en papiersoort. Onze gemeten kleurwaarden kunnen licht afwijken van de werkelijke inkt, dus test je stiften altijd eerst op een kladblaadje. Zie deze matches als een handig startpunt, niet als een perfecte garantie.",
     "mode": {
       "single": "Enkele code",
@@ -535,7 +535,7 @@
       "yourSetDescriptionToGuangna": "Kies de Languo-set die je hebt — elke code hierin wordt gematcht.",
       "yourSetDescriptionToLanguo": "Kies de Guangna-set die je hebt — elke code hierin wordt gematcht.",
       "matchToHeading": "2 · Matchen met",
-      "matchToDescription": "Laat leeg om te matchen met de volledige Guangna 366- of Languo Paint 288-set.",
+      "matchToDescription": "Laat de set leeg om met de hele productlijn te vergelijken.",
       "matchButton": "Match mijn set",
       "matching": "Je set wordt gematcht…",
       "defaultGuangna": "Guangna 366 (volledige set)",
@@ -550,7 +550,13 @@
       "orderNoticeToLanguo": "Wil je deze Languo-markers bestellen?",
       "paperSize": "Papierformaat",
       "paperA4": "A4",
-      "paperLetter": "US Letter"
+      "paperLetter": "US Letter",
+      "yourSetDescription": "Kies de set die je hebt. Elke code daarin wordt gematcht.",
+      "lineLabel": "Productlijn",
+      "setLabel": "Set",
+      "wholeLine": "Alle kleuren van {line}",
+      "yourCodeLabel": "Jouw code",
+      "sameCode": "Zelfde code in beide sets"
     },
     "results": {
       "codeLabelToGuangna": "Languo-code",
