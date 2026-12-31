@@ -6,10 +6,14 @@ import { useTranslations, useLocale } from "next-intl";
 import { FaHouse } from "react-icons/fa6";
 import LanguageSwitcher from "./LanguageSwitcher";
 
+// Languages with long menu names get a more compact navbar.
+const LONG_LOCALES = ["fr", "it", "es"];
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const t = useTranslations("nav");
   const locale = useLocale();
+  const isLong = LONG_LOCALES.includes(locale);
 
   // UPDATED (2026-12-29): condensed menu. Home is a house icon, the three
   // paid products are top-level links, and all free items (converters,
@@ -95,12 +99,36 @@ export default function Navbar() {
           }
         }
         @media (min-width: 901px) {
-          .hamburger { display: none !important; }
-          .mobile-menu { display: none !important; }
+          nav:not(.nav-long) .hamburger { display: none !important; }
+          nav:not(.nav-long) .mobile-menu { display: none !important; }
+        }
+
+        /* French, Italian, Spanish */
+        @media (max-width: 1599px) {
+          .nav-long .tagline-full { display: none; }
+          .nav-long .tagline-short { display: inline; }
+        }
+        @media (min-width: 1151px) and (max-width: 1320px) {
+          .nav-long .tagline { display: none !important; }
+          .nav-long .desktop-links .nav-link { font-size: 13.5px !important; padding: 6px 7px !important; }
+        }
+        @media (max-width: 1150px) {
+          .nav-long .desktop-links { display: none !important; }
+          .nav-long .hamburger { display: flex !important; }
+          .nav-long .mobile-menu {
+            max-height: calc(100vh - 70px);
+            max-height: calc(100dvh - 70px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+          }
+        }
+        @media (min-width: 1151px) {
+          .nav-long .hamburger { display: none !important; }
+          .nav-long .mobile-menu { display: none !important; }
         }
       `}</style>
 
-      <nav style={{
+      <nav className={isLong ? "nav-long" : undefined} style={{
         background: "white",
         borderBottom: "1px solid var(--border)",
         position: "sticky",
@@ -109,19 +137,19 @@ export default function Navbar() {
         padding: "0 24px",
       }}>
         <div style={{
-          maxWidth: 1400,
+          maxWidth: isLong ? 1560 : 1400,
           margin: "0 auto",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           height: 70,
-          gap: 24,
+          gap: isLong ? 12 : 24,
         }}>
           {/* Logo + tagline */}
           <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
             <Image src="/marketing/cat-logo.png" alt="CreaBeaStudio" width={100} height={100}
               style={{ objectFit: "contain", alignSelf: "flex-end", width:"auto" }} />
-            <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+            <span className="tagline" style={{ display: "flex", alignItems: "center", gap: 4 }}>
               <span style={{ fontSize: 14, color: "var(--pink)" }}>♥</span>
               <span className="tagline-full" style={{ fontSize: 18, color: "var(--muted)", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 700, whiteSpace: "nowrap" }}>{t("tagline")}</span>
               <span className="tagline-short" style={{ fontSize: 16, color: "var(--pink)", fontWeight: 700, whiteSpace: "nowrap" }}>{t("taglineShort")}</span>
@@ -168,8 +196,10 @@ export default function Navbar() {
               );
             })}
 
-            {/* Language switcher */}
-            <LanguageSwitcher />
+            {/* Language switcher -- fixed width so it can neither stretch nor squash */}
+            <div style={{ width: 90, flexShrink: 0 }}>
+              <LanguageSwitcher />
+            </div>
 
             {/* Email icon */}
             <a href="mailto:hello@creabeastudio.com" title="Contact us" style={{
