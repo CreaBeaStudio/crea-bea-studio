@@ -301,116 +301,90 @@ const EN_GUIDES = {
   },
 
   "create-custom-guangna-languo-swatch-cards": {
-    title: "Build Your Own Printable Swatch Cards for Guangna and Languo Markers",
-    description:
-      "A swatch card shows you exactly what each marker actually looks like on paper, organized so you can find the shade you want without uncapping twenty markers. Here's how to build your own, and how the color organization behind it actually works.",
-    intro:
-      "A swatch card is the simplest tool a marker artist owns: a physical reference showing what color each marker really lays down, organized so finding the right shade is a quick flip through the card instead of a hunt through unsorted swatches. The DIY Swatch Card Creator builds these for you — from any Guangna set, any Languo set, individual codes, or a whole color family — and turns them into print-ready PDF cards.",
-    sections: [
-      {
-        heading: "1. Choose Your Source",
-        body: "Five tabs let you pull colors in from wherever they live: a full Guangna set, individual Guangna codes by search, a full Languo set, individual Languo codes, or an entire color family regardless of brand. Drag colors into your selection or just click them — everything you add shows up grouped by family, with per-family download and delete controls, and undo if you remove something by mistake.",
-      },
-      {
-        heading: "2. Set Your Card Options",
-        body: "Choose filled swatches (showing the actual color) or blank outlines for hand-coloring your own reference. Add an optional punch hole to the card header — left, center, or right — so a stack of cards can be threaded onto a binder ring. Pick one color family per card, or pack multiple families onto a card with an inline label wherever the family changes. Then choose A4 or US Letter paper.",
-      },
-      {
-        heading: "3. Download and Print",
-        body: "Each card holds up to 12 swatches, 4 cards per landscape page. Every swatch includes a punch-hole guide in its center — not for binding, but so you can hold the real marker behind the card and compare it to the printed color directly through the hole. If a family doesn't divide evenly into full cards, the leftover space fills with blank spare swatches instead of being left empty.",
-      },
-      {
-        heading: "How the Color Families Were Built",
-        body: "The order colors appear in is the genuinely useful part of a swatch card — not just a grid of colored squares, but colors grouped the way your eye actually thinks about color. Every marker was sorted into one of nine families (White/Grey/Black, Brown/Earth, Pink, Red, Orange, Yellow, Green, Blue, Violet/Purple) through three passes: first, converting each color's RGB value into HSL to separate hue from lightness, which is what allows sorting light-to-dark within a family; second, cross-referencing those values against the brands' own original naming conventions, since a manufacturer's groupings often encode real intent; and third, a manual visual review to fix spots where pure math produced a technically correct but visually awkward order. Colors that genuinely sit between two families — a vibrant blue-green, for instance — are included in both, rather than forced into a single choice. Metallic markers are the one exception, left out of the family grouping since they work differently from standard ink.",
-      },
-      {
-        heading: "Printing and Assembling Your Cards",
-        body: 'Use heavy cardstock, 200-300 gsm, matte or satin finish — regular copy paper will bleed and warp under heavy ink. Set print scaling to "Actual Size" or 100%, never "Fit to Page," which distorts the cut guidelines, and disable any automatic color enhancement so printed color stays accurate. A metal ruler, craft knife, and cutting mat give the cleanest cut edges, though scissors work fine too. Use a hole punch to cleanly remove each swatch\'s center circle, and thread finished cards onto a binder ring if you added a header hole.',
-      },
-      {
-        heading: "Frequently Asked Questions: Swatch Card Creator",
-      },
-      {
-        heading: "Q: Why aren't the swatches just sorted mathematically by hue?",
-        body: "They started that way, but pure math can place two numerically close colors next to each other that look visually jarring side by side. The final visual review trades strict mathematical precision for a card that actually reads as a smooth gradient to the eye.",
-      },
-      {
-        heading: "Q: What are the blank spare swatches for?",
-        body: "When a color family doesn't divide evenly into full cards, the leftover space is filled with blank swatches rather than left empty — genuinely useful if you ever want to add a color of your own later.",
-      },
-      {
-        heading: "Q: What's the punch hole in the middle of each swatch for?",
-        body: "It's not for binding — it's so you can hold the actual marker behind the printed card and compare the real ink to the printed color directly through the hole.",
-      },
-      {
-        heading: "Q: Can I make a card with just one color family?",
-        body: "Yes — use the Color Family tab to pull in only the family you want, from either brand.",
-      },
-      {
-        heading: "Q: Do I have to build my own, or are there pre-made options?",
-        body: "Ready-made packs are available for the most popular Guangna and Languo set sizes, built using this same color-family system, each including a colored preset, a blank hand-coloring template, and a compact reference sheet.",
-      },
-    ],
-    cta: {
-      href: "/swatch-creator",
-      label: "Try the DIY Swatch Card Creator →",
-    },
-  },
- 
-"custom-mystery-decoder-guide": {
-  title: "Build Your Own Custom Mystery Decoder",
-  description:
-    "Pick any Mystery coloring book and match it to your own marker collection — Guangna, Languo, or both. Free first-page preview, full decoder for a flat price.",
-  intro:
-    "Mystery coloring books come with their own secret color codes — great fun, until you realize the codes don't match the markers you actually own. The Custom Mystery Decoder fixes that: choose your book, tell us which marker sets you have, and get a matching key built just for your collection.",
-  sections: [
+  "title": "Build Your Own Printable Swatch Cards for Guangna and Languo Markers",
+  "description": "Combine your Guangna and Languo sets into printable swatch cards, sorted by color or arranged in your own order.",
+  "intro": "A swatch card shows what each marker really looks like on your paper, so you can find the right shade without uncapping twenty markers. The Swatch Card Creator builds one collection from the sets you own.",
+  "sections": [
     {
-      heading: "How it works",
-      body:
-        "Open the Mystery Decoder page and switch to \"Build Your Own\" mode. Pick your book from the dropdown — we support a growing library of predefined titles. Then select the marker sets you own: Guangna sets, Languo sets (grouped by line — Paint, Gel, Plus, QimiArt), or a mix of both. Already own a few loose markers outside a full set? Add their codes in the extra-codes field and we'll include them in the match too."
+      "heading": "1. Choose your markers",
+      "body": "Tick one or more Guangna or Languo sets. You can also add smaller sets and series, or single pens by code. A color you own twice is listed only once."
     },
     {
-      heading: "See it before you buy it",
-      body:
-        "Generate a free preview of the first page instantly, right in your browser — no account, no payment. It's the same layout and matching logic as the full decoder, so you know exactly what you're getting before unlocking the rest."
+      "heading": "2. Keep our order or make your own",
+      "body": "Your colors are sorted into color families, from light to dark. To change this, choose Customize / change order. Drag a marker to a new place, or on a phone tap it and then tap Move here. Metallic and glitter pens come at the end, per brand."
     },
     {
-      heading: "One page, two codes",
-      body:
-        "Each row shows the book's own original code exactly as printed, with your best-matching marker code placed directly underneath. Nothing about the book's original numbering changes — you're just adding a translation layer on top of it."
+      "heading": "3. Try the free sample",
+      "body": "The free download has printing instructions and a limited number of colors, with rectangle swatches."
     },
     {
-      heading: "Unlock the full book",
-      body:
-        "Like the full decoder for a single flat price, no matter how many marker sets you selected or how big the book is. Available in A4 or US Letter — the price stays the same, only the page layout adjusts. Your download link stays valid so you can come back for it later."
+      "heading": "4. Get the full set",
+      "body": "The paid full set has all your swatch cards per color family and a reference overview with every code. You can choose rectangle, heart, star, cloud, flower, butterfly or cat swatches."
     },
     {
-      heading: "Q: Which marker sets can I match against?",
-      body:
-        "Any combination of Guangna sets and Languo sets (Paint, Gel, Plus, or QimiArt lines). You can also list individual codes you own outside a full set, and they'll be considered alongside your selected sets."
+      "heading": "Printing and assembling",
+      "body": "Print at 100% (Actual size) on A4 or US Letter. Use card stock of about 160 to 250 g/m2 for the cards. Cut out the cards, punch the circle in each swatch with a 6 mm hole punch, and color each swatch with the marker whose code is printed under it."
     },
     {
-      heading: "Q: Does the preview cost anything?",
-      body:
-        "No — the first page generates for free, with no account required, so you can check the match quality before deciding to unlock the full book."
+      "heading": "Frequently Asked Questions: Swatch Card Creator"
     },
     {
-      heading: "Q: Will my matches change if I select more sets?",
-      body:
-        "Yes. Every code you own is pooled together across both brands, and each book color gets matched to the single closest marker across your whole pool — so adding more sets can only improve, never worsen, your matches."
+      "heading": "Q: Can I combine Guangna and Languo sets?",
+      "body": "Yes. All selected sets are combined into one swatch card collection."
     },
     {
-      heading: "Q: Which books are available in Custom mode?",
-      body:
-        "A growing library of predefined Mystery titles. If your book isn't listed yet, check back soon — new books are added regularly."
+      "heading": "Q: What is the hole in each swatch for?",
+      "body": "Lay the card on your colored page. The hole shows your work right next to the marker swatch, so you can compare them."
     },
     {
-      heading: "Q: What's the difference between the ready-made Mystery Decoders and the Custom one?",
-      body:
-        "Ready-made decoders are pre-generated for a specific book and a specific brand's full set. The Custom Decoder is built live for the exact marker sets you personally own, so it's the better fit if your collection is mixed or partial."
+      "heading": "Q: Will the printed overview match my ink exactly?",
+      "body": "No. Colors on screen and on paper are only a guide. Your own coloring on the blank cards shows the real color."
     }
   ],
-  cta: "Open the Mystery Decoder and build your custom key — free preview, no account needed."
+  "cta": {
+    "href": "/swatch-creator",
+    "label": "Create your swatch cards →"
+  }
+},
+
+"custom-mystery-decoder-guide": {
+  "title": "Build Your Own Custom Mystery Decoder",
+  "description": "Match a mystery coloring book to your own Guangna and Languo markers. Free first-page preview, full decoder for a flat price.",
+  "intro": "Mystery coloring books have their own color codes, which rarely match the markers you own. The Mystery Decoder gives you a matching key built for your collection.",
+  "sections": [
+    {
+      "heading": "How it works",
+      "body": "Open the Mystery Decoder page and choose your book. Then select your Guangna and Languo sets. You can also type in the codes of loose markers you own."
+    },
+    {
+      "heading": "See it before you buy it",
+      "body": "Generate a free preview of the first page. No account and no payment needed."
+    },
+    {
+      "heading": "One page, two codes",
+      "body": "Each row shows the book's own code, with your best-matching marker code directly underneath."
+    },
+    {
+      "heading": "Unlock the full book",
+      "body": "Unlock the full decoder for a single flat price, however many sets you select."
+    },
+    {
+      "heading": "Q: Which marker sets can I match against?",
+      "body": "Any combination of Guangna and Languo sets, plus single codes you own."
+    },
+    {
+      "heading": "Q: Will my matches change if I select more sets?",
+      "body": "They can. Each book color is matched to the closest marker in everything you selected, so more sets can give you closer matches."
+    },
+    {
+      "heading": "Q: Which books are available?",
+      "body": "Pick from the list on the Mystery Decoder page. New books are added over time."
+    }
+  ],
+  "cta": {
+    "href": "/mystery-decoder",
+    "label": "Decode your mystery book →"
+  }
 },
 };
 
@@ -700,116 +674,90 @@ const FR_GUIDES = {
   },
 
   "create-custom-guangna-languo-swatch-cards": {
-    title: "Créez vos propres cartes d'échantillons imprimables pour vos feutres Guangna et Languo",
-    description:
-      "Une carte d'échantillons vous montre exactement à quoi ressemble chaque feutre une fois posé sur le papier, organisée pour que vous trouviez la teinte voulue sans devoir déboucher vingt feutres. Voici comment créer la vôtre, et comment fonctionne réellement l'organisation des couleurs derrière cet outil.",
-    intro:
-      "Une carte d'échantillons est l'outil le plus simple que possède un artiste feutre : une référence physique montrant la couleur réelle posée par chaque feutre, organisée pour que trouver la bonne teinte se résume à feuilleter rapidement la carte plutôt qu'à chercher parmi des échantillons non triés. Le créateur de cartes d'échantillons DIY les génère pour vous — à partir de n'importe quel set Guangna, n'importe quel set Languo, de codes individuels, ou de toute une famille de couleurs — et les transforme en cartes PDF prêtes à imprimer.",
-    sections: [
-      {
-        heading: "1. Choisissez votre source",
-        body: "Cinq onglets vous permettent de récupérer des couleurs où qu'elles se trouvent : un set Guangna complet, des codes Guangna individuels par recherche, un set Languo complet, des codes Languo individuels, ou une famille de couleurs entière, quelle que soit la marque. Glissez les couleurs dans votre sélection ou cliquez simplement dessus — tout ce que vous ajoutez apparaît regroupé par famille, avec des contrôles de téléchargement et de suppression par famille, et une fonction annuler si vous supprimez quelque chose par erreur.",
-      },
-      {
-        heading: "2. Définissez les options de votre carte",
-        body: "Choisissez des échantillons remplis (montrant la couleur réelle) ou des contours vides à colorier vous-même comme référence. Ajoutez un trou de perforation optionnel en haut de la carte — à gauche, au centre ou à droite — pour pouvoir enfiler une pile de cartes sur un anneau de classeur. Choisissez une famille de couleurs par carte, ou regroupez plusieurs familles sur une carte avec une étiquette intégrée à chaque changement de famille. Choisissez ensuite un format de papier A4 ou US Letter.",
-      },
-      {
-        heading: "3. Téléchargez et imprimez",
-        body: "Chaque carte contient jusqu'à 12 échantillons, à raison de 4 cartes par page en format paysage. Chaque échantillon comporte un repère de perforation en son centre — non pas pour la reliure, mais pour pouvoir tenir le feutre réel derrière la carte et comparer directement la couleur imprimée à travers le trou. Si une famille ne se divise pas exactement en cartes complètes, l'espace restant est rempli d'échantillons vierges plutôt que d'être laissé vide.",
-      },
-      {
-        heading: "Comment les familles de couleurs ont été construites",
-        body: "L'ordre dans lequel les couleurs apparaissent est ce qui rend une carte d'échantillons réellement utile — pas seulement une grille de carrés colorés, mais des couleurs regroupées selon la façon dont l'œil perçoit réellement la couleur. Chaque feutre a été classé dans l'une des neuf familles (Blanc/Gris/Noir, Marron/Terre, Rose, Rouge, Orange, Jaune, Vert, Bleu, Violet/Pourpre) à travers trois passages : d'abord, la conversion de la valeur RVB de chaque couleur en TSL pour séparer la teinte de la luminosité, ce qui permet de trier du clair au foncé au sein d'une famille ; ensuite, un croisement de ces valeurs avec les conventions de nommage d'origine des marques, car les regroupements d'un fabricant traduisent souvent une véritable intention ; et enfin, une révision visuelle manuelle pour corriger les cas où le calcul pur donnait un ordre techniquement correct mais visuellement maladroit. Les couleurs qui se situent réellement entre deux familles — un bleu-vert vif, par exemple — sont incluses dans les deux, plutôt que forcées dans un seul choix. Les feutres métallisés sont la seule exception, exclus du regroupement par famille car ils fonctionnent différemment de l'encre standard.",
-      },
-      {
-        heading: "Imprimer et assembler vos cartes",
-        body: "Utilisez du papier cartonné épais, 200 à 300 g/m², fini mat ou satiné — le papier ordinaire pour imprimante bavera et gondolera sous une encre chargée. Réglez la mise à l'échelle d'impression sur « Taille réelle » ou 100 %, jamais « Ajuster à la page », qui déforme les repères de découpe, et désactivez toute amélioration automatique des couleurs pour que la couleur imprimée reste fidèle. Une règle en métal, un cutter et un tapis de découpe donnent les bords les plus nets, même si des ciseaux conviennent aussi. Utilisez une perforatrice pour retirer proprement le cercle central de chaque échantillon, et enfilez les cartes terminées sur un anneau de classeur si vous avez ajouté un trou en en-tête.",
-      },
-      {
-        heading: "Questions fréquentes : créateur de cartes d'échantillons",
-      },
-      {
-        heading: "Q : Pourquoi les échantillons ne sont-ils pas simplement triés mathématiquement par teinte ?",
-        body: "C'est ainsi qu'ils ont commencé, mais le calcul pur peut placer côte à côte deux couleurs numériquement proches mais visuellement discordantes. La révision visuelle finale sacrifie la précision mathématique stricte au profit d'une carte qui se lit réellement comme un dégradé fluide à l'œil.",
-      },
-      {
-        heading: "Q : À quoi servent les échantillons vierges supplémentaires ?",
-        body: "Lorsqu'une famille de couleurs ne se divise pas exactement en cartes complètes, l'espace restant est rempli d'échantillons vierges plutôt que laissé vide — réellement utile si vous souhaitez un jour ajouter votre propre couleur.",
-      },
-      {
-        heading: "Q : À quoi sert le trou de perforation au centre de chaque échantillon ?",
-        body: "Ce n'est pas pour la reliure — c'est pour pouvoir tenir le feutre réel derrière la carte imprimée et comparer l'encre réelle à la couleur imprimée directement à travers le trou.",
-      },
-      {
-        heading: "Q : Puis-je créer une carte avec une seule famille de couleurs ?",
-        body: "Oui — utilisez l'onglet Famille de couleurs pour ne récupérer que la famille souhaitée, quelle que soit la marque.",
-      },
-      {
-        heading: "Q : Dois-je créer la mienne, ou existe-t-il des options prêtes à l'emploi ?",
-        body: "Des packs prêts à l'emploi sont disponibles pour les tailles de sets Guangna et Languo les plus populaires, construits selon ce même système de familles de couleurs, chacun incluant un modèle coloré prédéfini, un modèle vierge à colorier soi-même, et une fiche de référence compacte.",
-      },
-    ],
-    cta: {
-      href: "/swatch-creator",
-      label: "Essayer le créateur de cartes d'échantillons DIY →",
-    },
-  },
-
-"custom-mystery-decoder-guide": {
-  title: "Créez votre propre décodeur Mystery personnalisé",
-  description:
-    "Choisissez n'importe quel carnet de coloriage Mystery et faites-le correspondre à votre propre collection de feutres — Guangna, Languo, ou les deux. Aperçu gratuit de la première page, décodeur complet à prix fixe.",
-  intro:
-    "Les carnets de coloriage Mystery ont leurs propres codes couleur secrets — amusant, jusqu'à ce qu'on réalise que ces codes ne correspondent pas aux feutres qu'on possède réellement. Le décodeur Mystery personnalisé résout ce problème : choisissez votre carnet, indiquez les sets de feutres que vous possédez, et obtenez une clé de correspondance conçue pour votre collection.",
-  sections: [
+  "title": "Créez vos cartes nuancier imprimables pour vos feutres Guangna et Languo",
+  "description": "Réunissez vos sets Guangna et Languo sur des cartes nuancier à imprimer, triées par couleur ou dans l’ordre de votre choix.",
+  "intro": "Une carte nuancier montre le rendu réel de chaque feutre sur votre papier, pour trouver la bonne teinte sans déboucher vingt feutres. Le créateur de cartes réunit tous vos sets en une seule collection.",
+  "sections": [
     {
-      heading: "Comment ça marche",
-      body:
-        "Ouvrez la page Mystery Decoder et passez en mode « Créez le vôtre ». Choisissez votre carnet dans la liste déroulante — notre bibliothèque de titres prédéfinis s'agrandit régulièrement. Sélectionnez ensuite les sets que vous possédez : sets Guangna, sets Languo (regroupés par gamme — Paint, Gel, Plus, QimiArt), ou un mélange des deux. Vous possédez quelques feutres isolés en dehors d'un set complet ? Ajoutez leurs codes dans le champ dédié et ils seront inclus dans la correspondance."
+      "heading": "1. Choisissez vos feutres",
+      "body": "Cochez un ou plusieurs sets Guangna ou Languo. Vous pouvez aussi ajouter des petits sets et séries, ou des feutres individuels par code. Une couleur en double n’apparaît qu’une fois."
     },
     {
-      heading: "Voyez avant d'acheter",
-      body:
-        "Générez instantanément un aperçu gratuit de la première page, directement dans votre navigateur — sans compte, sans paiement. C'est exactement la même mise en page et la même logique de correspondance que le décodeur complet, pour savoir précisément ce que vous obtiendrez avant de débloquer la suite."
+      "heading": "2. Gardez notre ordre ou créez le vôtre",
+      "body": "Vos couleurs sont classées par famille, du clair au foncé. Pour changer cela, choisissez de personnaliser l’ordre, puis faites glisser un feutre ailleurs ; sur téléphone, touchez-le puis touchez la nouvelle famille. Les feutres métallisés et pailletés sont placés à la fin, par marque."
     },
     {
-      heading: "Une page, deux codes",
-      body:
-        "Chaque ligne affiche le code d'origine du carnet tel qu'imprimé, avec le code du feutre correspondant placé juste en dessous. La numérotation d'origine du carnet reste inchangée — vous ajoutez simplement une couche de traduction par-dessus."
+      "heading": "3. Essayez l’échantillon gratuit",
+      "body": "Le téléchargement gratuit contient les instructions d’impression et un nombre limité de couleurs, avec des échantillons rectangulaires."
     },
     {
-      heading: "Débloquez le carnet complet",
-      body:
-        "Le décodeur complet est proposé à un prix fixe unique, quel que soit le nombre de sets sélectionnés ou la taille du carnet. Disponible en A4 ou US Letter — le prix reste identique, seule la mise en page s'ajuste. Votre lien de téléchargement reste valable pour y revenir plus tard."
+      "heading": "4. Obtenez le set complet",
+      "body": "La version payante contient toutes vos cartes par famille de couleurs et un aperçu de référence avec tous les codes. Formes au choix : rectangle, cœur, étoile, nuage, fleur, papillon ou chat."
     },
     {
-      heading: "Q : Quels sets de feutres puis-je utiliser pour la correspondance ?",
-      body:
-        "N'importe quelle combinaison de sets Guangna et de sets Languo (gammes Paint, Gel, Plus ou QimiArt). Vous pouvez aussi lister des codes individuels que vous possédez en dehors d'un set complet, ils seront pris en compte avec vos sets sélectionnés."
+      "heading": "Impression et assemblage",
+      "body": "Imprimez à 100 % (taille réelle) en A4 ou US Letter. Pour les cartes, utilisez du papier cartonné d’environ 160 à 250 g/m2. Découpez, perforez le cercle de chaque échantillon avec une perforatrice de 6 mm et coloriez avec le feutre dont le code est imprimé en dessous."
     },
     {
-      heading: "Q : L'aperçu est-il payant ?",
-      body:
-        "Non — la première page est générée gratuitement, sans compte requis, pour vérifier la qualité de la correspondance avant de décider de débloquer le carnet complet."
+      "heading": "Questions fréquentes : cartes nuancier"
     },
     {
-      heading: "Q : Mes correspondances changent-elles si je sélectionne plus de sets ?",
-      body:
-        "Oui. Tous les codes que vous possédez sont regroupés entre les deux marques, et chaque couleur du carnet est associée au feutre le plus proche dans l'ensemble de votre pool — ajouter des sets ne peut donc qu'améliorer vos correspondances, jamais les dégrader."
+      "heading": "Q : Puis-je combiner des sets Guangna et Languo ?",
+      "body": "Oui. Tous les sets choisis sont réunis dans une seule collection."
     },
     {
-      heading: "Q : Quels carnets sont disponibles en mode personnalisé ?",
-      body:
-        "Une bibliothèque de titres Mystery prédéfinis, en constante expansion. Si votre carnet n'y figure pas encore, revenez bientôt — de nouveaux titres sont ajoutés régulièrement."
+      "heading": "Q : À quoi sert le trou dans chaque échantillon ?",
+      "body": "Posez la carte sur votre coloriage : le trou montre votre travail juste à côté de la couleur du feutre."
     },
     {
-      heading: "Q : Quelle différence entre les décodeurs Mystery prêts à l'emploi et le décodeur personnalisé ?",
-      body:
-        "Les décodeurs prêts à l'emploi sont générés à l'avance pour un carnet précis et le set complet d'une marque donnée. Le décodeur personnalisé est généré en direct pour les sets que vous possédez réellement — plus adapté si votre collection est mixte ou partielle."
+      "heading": "Q : L’aperçu imprimé correspond-il exactement à l’encre ?",
+      "body": "Non. Les couleurs à l’écran et imprimées sont indicatives. Votre propre coloriage sur les cartes vierges montre la vraie couleur."
     }
   ],
-  cta: "Ouvrez le Mystery Decoder et créez votre clé personnalisée — aperçu gratuit, sans compte."
+  "cta": {
+    "href": "/swatch-creator",
+    "label": "Créer mes cartes nuancier →"
+  }
+},
+
+"custom-mystery-decoder-guide": {
+  "title": "Créez votre propre décodeur Mystery personnalisé",
+  "description": "Associez un carnet de coloriage mystère à vos feutres Guangna et Languo. Aperçu gratuit de la première page, décodeur complet à prix fixe.",
+  "intro": "Les carnets de coloriage mystère ont leurs propres codes couleur, qui correspondent rarement à vos feutres. Le décodeur vous donne une clé adaptée à votre collection.",
+  "sections": [
+    {
+      "heading": "Comment ça marche",
+      "body": "Ouvrez la page Mystery Decoder et choisissez votre carnet. Sélectionnez ensuite vos sets Guangna et Languo. Vous pouvez aussi saisir les codes de vos feutres isolés."
+    },
+    {
+      "heading": "Voyez avant d’acheter",
+      "body": "Générez un aperçu gratuit de la première page, sans compte ni paiement."
+    },
+    {
+      "heading": "Une page, deux codes",
+      "body": "Chaque ligne affiche le code du carnet, avec le code de votre feutre le plus proche juste en dessous."
+    },
+    {
+      "heading": "Débloquez le carnet complet",
+      "body": "Le décodeur complet est à prix fixe, quel que soit le nombre de sets choisis."
+    },
+    {
+      "heading": "Q : Quels sets puis-je utiliser ?",
+      "body": "Toute combinaison de sets Guangna et Languo, plus vos codes individuels."
+    },
+    {
+      "heading": "Q : Plus de sets changent-ils les correspondances ?",
+      "body": "C’est possible. Chaque couleur est associée au feutre le plus proche parmi votre sélection."
+    },
+    {
+      "heading": "Q : Quels carnets sont disponibles ?",
+      "body": "Choisissez dans la liste de la page Mystery Decoder. De nouveaux carnets sont ajoutés au fil du temps."
+    }
+  ],
+  "cta": {
+    "href": "/mystery-decoder",
+    "label": "Décoder mon livre mystère →"
+  }
 },
 };
 
