@@ -37,7 +37,7 @@ const EN_GUIDES = {
       },
       {
         heading: "4. Download Your Printable Numbered Outline and Start Coloring",
-        body: "Once processed, your customized, printable paint-by-number PDF is sent straight to your email inbox, within 24 hour (but often much faster). The template maps every single blank shape on the page to a specific Guangna marker cap number. Simply print it out on heavy cardstock or marker paper, match your pen numbers to the sheet, and start coloring with the markers you already have, matched number for number.",
+        body: "Once processed, your customized, printable paint-by-number PDF is sent straight to your email inbox, usually within 1 to 10 minutes. The template maps every single blank shape on the page to a specific Guangna marker cap number. Simply print it out on heavy cardstock or marker paper, match your pen numbers to the sheet, and start coloring with the markers you already have, matched number for number.",
       },
       {
         heading: "Frequently Asked Questions: Custom Guangna Paint by Number.",
@@ -410,7 +410,7 @@ const FR_GUIDES = {
       },
       {
         heading: "4. Téléchargez votre tracé numéroté imprimable et commencez à peindre",
-        body: "Une fois le traitement terminé, votre PDF de peinture par numéro personnalisé et imprimable est envoyé directement dans votre boîte mail, en moins de 24 heures (souvent bien plus vite). Le modèle associe chaque zone vide de la page à un numéro de capuchon de feutre Guangna précis. Il vous suffit de l'imprimer sur du papier cartonné épais ou du papier pour feutres, de faire correspondre les numéros de vos feutres à la feuille, et de commencer à peindre avec les feutres que vous possédez déjà, numéro par numéro.",
+        body: "Une fois le traitement terminé, votre PDF de peinture par numéro personnalisé et imprimable est envoyé directement dans votre boîte mail, généralement en 1 à 10 minutes. Le modèle associe chaque zone vide de la page à un numéro de capuchon de feutre Guangna précis. Il vous suffit de l'imprimer sur du papier cartonné épais ou du papier pour feutres, de faire correspondre les numéros de vos feutres à la feuille, et de commencer à peindre avec les feutres que vous possédez déjà, numéro par numéro.",
       },
       {
         heading: "Questions fréquentes : Guangna by Number personnalisé",
