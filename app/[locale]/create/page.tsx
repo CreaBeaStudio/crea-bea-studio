@@ -224,6 +224,8 @@ type LanguoOption = { token: string; prettyLabel: string; line: LanguoLine; grou
 
 function buildLanguoOptions(raw: Record<string, { line: string; codes: string[] }>): LanguoOption[] {
   return Object.keys(raw)
+    // metallic pens are not used for Color by Number
+    .filter(token => token !== "Metallic Set")
     .map(token => {
       const prettyLabel = LANGUO_PRETTY_LABELS[token] ?? token;
       const line = deriveLanguoLine(token);
@@ -256,6 +258,34 @@ const LEVEL_KEYS_FOR_CART: Record<string, string> = {
   "24": "levels.intermediate",
   "36": "levels.advanced",
 };
+
+// Vercel rejects uploads above 4.5 MB, so shrink big photos before sending.
+// 3000px is the size the generator works at anyway.
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+
+async function prepareUpload(file: File): Promise<File> {
+  if (file.size <= MAX_UPLOAD_BYTES) return file;
+  try {
+    const img = await createImageBitmap(file);
+    for (const side of [3000, 2400, 1800]) {
+      const scale = Math.min(1, side / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext("2d")!;
+      ctx.fillStyle = "white"; // transparent PNGs would turn black as JPEG
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>(done => canvas.toBlob(done, "image/jpeg", 0.92));
+      if (blob && blob.size <= MAX_UPLOAD_BYTES) {
+        return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+      }
+    }
+  } catch (err) {
+    console.error("Could not shrink the photo:", err);
+  }
+  return file;
+}
 
 function priceFor(p: PaperSize) {
   return GUANGNA_BY_NUMBER[p === "letter" ? "us" : "a4"].price;
@@ -810,7 +840,7 @@ function CreateInner() {
     setPreviewError("");
     try {
       const formData = new FormData();
-      formData.append("image", photo);
+      formData.append("image", await prepareUpload(photo));
       formData.append("sets", [...gSets, ...lSets].join(","));
       formData.append("extraCodes", toApiExtraCodesMulti(individualPens));
       formData.append("difficulty", LEVEL_TO_DIFFICULTY[level] || "standard");
@@ -852,7 +882,7 @@ function CreateInner() {
     setPreviewError("");
     try {
       const formData = new FormData();
-      formData.append("image", photo);
+      formData.append("image", await prepareUpload(photo));
       formData.append("sets", allSelectedSets.join(","));
       formData.append("extraCodes", toApiExtraCodesMulti(individualPens));
       formData.append("difficulty", difficulty);
@@ -895,7 +925,7 @@ function CreateInner() {
     }
     try {
       const formData = new FormData();
-      formData.append("image",      photo);
+      formData.append("image",      await prepareUpload(photo));
       formData.append("email",      email);
       formData.append("level",      level);
       formData.append("paperSize",  paperSize);
