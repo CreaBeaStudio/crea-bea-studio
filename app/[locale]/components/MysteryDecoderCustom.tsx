@@ -73,10 +73,10 @@
 import { useState, useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import WithdrawalConsent from "./WithdrawalConsent";
+import Link from "next/link";
+import { addToCart, cartText, getCart } from "@/lib/cart";
 import { parseExtraCodesText } from "@/lib/mysteryDecoderExtraCodes";
 import { LANGUO_PRETTY_LABELS } from "@/lib/languoSets";
-import { MYSTERY_DECODER_VARIANT } from "@/lib/mysteryDecoderPricing";
 import { buildFreePreviewDoc } from "@/lib/mysteryDecoderPdf";
 import { fetchBook, fetchBookList, FALLBACK_BOOKS, type BookOption } from "@/lib/mysteryDecoderBooks";
 import {
@@ -106,7 +106,7 @@ export default function MysteryDecoderCustom() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isUnlocking, setIsUnlocking] = useState(false);
-  const [agreed, setAgreed] = useState(false);
+  const [addedSig, setAddedSig] = useState("");
   const [unlockError, setUnlockError] = useState<string | null>(null);
 
   // Load the book list from public/mystery-decoder/books.json.
@@ -197,25 +197,24 @@ export default function MysteryDecoderCustom() {
     }
   }, [selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText, books, t]);
 
-  // Real paid-unlock flow: save the selection (submit-mystery-order),
-  // create a LemonSqueezy checkout for the flat-price Mystery Decoder
-  // variant (create-mystery-checkout), then redirect the customer there.
-  // Payment confirmation itself happens asynchronously via the webhook;
-  // the customer lands back on /{locale}/mystery-decoder-download once
-  // it's done, where the full PDF is generated the same way the free
-  // preview is here (see that page for the mirrored pool-building
-  // logic).
-  const handleUnlock = useCallback(async () => {
+  // Save the selection on the server and put it in the cart. Payment happens
+  // once, on the cart page. The free preview is optional.
+  const cartSig = JSON.stringify(["m", selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText.trim()]);
+  const handleAddToCart = async () => {
     setUnlockError(null);
+    if (!selectedGuangnaSets.length && !selectedLanguoSets.length && !extraCodesText.trim()) {
+      setUnlockError(t("noSetsSelectedError"));
+      return;
+    }
+    if (getCart().some((i) => i.sig === cartSig)) {
+      setAddedSig(cartSig);
+      return;
+    }
     setIsUnlocking(true);
-
-    const checkoutTab = window.open("", "_blank");
-
     try {
       const bookTitle = bookTitleFor(selectedBookSlug);
       const setLabel = setLabelFor(selectedGuangnaSets, selectedLanguoSets);
-
-      const submitRes = await fetch("/api/submit-mystery-order", {
+      const res = await fetch("/api/submit-mystery-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -227,34 +226,17 @@ export default function MysteryDecoderCustom() {
           setLabel,
         }),
       });
-      const submitData = await submitRes.json();
-      if (!submitRes.ok || !submitData.orderId) {
-        throw new Error(submitData.error ?? "SUBMIT_FAILED");
-      }
-
-      const checkoutRes = await fetch("/api/create-mystery-checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId: submitData.orderId, locale, withdrawalConsent: agreed }),
-      });
-      const checkoutData = await checkoutRes.json();
-      if (!checkoutRes.ok || !checkoutData.url) {
-        throw new Error(checkoutData.error ?? "CHECKOUT_FAILED");
-      }
-
-      if (checkoutTab) {
-        checkoutTab.location.href = checkoutData.url;
-      } else {
-        window.location.href = checkoutData.url;
-      }
+      const data = await res.json();
+      if (!res.ok || !data.orderId) throw new Error(data.error ?? "SUBMIT_FAILED");
+      addToCart({ type: "mystery", orderId: data.orderId, sig: cartSig, detail: [bookTitle, setLabel].filter(Boolean).join(" · ") });
+      setAddedSig(cartSig);
     } catch (err) {
-      if (checkoutTab) checkoutTab.close();
-      console.error("Custom Mystery Decoder unlock failed:", err);
-      setUnlockError(t("unlockFailedError"));
+      console.error("Add to cart failed:", err);
+      setUnlockError(cartText(String(locale)).error);
     } finally {
       setIsUnlocking(false);
     }
-  }, [selectedBookSlug, selectedGuangnaSets, selectedLanguoSets, extraCodesText, locale, books, t, agreed]);
+  };
 
   return (
     <div>
@@ -390,26 +372,21 @@ export default function MysteryDecoderCustom() {
           {isGenerating ? t("generatingButton") : t("generatePreviewButton")}
         </button>
 
-        <WithdrawalConsent checked={agreed} onChange={setAgreed} />
-
-        <button
-          type="button"
-          disabled={isUnlocking || !agreed}
-          onClick={handleUnlock}
-          style={{
-            padding: "10px 20px",
-            fontSize: 14,
-            fontWeight: 700,
-            borderRadius: 8,
-            border: "1px solid var(--pink)",
-            background: "white",
-            color: "var(--pink)",
-            cursor: isUnlocking ? "default" : "pointer",
-            opacity: !agreed ? 0.5 : isUnlocking ? 0.7 : 1,
-          }}
-        >
-          {isUnlocking ? t("unlockingButton") : t("unlockFullDecoderButton", { price: MYSTERY_DECODER_VARIANT.price })}
-        </button>
+        {addedSig === cartSig ? (
+          <Link href="/cart" className="btn-primary" style={{ padding: "10px 20px", fontSize: 14 }}>
+            {cartText(String(locale)).view}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={isUnlocking}
+            onClick={handleAddToCart}
+            style={{ padding: "10px 20px", fontSize: 14 }}
+          >
+            {isUnlocking ? cartText(String(locale)).adding : cartText(String(locale)).add}
+          </button>
+        )}
 
         {(selectedGuangnaSets.length > 0 || selectedLanguoSets.length > 0 || extraCodesText.trim() !== "" || previewUrl) && (
           <button

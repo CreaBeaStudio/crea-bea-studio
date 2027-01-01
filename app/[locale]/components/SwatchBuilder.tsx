@@ -49,7 +49,8 @@ import type { HeaderHolePos } from "@/lib/swatchPdf";
 import { FREE_COLOR_LIMIT } from "@/lib/lemonSqueezyPricing";
 import { calculateSwatchPriceCents } from "@/lib/swatchPricing";
 import SwatchSetPicker from "./SwatchSetPicker";
-import WithdrawalConsent from "./WithdrawalConsent";
+import Link from "next/link";
+import { addToCart, cartText, getCart } from "@/lib/cart";
 import SwatchCustomizer from "./SwatchCustomizer";
 
 const ENABLE_PURCHASE = process.env.NEXT_PUBLIC_ENABLE_SWATCH_PURCHASE === "true";
@@ -101,7 +102,7 @@ export default function SwatchBuilder() {
   const [shape, setShape] = useState<SwatchShape>("rectangle");
   const [generating, setGenerating] = useState(false);
   const [buying, setBuying] = useState(false);
-  const [agreed, setAgreed] = useState(false);
+  const [addedSig, setAddedSig] = useState("");
   const [error, setError] = useState("");
 
   const toggle = (id: string) => setSelectedIds((prev) => (prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]));
@@ -182,38 +183,29 @@ export default function SwatchBuilder() {
     }
   };
 
-  // A bigger set: save the order, open the Stripe checkout in a new tab.
-  // The blank tab is opened FIRST, inside the click, so popup blockers allow
-  // it; it is pointed at the checkout once the server has answered. If the
-  // browser still blocks it, the current tab is used instead (the order is
-  // already saved, so nothing is lost).
-  const buyFullSet = async () => {
+  // A bigger set: save the order and put it in the cart.
+  const addFullSet = async () => {
     if (!groups.length) return;
-    setBuying(true);
     setError("");
-    const tab = window.open("", "_blank");
+    const sig = JSON.stringify(["s", groups.map((g) => [g.key, g.items.map((it) => it.id)]), holePos, shape]);
+    if (getCart().some((i) => i.sig === sig)) {
+      setAddedSig(sig);
+      return;
+    }
+    setBuying(true);
     try {
       const saved = await fetch("/api/submit-swatch-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ groups, options: { headerHolePos: holePos, shape } }),
       });
-      const savedData = await saved.json();
-      if (!saved.ok || !savedData.orderId) throw new Error(savedData.error || "SAVE_FAILED");
-
-      const checkout = await fetch("/api/create-swatch-checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId: savedData.orderId, locale, withdrawalConsent: agreed }),
-      });
-      const checkoutData = await checkout.json();
-      if (!checkout.ok || !checkoutData.url) throw new Error(checkoutData.error || "CHECKOUT_FAILED");
-
-      if (tab) tab.location.href = checkoutData.url;
-      else window.location.href = checkoutData.url;
+      const data = await saved.json();
+      if (!saved.ok || !data.orderId) throw new Error(data.error || "SAVE_FAILED");
+      const colors = groups.reduce((sum, g) => sum + g.items.length, 0);
+      addToCart({ type: "swatch", orderId: data.orderId, sig, priceCents: data.amountCents, detail: `${colors} · ${t(`shapes.${shape}`)}` });
+      setAddedSig(sig);
     } catch {
-      if (tab) tab.close();
-      setError(t("checkoutError"));
+      setError(cartText(locale).error);
     } finally {
       setBuying(false);
     }
@@ -259,7 +251,6 @@ export default function SwatchBuilder() {
   const purchase = (first: React.ReactNode, last?: React.ReactNode) => (
     <>
       {error && <div style={{ background: "#FFF0F0", border: "1.5px solid var(--pink)", borderRadius: 12, padding: 10, color: "#c62828", fontSize: 13, marginBottom: 10 }}>⚠️ {error}</div>}
-      {!isFreeSet && ENABLE_PURCHASE && <WithdrawalConsent checked={agreed} onChange={setAgreed} />}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         {first}
         <button className="btn-outline" onClick={downloadPreview} disabled={generating || penCount === 0} style={{ padding: "8px 18px", fontSize: 13 }}>
@@ -270,15 +261,21 @@ export default function SwatchBuilder() {
             {t("downloadFull")}
           </button>
         ) : (
-          <button
-            className="btn-primary"
-            onClick={buyFullSet}
-            disabled={!ENABLE_PURCHASE || buying || penCount === 0 || !agreed}
-            title={ENABLE_PURCHASE ? undefined : t("comingSoon")}
-            style={{ padding: "8px 18px", fontSize: 13, opacity: agreed ? 1 : 0.5 }}
-          >
-            {buying ? t("openingCheckout") : t("buy")}
-          </button>
+          addedSig === JSON.stringify(["s", groups.map((g) => [g.key, g.items.map((it) => it.id)]), holePos, shape]) ? (
+            <Link href="/cart" className="btn-primary" style={{ padding: "8px 18px", fontSize: 13 }}>
+              {cartText(locale).view}
+            </Link>
+          ) : (
+            <button
+              className="btn-primary"
+              onClick={addFullSet}
+              disabled={!ENABLE_PURCHASE || buying || penCount === 0}
+              title={ENABLE_PURCHASE ? undefined : t("comingSoon")}
+              style={{ padding: "8px 18px", fontSize: 13 }}
+            >
+              {buying ? cartText(locale).adding : cartText(locale).add}
+            </button>
+          )
         )}
         {last}
       </div>

@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { FaHouse } from "react-icons/fa6";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { cartText, getCart } from "@/lib/cart";
 
 // Languages with long menu names get a more compact navbar.
 const LONG_LOCALES = ["fr", "it", "es"];
@@ -14,6 +15,25 @@ export default function Navbar() {
   const t = useTranslations("nav");
   const locale = useLocale();
   const isLong = LONG_LOCALES.includes(locale);
+
+  // number of items in the cart
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const update = () => setCount(getCart().length);
+    update();
+    window.addEventListener("cart-change", update);
+    window.addEventListener("storage", update);
+    return () => {
+      window.removeEventListener("cart-change", update);
+      window.removeEventListener("storage", update);
+    };
+  }, []);
+  const cartLink = (
+    <Link href="/cart" title={cartText(locale).cart} aria-label={cartText(locale).cart} onClick={() => setOpen(false)}
+      style={{ textDecoration: "none", color: "var(--ink)", fontSize: 20, padding: "6px 8px", whiteSpace: "nowrap" }}>
+      🛒{count > 0 && <span style={{ fontSize: 12, fontWeight: 800, background: "var(--pink)", color: "white", borderRadius: 10, padding: "1px 6px", marginLeft: 2 }}>{count}</span>}
+    </Link>
+  );
 
   // UPDATED (2026-12-29): condensed menu. Home is a house icon, the three
   // paid products are top-level links, and all free items (converters,
@@ -68,6 +88,9 @@ export default function Navbar() {
         .mobile-menu a:hover { background: var(--cream); }
         .tagline-short { display: none; }
         .desktop-links { display: flex; }
+        .mobile-cart { display: none; }
+        @media (max-width: 900px) { .mobile-cart { display: inline; } }
+        @media (max-width: 1150px) { .nav-long .mobile-cart { display: inline; } }
         .dropdown-menu {
           display: none;
           position: absolute;
@@ -201,6 +224,8 @@ export default function Navbar() {
               <LanguageSwitcher />
             </div>
 
+            {cartLink}
+
             {/* Email icon */}
             <a href="mailto:hello@creabeastudio.com" title="Contact us" style={{
               textDecoration: "none", color: "var(--ink)",
@@ -212,6 +237,7 @@ export default function Navbar() {
           </div>
 
           {/* Hamburger (mobile only) */}
+          <span className="mobile-cart" style={{ marginLeft: "auto" }}>{cartLink}</span>
           <button
             className="hamburger"
             onClick={() => setOpen(!open)}

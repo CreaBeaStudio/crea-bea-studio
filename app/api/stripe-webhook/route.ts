@@ -57,6 +57,8 @@ import type { MysteryDecoderSelectionJson } from "@/lib/mysteryOrder";
 // generation.
 
 export const runtime = "nodejs";
+// a cart builds several PDFs in one go
+export const maxDuration = 60;
 
 let resend: Resend | null = null;
 function getResend(): Resend {
@@ -349,6 +351,39 @@ async function handleCustomMysteryDecoder(
 // Webhook entry point
 // ---------------------------------------------------------------------
 
+// One payment for several orders. Everything is marked paid first, so the
+// download links work even if building a later PDF or email fails.
+async function handleCart(
+  bucket: Bucket,
+  list: string,
+  customerEmail: string | undefined,
+  locale: string,
+): Promise<boolean> {
+  const items = list.split(",").filter(Boolean).map((e) => ({ type: e.slice(0, 1), orderId: e.slice(2) }));
+  if (!items.length) return false;
+
+  let ok = true;
+  for (const { type, orderId } of items) {
+    const folder = type === "m" ? "mystery-orders" : "swatch-orders";
+    try {
+      await bucket.file(`${folder}/${orderId}/paid.json`).save(
+        JSON.stringify({ paidAt: new Date().toISOString() }, null, 2),
+        { contentType: "application/json", resumable: false },
+      );
+    } catch (e: any) {
+      console.error(`Webhook: could not mark cart order ${orderId} paid:`, e.message);
+      ok = false;
+    }
+  }
+  for (const { type, orderId } of items) {
+    const sent = type === "m"
+      ? await handleCustomMysteryDecoder(bucket, orderId, customerEmail, locale)
+      : await handleCustomSwatch(bucket, orderId, customerEmail, locale);
+    ok = ok && sent;
+  }
+  return ok;
+}
+
 async function processSession(session: Stripe.Checkout.Session): Promise<void> {
   const metadata = session.metadata ?? {};
   const orderId = metadata.order_id ?? session.client_reference_id ?? "";
@@ -373,7 +408,9 @@ async function processSession(session: Stripe.Checkout.Session): Promise<void> {
 
   let ok = false;
   try {
-    if (product === "custom-swatch") {
+    if (product === "cart") {
+      ok = await handleCart(bucket, metadata.items ?? "", customerEmail, locale);
+    } else if (product === "custom-swatch") {
       ok = await handleCustomSwatch(bucket, orderId, customerEmail, locale);
     } else if (product === "custom-mystery-decoder") {
       ok = await handleCustomMysteryDecoder(bucket, orderId, customerEmail, locale);
