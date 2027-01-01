@@ -75,6 +75,7 @@ import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { addToCart, cartText, getCart } from "@/lib/cart";
+import { otherSetsLabel } from "@/lib/setOrder";
 import { parseExtraCodesText } from "@/lib/mysteryDecoderExtraCodes";
 import { LANGUO_PRETTY_LABELS } from "@/lib/languoSets";
 import { buildFreePreviewDoc } from "@/lib/mysteryDecoderPdf";
@@ -124,6 +125,7 @@ export default function MysteryDecoderCustom() {
 
   const languoLineLabel = (line: string): string => {
     switch (line) {
+      case "other": return otherSetsLabel(String(locale));
       case "paint": return t("languoLinePaint");
       case "gel": return t("languoLineGel");
       case "plus": return t("languoLinePlus");

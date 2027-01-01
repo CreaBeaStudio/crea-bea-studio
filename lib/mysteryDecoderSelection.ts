@@ -19,7 +19,8 @@
 // Save as lib/mysteryDecoderSelection.ts (crea-bea-studio).
 
 import { SET_OPTIONS, GUANGNA_SETS } from "@/lib/guangna";
-import { LANGUO_SETS } from "@/lib/languoSets";
+import { LANGUO_SETS, LANGUO_PRETTY_LABELS } from "@/lib/languoSets";
+import { sortGuangna, languoGroup, compareLanguo } from "@/lib/setOrder";
 import {
   buildCombinedPool,
   matchBook,
@@ -35,19 +36,21 @@ export const EXTRA_LANGUO_KEY = "__extra_languo__";
 // (GN.8301-Metallic): nobody owns "just the metallics" as a standalone
 // product. The real (unconditional) exclusion from the matching pool is
 // in buildCombinedPool; this just keeps the picker honest.
-export const GUANGNA_SET_OPTIONS_FOR_DECODER = SET_OPTIONS.filter(
-  (opt) => !opt.key.startsWith("GN.8301-Metallic")
+export const GUANGNA_SET_OPTIONS_FOR_DECODER = sortGuangna(
+  SET_OPTIONS.filter((opt) => !opt.key.startsWith("GN.8301-Metallic"))
 );
 
-// Languo set keys grouped by product line, in the sets' own order.
+// Languo set keys: the big sets per product line first, then "other".
 // "Metallic Set" excluded for the same reason as above.
 export const LANGUO_GROUPS: Record<string, string[]> = (() => {
+  const sets = Object.entries(LANGUO_SETS)
+    .filter(([key]) => key !== "Metallic Set")
+    .map(([key, set]) => ({ key, label: LANGUO_PRETTY_LABELS[key] ?? key, line: set.line, count: set.codes.length }))
+    .sort(compareLanguo);
   const groups: Record<string, string[]> = {};
-  for (const [key, set] of Object.entries(LANGUO_SETS)) {
-    if (key === "Metallic Set") continue;
-    const line = set.line;
-    if (!groups[line]) groups[line] = [];
-    groups[line].push(key);
+  for (const s of sets) {
+    const group = languoGroup(s.label, s.line, s.count);
+    (groups[group] = groups[group] || []).push(s.key);
   }
   return groups;
 })();

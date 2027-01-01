@@ -8,6 +8,18 @@ import Footer from "../components/Footer";
 import WithdrawalConsent from "../components/WithdrawalConsent";
 import { CartItem, cartText, getCart, setCart } from "@/lib/cart";
 
+const pill = { display: "inline-block", background: "var(--pink)", color: "white", borderRadius: 999, padding: "12px 22px", fontSize: 17, fontWeight: 800, textDecoration: "none" };
+
+function AddLinks({ locale, text }: { locale: string; text: ReturnType<typeof cartText> }) {
+  return (
+    <span style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
+      <Link href="/create" style={pill}>+ {text.cbn}</Link>
+      <Link href="/mystery-decoder" style={pill}>+ {text.mystery}</Link>
+      <Link href="/swatch-creator" style={pill}>+ {text.swatch}</Link>
+    </span>
+  );
+}
+
 const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
 const box = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, background: "white", border: "1px solid var(--border)", borderRadius: 14, padding: 16, marginBottom: 10 };
 
@@ -16,7 +28,7 @@ export default function CartPage() {
   const tx = cartText(locale);
   const [items, setItems] = useState<CartItem[] | null>(null);
   const [done, setDone] = useState<string[]>([]);
-  const [mysteryCents, setMysteryCents] = useState(0);
+  const [prices, setPrices] = useState({ mysteryCents: 0, a4Cents: 0, letterCents: 0 });
   const [agreed, setAgreed] = useState(false);
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState("");
@@ -30,11 +42,16 @@ export default function CartPage() {
     setItems(getCart());
     fetch("/api/create-cart-checkout")
       .then(r => r.json())
-      .then(d => setMysteryCents(d.mysteryCents || 0))
+      .then(d => setPrices(d))
       .catch(() => {});
   }, []);
 
-  const priceOf = (i: CartItem) => (i.type === "mystery" ? mysteryCents : i.priceCents || 0);
+  const priceOf = (i: CartItem) => {
+    if (i.type === "mystery") return prices.mysteryCents || 0;
+    if (i.type === "cbn") return (i.paper === "letter" ? prices.letterCents : prices.a4Cents) || 0;
+    return i.priceCents || 0;
+  };
+  const nameOf = (type: string) => (type === "mystery" || type === "m" ? tx.mystery : type === "cbn" || type === "c" ? tx.cbn : tx.swatch);
 
   const remove = (orderId: string) => {
     const next = (items || []).filter(i => i.orderId !== orderId);
@@ -78,10 +95,13 @@ export default function CartPage() {
             {done.map(entry => (
               <div key={entry} style={box}>
                 <span>
-                  <strong>{entry.startsWith("m:") ? tx.mystery : tx.swatch}</strong><br />
+                  <strong>{nameOf(entry.slice(0, 1))}</strong><br />
                   <small>{entry.slice(2)}</small>
+                  {entry.startsWith("c:") && <><br /><small>{tx.emailed}</small></>}
                 </span>
-                <a className="btn-primary" href={downloadUrl(entry)} target="_blank" rel="noreferrer">{tx.download}</a>
+                {!entry.startsWith("c:") && (
+                  <a className="btn-primary" href={downloadUrl(entry)} target="_blank" rel="noreferrer">{tx.download}</a>
+                )}
               </div>
             ))}
           </section>
@@ -89,17 +109,17 @@ export default function CartPage() {
 
         <h2 style={{ marginBottom: 16 }}>{tx.cart}</h2>
         {items && items.length === 0 && (
-          <p>
-            {tx.empty}{" "}
-            <Link href="/mystery-decoder">{tx.mystery}</Link> · <Link href="/swatch-creator">{tx.swatch}</Link>
-          </p>
+          <div>
+            <p style={{ fontSize: 19, fontWeight: 700 }}>{tx.empty}</p>
+            <AddLinks locale={locale} text={tx} />
+          </div>
         )}
         {items && items.length > 0 && (
           <>
             {items.map(i => (
               <div key={i.orderId} style={box}>
                 <span>
-                  <strong>{i.type === "mystery" ? tx.mystery : tx.swatch}</strong><br />
+                  <strong>{nameOf(i.type)}</strong><br />
                   <small>{i.detail}</small>
                 </span>
                 <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>
@@ -108,6 +128,10 @@ export default function CartPage() {
                 </span>
               </div>
             ))}
+            <div style={{ margin: "20px 0" }}>
+              <p style={{ fontSize: 19, fontWeight: 700 }}>{tx.more}</p>
+              <AddLinks locale={locale} text={tx} />
+            </div>
             <p style={{ textAlign: "right", fontWeight: 800, fontSize: 18, margin: "16px 0" }}>
               {tx.total}: {euro(items.reduce((sum, i) => sum + priceOf(i), 0))}
             </p>

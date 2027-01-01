@@ -7,19 +7,26 @@ import type { SwatchOrderJson } from "@/lib/swatchOrder";
 
 // One Stripe checkout for everything in the cart.
 // POST { items: [{ type, orderId }], locale, withdrawalConsent } -> { url }
-// GET -> { mysteryCents }  (the price shown in the cart)
+// GET -> { mysteryCents, a4Cents, letterCents }  (prices shown in the cart)
 
 const MAX_ITEMS = 15; // Stripe metadata values are limited to 500 characters
 const LOOKUP_KEY = "mystery-decoder";
+const CBN_KEYS = { a4: "cbn-a4", letter: "cbn-us" } as const;
+// same bucket as submit-order and fulfillOrder
+const CBN_BUCKET = process.env.GCS_ORDERS_BUCKET || "crea-bea-pbn-orders";
+
+async function cents(lookupKey: string) {
+  const id = await getPriceIdByLookupKey(lookupKey);
+  return id ? (await getStripe().prices.retrieve(id)).unit_amount ?? 0 : 0;
+}
 
 export async function GET() {
   try {
-    const priceId = await getPriceIdByLookupKey(LOOKUP_KEY);
-    const price = priceId ? await getStripe().prices.retrieve(priceId) : null;
-    return NextResponse.json({ mysteryCents: price?.unit_amount ?? 0 });
+    const [mysteryCents, a4Cents, letterCents] = await Promise.all([cents(LOOKUP_KEY), cents(CBN_KEYS.a4), cents(CBN_KEYS.letter)]);
+    return NextResponse.json({ mysteryCents, a4Cents, letterCents });
   } catch (e: any) {
     console.error("create-cart-checkout price error:", e.message);
-    return NextResponse.json({ mysteryCents: 0 });
+    return NextResponse.json({});
   }
 }
 
@@ -33,6 +40,7 @@ export async function POST(req: NextRequest) {
     const bucket = getStorageClient().bucket(GCS_BUCKET_NAME);
     const lines: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
     const entries: string[] = [];
+    let email: string | undefined;
 
     for (const item of items) {
       const orderId = String(item.orderId);
@@ -58,6 +66,15 @@ export async function POST(req: NextRequest) {
           },
         });
         entries.push(`s:${orderId}`);
+      } else if (item.type === "cbn" && /^PBN-[\w-]+$/.test(orderId)) {
+        // paper size and email come from the saved order, not from the browser
+        const [raw] = await getStorageClient().bucket(CBN_BUCKET).file(`orders/${orderId}/order.json`).download();
+        const order = JSON.parse(raw.toString("utf-8"));
+        const priceId = await getPriceIdByLookupKey(order.paperSize === "letter" ? CBN_KEYS.letter : CBN_KEYS.a4);
+        if (!priceId) throw new Error(`no price for: ${orderId}`);
+        email = email || order.customerEmail;
+        lines.push({ price: priceId, quantity: 1 });
+        entries.push(`c:${orderId}`);
       } else {
         throw new Error(`bad cart item: ${orderId}`);
       }
@@ -70,6 +87,7 @@ export async function POST(req: NextRequest) {
     const session = await createManagedCheckoutSession({
       mode: "payment",
       line_items: lines,
+      customer_email: email,
       metadata: { product: "cart", items: list, locale: lang, withdrawal_consent: new Date().toISOString() },
       success_url: `${SITE_URL}/${lang}/cart?done=${encodeURIComponent(list)}`,
       cancel_url: `${SITE_URL}/${lang}/cart`,

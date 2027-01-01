@@ -57,8 +57,8 @@ import type { MysteryDecoderSelectionJson } from "@/lib/mysteryOrder";
 // generation.
 
 export const runtime = "nodejs";
-// a cart builds several PDFs in one go
-export const maxDuration = 60;
+// a cart builds several files in one go (Color by Number takes the longest)
+export const maxDuration = 300;
 
 let resend: Resend | null = null;
 function getResend(): Resend {
@@ -364,6 +364,7 @@ async function handleCart(
 
   let ok = true;
   for (const { type, orderId } of items) {
+    if (type === "c") continue; // Color by Number needs no paid.json
     const folder = type === "m" ? "mystery-orders" : "swatch-orders";
     try {
       await bucket.file(`${folder}/${orderId}/paid.json`).save(
@@ -376,12 +377,15 @@ async function handleCart(
     }
   }
   for (const { type, orderId } of items) {
+    if (type === "c") continue;
     const sent = type === "m"
       ? await handleCustomMysteryDecoder(bucket, orderId, customerEmail, locale)
       : await handleCustomSwatch(bucket, orderId, customerEmail, locale);
     ok = ok && sent;
   }
-  return ok;
+  // Color by Number last, all at the same time. Each one sends its own email.
+  const cbn = await Promise.all(items.filter((i) => i.type === "c").map((i) => handleGuangnaByNumber(i.orderId)));
+  return ok && cbn.every(Boolean);
 }
 
 async function processSession(session: Stripe.Checkout.Session): Promise<void> {

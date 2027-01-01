@@ -56,6 +56,8 @@
 
 import Navbar from "../components/Navbar";
 import LoadingCat from "../components/LoadingCat";
+import { addToCart, cartText, getCart } from "@/lib/cart";
+import { sortGuangna, languoGroup, compareLanguo, otherSetsLabel } from "@/lib/setOrder";
 import BeforeAfterSlider from "../components/BeforeAfterSlider";
 import { useState, useRef, useCallback, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams, useParams } from "next/navigation";
@@ -145,7 +147,7 @@ const GUANGNA_SET_PRIORITY_ORDER: string[] = [
   "GN.8109K-12 (12 colors)",
 ];
 
-const GUANGNA_SET_OPTIONS = [...GUANGNA_SET_OPTIONS_RAW]
+const GUANGNA_SET_OPTIONS_UNSORTED = [...GUANGNA_SET_OPTIONS_RAW]
   // Not matched by pbn-webservice's owned-set matching yet -- hide from
   // this picker until that's supported, even though the set exists in
   // lib/guangna.ts for the other tools (Color Converter, Reference
@@ -162,6 +164,7 @@ const GUANGNA_SET_OPTIONS = [...GUANGNA_SET_OPTIONS_RAW]
   if (na !== nb) return nb - na;
   return a.label.localeCompare(b.label);
 });
+const GUANGNA_SET_OPTIONS = sortGuangna(GUANGNA_SET_OPTIONS_UNSORTED);
 import { normalizeLanguoExtraCode } from "@/lib/languo";
 
 // ── MULTI-BRAND: Languo set picker options (2026-08-06) ────────────────
@@ -217,35 +220,17 @@ function deriveLanguoLine(token: string): LanguoLine {
 // Sort key (descending = largest set first, per Mirjam's request).
 // Sets without a clear numeric size (the "Series" sub-palettes) sort
 // after all numbered sets, alphabetically among themselves.
-const LANGUO_SET_SIZE: Record<string, number> = {
-  "Brush 288 Set": 288, "240 Set": 240, "192 Set": 192, "96 Set": 96,
-  "72 Set": 72, "60 Set": 60, "48 Set": 48, "36 Set": 36, "24 Set": 24,
-  "Gel 234 Set": 234, "Gel 45 Set": 45, "Gel 72 Set": 72, "Gel 99 Set": 99,
-  "Gel 168/162 Set": 168,
-  "PLUS 144 Set": 144, "PLUS 36 Set": 36, "PLUS 54 Set": 54,
-  "PLUS 72 Set": 72, "PLUS 90 Set": 90,
-};
+type LanguoOption = { token: string; prettyLabel: string; line: LanguoLine; group: string };
 
-type LanguoOption = { token: string; prettyLabel: string; line: LanguoLine; size: number };
-
-// CORRECTED (2026-08-06): the real lib/languoSets.ts exports LANGUO_SETS
-// as Record<string, {line, codes}> -- a dict keyed by set name, matching
-// her raw languoSets.json data exactly -- NOT an array of {key,label}
-// the way the first guess assumed (that guess came from a TS compile
-// error, confirming the real shape rather than the assumed one).
 function buildLanguoOptions(raw: Record<string, { line: string; codes: string[] }>): LanguoOption[] {
-  const options: LanguoOption[] = Object.keys(raw).map(token => ({
-    token,
-    prettyLabel: LANGUO_PRETTY_LABELS[token] ?? token,
-    line: deriveLanguoLine(token), // ignoring raw[token].line -- deriving from the
-                                    // token itself keeps this resilient even if a
-                                    // future set's own "line" field is inconsistent
-    size: LANGUO_SET_SIZE[token] ?? -1, // -1 sorts after every numbered set
-  }));
-  return options.sort((a, b) => {
-    if (a.size !== b.size) return b.size - a.size; // large -> small
-    return a.prettyLabel.localeCompare(b.prettyLabel); // stable tiebreak
-  });
+  return Object.keys(raw)
+    .map(token => {
+      const prettyLabel = LANGUO_PRETTY_LABELS[token] ?? token;
+      const line = deriveLanguoLine(token);
+      const count = raw[token].codes.length;
+      return { token, prettyLabel, line, count, label: prettyLabel, group: languoGroup(prettyLabel, line, count) };
+    })
+    .sort(compareLanguo);
 }
 
 const LANGUO_SET_OPTIONS: LanguoOption[] = buildLanguoOptions(LANGUO_SET_OPTIONS_RAW);
@@ -265,6 +250,12 @@ const LEVEL_KEYS: Record<string, { labelKey: string; descKey: string; popular?: 
   "36": { labelKey: "levels.advanced",     descKey: "levels.advancedDesc" },
 };
 const LEVEL_VALUES = ["15", "24", "36"];
+
+const LEVEL_KEYS_FOR_CART: Record<string, string> = {
+  "15": "levels.beginner",
+  "24": "levels.intermediate",
+  "36": "levels.advanced",
+};
 
 function priceFor(p: PaperSize) {
   return GUANGNA_BY_NUMBER[p === "letter" ? "us" : "a4"].price;
@@ -896,7 +887,12 @@ function CreateInner() {
     if (!previewSkipped && (!previewResult || previewStale)) return;
     setSubmitting(true);
     setErrorMsg("");
-    let orderId = "";
+    // don't save the same order twice
+    const sig = JSON.stringify(["c", photo.name, photo.size, photo.lastModified, level, paperSize, allSelectedSets, individualPens, email, wantsFullGuide]);
+    if (getCart().some((i) => i.sig === sig)) {
+      router.push("/cart");
+      return;
+    }
     try {
       const formData = new FormData();
       formData.append("image",      photo);
@@ -916,24 +912,22 @@ function CreateInner() {
         setSubmitting(false);
         return;
       }
-      orderId = data.orderId;
+      const info = LEVEL_KEYS_FOR_CART[level];
+      addToCart({
+        type: "cbn",
+        orderId: data.orderId,
+        sig,
+        paper: paperSize,
+        detail: [photo.name, info ? t(info) : "", PAPER_LABELS[paperSize]].filter(Boolean).join(" · "),
+      });
     } catch (err) {
       console.error("Failed to submit order:", err);
       setErrorMsg(t("submit.genericError"));
       setSubmitting(false);
       return;
     }
-    const q = new URLSearchParams({
-      email, level,
-      paperSize,
-      photoName:  photo!.name,
-      sets:       allSelectedSets.join("|"),
-      indPens:    individualPens,
-      orderId,
-      prevOrders: encodeURIComponent(JSON.stringify(prevOrders)),
-    });
     setSubmitting(false);
-    router.push(`/confirm?${q.toString()}`);
+    router.push("/cart");
   };
 
   const canSubmit  = photo && email && !indPenError && (previewSkipped || (previewResult && !previewStale));
@@ -1217,10 +1211,10 @@ function CreateInner() {
 
               <h3 style={{fontWeight:700, fontSize:14, marginBottom:6}}>Languo</h3>
               <div className="marker-set-list" style={{minHeight:140}}>
-                {(["paint", "gel", "plus", "qimiart"] as LanguoLine[]).map(line => (
+                {["paint", "gel", "plus", "qimiart", "other"].map(line => (
                   <div key={line}>
-                    <div className="marker-set-group-header">{LANGUO_LINE_LABELS[line]}</div>
-                    {LANGUO_SET_OPTIONS.filter(s => s.line === line).map(s => (
+                    <div className="marker-set-group-header">{line === "other" ? otherSetsLabel(locale) : LANGUO_LINE_LABELS[line as LanguoLine]}</div>
+                    {LANGUO_SET_OPTIONS.filter(s => s.group === line).map(s => (
                       <label key={s.token} className="marker-set-row">
                         <input
                           type="checkbox"
@@ -1517,7 +1511,7 @@ function CreateInner() {
                 disabled={!canSubmit || submitting}
                 style={{width:"100%", fontSize:17, padding:"16px", opacity:(canSubmit && !submitting) ? 1 : 0.5}}
               >
-                {submitting ? t("submit.sending") : canSubmit ? t("submit.order") : t("submit.orderDisabled")}
+                {submitting ? cartText(locale).adding : cartText(locale).add}
               </button>
 
               {!photo && (
