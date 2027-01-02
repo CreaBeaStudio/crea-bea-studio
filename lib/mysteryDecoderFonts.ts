@@ -13,7 +13,9 @@
 //   U+E001  slanted arch/crescent
 //   U+E002  script S with a bar  (replaces U+1D4AE, which jsPDF can't draw)
 //   U+E003  Y / T-shaped symbol  (replaces U+1D730, which jsPDF can't draw)
-// U+E000 and U+E001 must be typed into the book data wherever used.
+// U+E001 must be typed into the book data wherever used.
+// U+14BF (Canadian syllabics letter) prints as the same loopy "2" as U+E000,
+// so it can be pasted into Excel (added 2027-01-02).
 //
 // The unifont subset is converted to real TrueType (glyf), because jsPDF's
 // font embedder crashes on a CFF-flavored OTF.
@@ -112,7 +114,7 @@ const FONT_DEFS: FontDef[] = [
     alias: "MDSymbols",
     file: "MDSymbols.ttf",
     vfsName: "MDSymbols.ttf",
-    ranges: [[32, 32], [57344, 57347]],
+    ranges: [[32, 32], [5311, 5311], [57344, 57347]],
   },
 ];
 
