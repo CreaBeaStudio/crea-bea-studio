@@ -126,6 +126,20 @@ export default function Navbar() {
           nav:not(.nav-long) .mobile-menu { display: none !important; }
         }
 
+        /* Phones: smaller logo and tighter spacing so cart and menu fit */
+        @media (max-width: 600px) {
+          .site-nav { padding: 0 12px !important; }
+          .nav-row { gap: 8px !important; }
+          .nav-brand { gap: 6px !important; }
+          .nav-logo { width: 70px !important; height: 70px !important; }
+          .tagline-short { font-size: 15px !important; }
+          .hamburger { flex-shrink: 0; }
+        }
+        @media (max-width: 360px) {
+          .nav-logo { width: 54px !important; height: 54px !important; }
+          .tagline-short { font-size: 14px !important; }
+        }
+
         /* French, Italian, Spanish */
         @media (max-width: 1599px) {
           .nav-long .tagline-full { display: none; }
@@ -151,7 +165,7 @@ export default function Navbar() {
         }
       `}</style>
 
-      <nav className={isLong ? "nav-long" : undefined} style={{
+      <nav className={isLong ? "site-nav nav-long" : "site-nav"} style={{
         background: "white",
         borderBottom: "1px solid var(--border)",
         position: "sticky",
@@ -159,7 +173,7 @@ export default function Navbar() {
         zIndex: 100,
         padding: "0 24px",
       }}>
-        <div style={{
+        <div className="nav-row" style={{
           maxWidth: isLong ? 1560 : 1400,
           margin: "0 auto",
           display: "flex",
@@ -169,8 +183,8 @@ export default function Navbar() {
           gap: isLong ? 12 : 24,
         }}>
           {/* Logo + tagline */}
-          <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
-            <Image src="/marketing/cat-logo.png" alt="CreaBeaStudio" width={100} height={100}
+          <Link href="/" className="nav-brand" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+            <Image src="/marketing/cat-logo.png" alt="CreaBeaStudio" width={100} height={100} className="nav-logo"
               style={{ objectFit: "contain", alignSelf: "flex-end", width:"auto" }} />
             <span className="tagline" style={{ display: "flex", alignItems: "center", gap: 4 }}>
               <span style={{ fontSize: 14, color: "var(--pink)" }}>♥</span>
