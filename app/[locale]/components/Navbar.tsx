@@ -64,23 +64,6 @@ export default function Navbar() {
     ]},
   ];
 
-  // ADDED: KreaDoe trade fair promo terms page (CREABEA15) -- nested
-  // inside the Help Center dropdown rather than top-level, EN/NL only
-  // (fair was in NL; flyer content is EN/NL/FR/DE but the site link
-  // itself is EN/NL-gated per her decision). Needs a "promoKreadoe"
-  // key added to nav namespace in en.json/nl.json -- no key needed in
-  // fr.json/de.json since it never renders for those locales.
-  const showPromoKreadoe = locale === "en" || locale === "nl";
-  const visibleLinks = LINKS.map((item: any) => {
-    if (item.labelKey === "helpCenter" && showPromoKreadoe) {
-      return {
-        ...item,
-        children: [...item.children, ["promoKreadoe", "/promo-kreadoe"]],
-      };
-    }
-    return item;
-  });
-
   return (
     <>
       <style>{`
@@ -196,7 +179,7 @@ export default function Navbar() {
 
           {/* Desktop links */}
           <div className="desktop-links" style={{ alignItems: "center", gap: 4, flexWrap: "nowrap" }}>
-            {visibleLinks.map((item: any) => {
+            {LINKS.map((item: any) => {
               if (item.children) {
                 return (
                   <div key={item.labelKey} className="dropdown-wrapper" style={{ position: "relative" }}>
@@ -295,7 +278,7 @@ export default function Navbar() {
             <LanguageSwitcher />
           </div>
 
-          {visibleLinks.map((item: any) => {
+          {LINKS.map((item: any) => {
             if (item.children) {
               return (
                 <div key={item.labelKey}>
