@@ -17,19 +17,19 @@
 
 const EN_GUIDES = {
   "turn-photo-into-guangna-paint-by-number": {
-    title: "How to Turn Any Photo Into a Custom Guangna Paint by Number",
+    title: "How to Turn Any Photo Into a Custom Paint by Number",
     description:
-      "A step-by-step look at converting your own photo into a paint by number, matched precisely to the Guangna marker set you already own.",
+      "A step-by-step look at converting your own photo into a paint by number, matched precisely to the Guangna and Languo marker set you already own.",
     intro:
-      "If you already own a Guangna marker set, you don't have to settle for generic paint-by-number kits with colors you'll never use. Here's how converting your own photo into a custom Guangna by Number artwork actually works.",
+      "If you already own a Guangna or Languo marker set, you don't have to settle for generic paint-by-number kits with colors you'll never use. Here's how converting your own photo into a custom Color by Number artwork actually works.",
     sections: [
       {
         heading: "1. Select and Upload Your Favorite Photo",
-        body: "You can turn almost any digital photo or image into a color by number canvas pattern — a pet portrait, a favorite travel landscape, or a family photo.A pet, a portrait, a favorite landscape, your favorite memory — almost any photo works. Images with high contrast and distinct lighting convert into the cleanest line art patterns. While you don't need a professional studio photograph, avoiding heavy shadows ensures cleaner, highly defined numbered regions.",
+        body: "You can turn almost any digital photo or image into a color by number canvas pattern — a pet portrait, a favorite travel landscape, or a family photo. A pet, a portrait, a favorite landscape, your favorite memory — almost any photo works. Images with high contrast and distinct lighting convert into the cleanest line art patterns. While you don't need a professional studio photograph, avoiding heavy shadows ensures cleaner, highly defined numbered regions.",
       },
       {
-        heading: "2. Match the Color-by Number to Your Specific Guangna Marker Set",
-        body: "Unlike generic photo-to-coloring software that outputs random color codes, our line art conversion is built entirely around the Guangna color chart. Whether you own the 60-count starter pack, the medium 168 Classic Brush set or the popular Guangna 240 acrylic set, or the complete 366 brush pen collection, the generator restricts the color by number palette strictly to the marker numbers sitting on your art table. That's what makes the result paint-by-number ready instead of just a rough approximation - no more guessing.",
+        heading: "2. Match the Color-by Number to Your Specific Guangna and Languo Marker Set",
+        body: "Unlike generic photo-to-coloring software that outputs random color codes, our line art conversion is built entirely around the Guangna and Languo color chart. Whether you own the 60-count starter pack, the medium 168 Classic Brush set or the popular Guangna 240 acrylic set, or the complete 488 brush pen collection, the generator restricts the color by number palette strictly to the marker numbers sitting on your art table. That's what makes the result paint-by-number ready instead of just a rough approximation - no more guessing.",
       },
       {
         heading: "3. Customize Your Detail and Difficulty Level",
@@ -37,14 +37,26 @@ const EN_GUIDES = {
       },
       {
         heading: "4. Download Your Printable Numbered Outline and Start Coloring",
-        body: "Once processed, your customized, printable paint-by-number PDF is sent straight to your email inbox, usually within 1 to 10 minutes. The template maps every single blank shape on the page to a specific Guangna marker cap number. Simply print it out on heavy cardstock or marker paper, match your pen numbers to the sheet, and start coloring with the markers you already have, matched number for number.",
+        body: "Once processed, your customized, printable paint-by-number PDF is sent straight to your email inbox, usually within 1 to 10 minutes. The template maps every single blank shape on the page to a specific Guangna and Languo marker cap number. Simply print it out on heavy cardstock or marker paper, match your pen numbers to the sheet, and start coloring with the markers you already have, matched number for number.",
       },
       {
-        heading: "Frequently Asked Questions: Custom Guangna Paint by Number.",
+        heading: "Frequently Asked Questions: Custom Color by Number.",
       },
       {
         heading: "Q: Can I use this generator with the Guangna 240 acrylic marker set?",
-        body: "Yes. The custom generator is fully compatible with the Guangna 240 marker set, as well as the 60, 168, and 366-piece collections. The software strictly limits the generated template colors to the exact pen numbers included in your specific kit.",
+        body: "Yes. The custom generator is fully compatible with the Guangna 240 marker set, as well as the 60, 168, and 488-piece collections. The software strictly limits the generated template colors to the exact pen numbers included in your specific kit.",
+      },
+      {
+        heading: "Q: Can I use this generator with the Guangna High Gloss Acrylic marker set?",
+        body: "Yes. The custom generator is fully compatible with the Guangna High Gloss Acrylic marker set, both 168 and 288 High Gloss are included in the generator. You can combine both Guangna Brush with Guangna High Gloss Markers. The software strictly limits the generated template colors to the exact pen numbers included in your specific kit.",
+      },
+      {
+        heading: "Q: I have Guangna Brush markers, and Languo Gel Pens - can I use this generator?",
+        body: "Yes. You can use any combination of Guangna and Languo markers. You can combine brands and types of markers. If it's in the predefined selection list, you can confidently use them.",
+      },
+      {
+        heading: "Q: Can I use metallic or glitter pens??",
+        body: "Glitter and Metallic pens are not included, because it's difficult to capture their true color. You can use glitter and metallic pens to add extra details or highlights, but are not included in the generator.",
       },
       {
         heading: "Q: What kind of photos work best for photo-to-paint-by-number conversion?",
@@ -55,12 +67,16 @@ const EN_GUIDES = {
         body: "Your custom blueprint is delivered as a scaleable PDF file. You can print it at home on heavy marker paper or mixed-media cardstock, or upload the file to a local print shop to have it printed directly onto an unmounted canvas sheet.",
       },
       {
+        heading: "Q: Why do I have to choose paper size A4 or US Letter?",
+        body: "To use paper optimally, we let you choose A4 or US Letter size so you have a little margin as possible.",
+      },
+      {
         heading: "Q: Will I need to mix colors or buy extra Guangna markers?",
         body: "No. Because the algorithm maps the image directly to your pre-selected palette, you will never have to manually mix inks or buy supplementary individual pens. Every numbered zone on your printable canvas corresponds exactly to a pen you already own.",
       },
       {
         heading: "Q: What happens if my photo has a color that isn't in my marker set?",
-        body: "The software uses the dE2000 color delta formula to calculate the closest mathematical match from your inventory, ensuring the piece stays cohesive without needing new supplies. For critical shading areas, the template will often provide both the best technical match and a creative choice. This giving you the flexibility to choose a tone that enhances the depth, highlights, or fine details of your custom artwork.",
+        body: "The software uses the dE2000 color delta formula to calculate the closest mathematical match from your inventory, ensuring the piece stays cohesive without needing new supplies. For critical shading areas, the template will often provide both the best technical match and a creative choice. This gives you the flexibility to choose a tone that enhances the depth, highlights, or fine details of your custom artwork.",
       },
       {
         heading: "Q: What is the benefit of a dedicated palette converter?",
@@ -74,11 +90,11 @@ const EN_GUIDES = {
   },
 
   "match-paint-color-to-guangna-markers": {
-    title: "Guangna Marker Color Converter: How to Match Any Color From a Photo",
+    title: "Color Converter: How to Match Any Color From a Photo",
     description:
-      "Stop guessing which marker is closest. Upload a photo of any color — a paint chip, fabric, a wall, anything — and find the exact Guangna acrylic brush marker match in seconds.",
+      "Stop guessing which marker is closest. Upload a photo of any color — a paint chip, fabric, a wall, anything — and find the exact Guangna and Languo acrylic brush marker match in seconds.",
     intro:
-      "Trying to figure out which Guangna acrylic brush marker is closest to a color you have in mind is normally trial and error — holding pens up next to a swatch, squinting under different lighting, hoping you picked right. Our color converter skips all of that. Take a photo of the color, upload it, and we'll tell you exactly which Guangna marker matches.",
+      "Trying to figure out which Guangna and Languo acrylic brush marker is closest to a color you have in mind is normally trial and error — holding pens up next to a swatch, squinting under different lighting, hoping you picked right. Our color converter skips all of that. Take a photo of the color, upload it, and we'll tell you exactly which Guangna and Languo marker matches.",
     sections: [
       {
         heading: "1. Select the color you want to match",
@@ -89,18 +105,18 @@ const EN_GUIDES = {
         body: "No special lighting setup or equipment needed — just a clear, well-lit photo of the color you're trying to match. Upload it directly into the color converter. Alternatively, if you are a digital artist, you can type your exact HEX or RGB values directly into the input field.",
       },
       {
-        heading: "3. Get your closest Guangna acrylic brush match",
+        heading: "3. Get your closest Guangna and Languo acrylic brush match",
         body: "The tool analyzes the color in your photo and returns the closest matching acrylic brush marker number across the full Guangna lineup, so you know exactly which marker to reach for.",
       },
       {
         heading: "4. Filter by Your Personal Marker Set (e.g., Guangna 240 Set)",
-        body: "Don't waste time looking at pens you don't own. You can toggle the tool to match colors only within the specific Guangna marker set you have on your desk. So you always know your best option before you start coloring.",
+        body: "Don't waste time looking at pens you don't own. You can toggle the tool to match colors only within the specific Guangna and Languo marker set you have on your desk. So you always know your best option before you start coloring.",
       },
       {
         heading: "People Also Ask:",
       },
       {
-        heading: "Q. Can I match HEX codes to Guangna markers?",
+        heading: "Q. Can I match HEX codes to Guangna and Languo markers?",
         body: "A: Yes! The converter allows you to input exact digital HEX or RGB values to find the perfect Guangna code.",
       },
       {
@@ -115,15 +131,15 @@ const EN_GUIDES = {
   },
 
   "guangna-by-number-faq": {
-    title: "Guangna by Number: Everything You Need to Know Before You Order",
+    title: "Custom Color by Number: Everything You Need to Know Before You Order",
     description:
-      "From file delivery to refunds to which Guangna sets are supported — a complete walkthrough of how custom Guangna by Number ordering actually works.",
+      "From file delivery to refunds to which Guangna and Languo sets are supported — a complete walkthrough of how custom Color by Number ordering actually works.",
     intro:
       "Custom paint by number isn't a kit you grab off a shelf, so it's natural to have questions before you commit a photo and a few dollars to it. Here's a full walkthrough of how ordering actually works, beyond the quick-reference answers on our FAQ page.",
     sections: [
       {
         heading: "What exactly are you paying for?",
-        body: "When you order, you're not buying a physical product — you're commissioning a digital conversion of your own photo. You receive two files: a printable Paint by Number Outline, a Custom Guangna Color Palette Guide matched to your exact marker set with a Finished Artwork Impression so you can see roughly where you're headed before you pick up a pen. Nothing physical ships, and nothing generic is reused — every file is generated from your specific photo and your specific markers.",
+        body: "When you order, you're not buying a physical product — you're commissioning a digital conversion of your own photo. You receive two files: a printable Custom Color by Number Outline, a Custom Guangna or Languo Color Palette Guide matched to your exact marker set with a Finished Artwork Impression so you can see roughly where you're headed before you pick up a pen. Nothing physical ships, and nothing generic is reused — every file is generated from your specific photo and your specific markers.",
       },
       {
         heading: "How fast is 'fast,' really?",
@@ -134,8 +150,8 @@ const EN_GUIDES = {
         body: "This is one of the most common worries, and it's almost never a sign anything went wrong. Ink batches vary slightly, paper absorbs color differently, and printer color calibration isn't identical screen to screen. Your guide gives you the best mathematical match for your exact set — small shade variation is normal and won't break the final piece.",
       },
       {
-        heading: "Do you support every Guangna set size?",
-        body: "Every set listed on the creation page is fully supported, from the small 12-color starter pack up through the full 366 and 408-piece collections. If you own a set that isn't listed, email us — sets get added when there's demand, and it's a quick addition on our end.",
+        heading: "Do you support every Guangna and Languo set size?",
+        body: "Every set listed on the creation page is fully supported, from the small 12-color starter pack up through the full Languo 432 and Guangna 488-piece collections. If you own a set that isn't listed, email us — sets get added when there's demand, and it's a quick addition on our end.",
       },
       {
         heading: "Why CreaBeaStudio over a generic photo-to-coloring-page tool?",
@@ -148,12 +164,12 @@ const EN_GUIDES = {
     ],
     cta: {
       href: "/create",
-      label: "Start your own Guangna by Number →",
+      label: "Start your own Custom Color by Number →",
     },
   },
 
   "guangna-marker-techniques-guide": {
-    title: "Getting the Most Out of Your Guangna Markers: A Technique Guide",
+    title: "Getting the Most Out of Your Markers: A Technique Guide",
     description:
       "Layering, blending, highlights, and fixing mistakes — practical Guangna marker techniques that take your paint by number from flat to polished.",
     intro:
@@ -197,9 +213,9 @@ const EN_GUIDES = {
   "convert-coloring-book-legend-to-guangna-markers": {
     title: "Already Have a Coloring Book? Convert Its Color Legend to Guangna Markers",
     description:
-      "Got a paint-by-number page from somewhere else, with its own numbered color legend? Here's how to turn that legend into a ready-to-use Guangna marker guide in minutes.",
+      "Got a color-by-number page from somewhere else, with its own numbered color legend? Here's how to turn that legend into a ready-to-use Guangna marker guide in minutes.",
     intro:
-      "Not every paint-by-number page in your house came from CreaBeaStudio — and that's fine. Most coloring books and printed paint-by-number pages come with their own little color legend at the bottom: a row of swatches, each tied to a number. The Legend Converter takes that legend and tells you exactly which Guangna marker to use for each one, so you're not stuck guessing or buying a whole new set of pens to match someone else's color codes.",
+      "Not every color-by-number page in your house came from CreaBeaStudio — and that's fine. Most coloring books and printed color-by-number pages come with their own little color legend at the bottom: a row of swatches, each tied to a number. The Legend Converter takes that legend and tells you exactly which Guangna and Languo markers to use for each one, so you're not stuck guessing or buying a whole new set of pens to match someone else's color codes.",
     sections: [
       {
         heading: "1. Upload a Photo of the Legend",
@@ -215,7 +231,7 @@ const EN_GUIDES = {
       },
       {
         heading: "4. Optionally Narrow It to the Markers You Own",
-        body: "If you select your specific Guangna set, the tool shows you the best match from markers you already own, alongside what the best possible match would be across the full Guangna lineup — so if a closer color exists outside your set, you'll see it and can decide whether it's worth picking up.",
+        body: "If you select your specific Guangna and Languo set, the tool shows you the best match from markers you already own, alongside what the best possible match would be across the full Guangna and Languo lineup — so if a closer color exists outside your set, you'll see it and can decide whether it's worth picking up.",
       },
       {
         heading: "5. Match, Download, and Color",
@@ -225,8 +241,8 @@ const EN_GUIDES = {
         heading: "Frequently Asked Questions: Legend Converter",
       },
       {
-        heading: "Q: Does this work with any paint-by-number book, not just CreaBeaStudio pages?",
-        body: "Yes. The Legend Converter doesn't care where the coloring page came from — it only needs a clear photo of the color legend itself. Any printed page with a numbered color key works, in fact it even works with all kind of images and pictures. You can also upload the finished preview image of your Mystery Cologing book.",
+        heading: "Q: Does this work with any color-by-number book, not just CreaBeaStudio pages?",
+        body: "Yes. The Legend Converter doesn't care where the coloring page came from — it only needs a clear photo of the color legend itself. Any printed page with a numbered color key works, in fact it even works with all kind of images and pictures. You can also upload the finished preview image of your Mystery Coloring book.",
       },
       {
         heading: "Q: What if my legend has more than 70-something colors?",
@@ -234,7 +250,7 @@ const EN_GUIDES = {
       },
       {
         heading: "Q: I only own a small marker set — will this still work?",
-        body: "Yes. Select your set and the converter restricts its primary recommendation to markers you actually own, while still showing you anything closer available outside your set, so you always know your options.",
+        body: "Yes. Select your set and the converter restricts its primary recommendation to markers you actually own, while still showing you anything closer available outside your set, so you always know your options. However, the matching may not be as accurate as if you had a bigger set.",
       },
       {
         heading: "Q: How is this different from the regular Color Converter?",
@@ -250,25 +266,29 @@ const EN_GUIDES = {
   "match-languo-markers-to-guangna-codes": {
     title: "Own Languo Markers? Here's How to Find Their Closest Guangna Match",
     description:
-      "Working from a Guangna-coded design but only have Languo markers on hand? The Languo to Guangna Converter finds the closest Guangna match for any Languo code, using real color-distance math instead of eyeballing swatches on a screen.",
+      "Working from a Guangna-coded design but only have Languo markers on hand? The Brand Converter finds the closest Guangna match for any Languo code - and vice versa, using real color-distance math instead of eyeballing swatches on a screen.",
     intro:
       "Languo and Guangna use completely different numbering systems, and neither publishes an official cross-reference between the two. If your painting guide calls for a Guangna code but your marker roll only has Languo codes printed on it, you're normally stuck guessing. The Languo to Guangna Converter removes the guesswork: type in a Languo code, and it tells you exactly which Guangna markers come closest — not by eye, but by measuring the actual color distance between them.",
     sections: [
       {
-        heading: "1. Enter Your Languo Code",
+        heading: "1. Enter Your Guangna or Languo Code",
         body: "Type the code exactly as it's printed on your marker, in the format used across the Languo Art 288 line — for example, RY-06. If a code isn't recognized, the converter tells you directly rather than silently returning nothing.",
       },
       {
         heading: "2. Optionally Narrow It to Markers You Own",
-        body: 'Under "My Markers," select the Guangna set(s) you actually have, or list extra individual codes. This adds a second result showing the closest match from markers you already own, alongside the best match available across the full Guangna lineup — so you can see both what\'s technically closest and what\'s actually usable right now.',
+        body: 'Under "My Markers," select the Guangna or Languo set(s) you actually have, or list extra individual codes. This adds a second result showing the closest match from markers you already own, alongside the best match available across the full Guangna and Languo lineup — so you can see both what\'s technically closest and what\'s actually usable right now.',
       },
       {
         heading: "3. Get Your Top 3 Matches",
-        body: 'Rather than a single "best guess," you get the three closest Guangna codes, ranked nearest-first. Sometimes the top result is an obvious winner; other times it\'s a genuine toss-up between two or three very close options. Seeing all three lets you make that judgment call yourself instead of trusting a single number blindly.',
+        body: 'Rather than a single "best guess," you get the three closest Guangna and Languo codes, ranked nearest-first. Sometimes the top result is an obvious winner; other times it\'s a genuine toss-up between two or three very close options. Seeing all three lets you make that judgment call yourself instead of trusting a single number blindly.',
       },
       {
         heading: "How the Matching Actually Works",
         body: "Every marker's color starts as a measured RGB value, but RGB alone isn't a reliable way to judge how different two colors actually look to a human eye — two colors can be numerically far apart but look nearly identical, or the reverse. To fix that, the converter first converts every color into Lab color space, which is built specifically so numeric distance lines up with visual distance much more closely than RGB does. It then measures the distance between colors using Delta E (CIE 1976), a standard formula for expressing how different two colors look as a single number — the smaller the number, the closer the visual match.",
+      },
+      {
+        heading: "I have Languo Gel Pens, can I use Brand converter to get Languo Paint codes?",
+        body: "Yes! You can use the Brand Converter to compare any combination across brands and types. Click on Match Full Set and select the sets you want to compare. You can compare types within a brand or compare Guangna with Languo and even different types of different brands.",
       },
       {
         heading: "Frequently Asked Questions: Languo to Guangna Converter",
@@ -390,54 +410,70 @@ const EN_GUIDES = {
 
 const FR_GUIDES = {
   "turn-photo-into-guangna-paint-by-number": {
-    title: "Comment transformer n'importe quelle photo en Guangna by Number personnalisé",
+    title: "Comment transformer n'importe quelle photo en peinture par numéro personnalisée",
     description:
-      "Un guide étape par étape pour convertir votre propre photo en peinture par numéro, parfaitement adaptée au set de feutres Guangna que vous possédez déjà.",
+      "Un guide étape par étape pour convertir votre propre photo en peinture par numéro, parfaitement adaptée au set de feutres Guangna et Languo que vous possédez déjà.",
     intro:
-      "Si vous possédez déjà un set de feutres Guangna, inutile de vous contenter de kits de peinture par numéro génériques avec des couleurs que vous n'utiliserez jamais. Voici comment fonctionne réellement la conversion de votre propre photo en une œuvre Guangna by Number personnalisée.",
+      "Si vous possédez déjà un set de feutres Guangna ou Languo, inutile de vous contenter de kits de peinture par numéro génériques avec des couleurs que vous n'utiliserez jamais. Voici comment fonctionne réellement la conversion de votre propre photo en une œuvre de coloriage par numéro personnalisée.",
     sections: [
       {
         heading: "1. Sélectionnez et téléchargez votre photo préférée",
-        body: "Vous pouvez transformer presque n'importe quelle photo ou image numérique en modèle de toile à peindre par numéro — le portrait d'un animal, un paysage de voyage préféré, ou une photo de famille. Un animal, un portrait, un paysage préféré, votre souvenir favori — presque toutes les photos fonctionnent. Les images à fort contraste et à l'éclairage bien défini donnent les tracés les plus nets. Une photo de studio professionnelle n'est pas nécessaire, mais éviter les ombres marquées garantit des zones numérotées plus propres et mieux définies.",
+        body: "Vous pouvez transformer presque n'importe quelle photo ou image numérique en modèle de toile à peindre par numéro — le portrait d'un animal, un paysage de voyage préféré ou une photo de famille. Un animal, un portrait, un paysage, votre souvenir favori — presque toutes les photos fonctionnent. Les images à fort contraste et à l'éclairage bien défini donnent les tracés les plus nets. Une photo de studio professionnelle n'est pas nécessaire, mais éviter les ombres marquées garantit des zones numérotées plus propres et mieux définies.",
       },
       {
-        heading: "2. Adaptez la peinture par numéro à votre set de feutres Guangna spécifique",
-        body: "Contrairement aux logiciels génériques de conversion photo-coloriage qui génèrent des codes couleur aléatoires, notre conversion en tracé est entièrement construite autour de la charte de couleurs Guangna. Que vous possédiez le pack de démarrage à 60 feutres, le set intermédiaire Classic Brush à 168, le populaire set acrylique Guangna 240, ou la collection complète à 366 feutres pinceaux, le générateur restreint strictement la palette de peinture par numéro aux numéros de feutres présents sur votre table de travail. C'est ce qui rend le résultat vraiment prêt à peindre, plutôt qu'une simple approximation — fini de deviner.",
+        heading: "2. Adaptez le coloriage par numéro à votre set de feutres Guangna et Languo spécifique",
+        body: "Contrairement aux logiciels génériques de conversion photo-coloriage qui génèrent des codes couleur aléatoires, notre conversion en dessin au trait est entièrement basée sur le nuancier Guangna et Languo. Que vous possédiez le pack de démarrage de 60 feutres, le set intermédiaire Classic Brush de 168 feutres, le populaire set acrylique Guangna 240 ou la collection complète de 488 feutres pinceaux, le générateur limite strictement la palette aux numéros de feutres présents sur votre bureau. C'est ce qui rend le résultat prêt à colorier plutôt qu'une simple approximation — fini les devinettes.",
       },
       {
         heading: "3. Personnalisez le niveau de détail et de difficulté",
-        body: "Vous contrôlez la complexité de la peinture par numéro finale selon votre niveau et le temps que vous souhaitez y consacrer. Débutant : génère moins de couleurs au total et des zones numérotées plus grandes, plus faciles à remplir. Niveau avancé : exploite au maximum votre palette de feutres pinceaux pour produire des détails plus fins, des zones de micro-ombrage et des dégradés hyperréalistes. Plus il y a de couleurs, plus il y a de détails et plus les zones numérotées sont petites.",
+        body: "Vous contrôlez la complexité de votre peinture par numéro selon votre niveau et le temps que vous souhaitez y consacrer. Débutant : génère moins de couleurs au total et des zones numérotées plus grandes, plus faciles à remplir. Niveau avancé : exploite au maximum votre palette de feutres pinceaux pour produire des détails plus fins, des zones d'ombrage subtiles et des dégradés hyper réalistes. Plus de couleurs signifie généralement plus de détails et des zones numérotées plus petites.",
       },
       {
-        heading: "4. Téléchargez votre tracé numéroté imprimable et commencez à peindre",
-        body: "Une fois le traitement terminé, votre PDF de peinture par numéro personnalisé et imprimable est envoyé directement dans votre boîte mail, généralement en 1 à 10 minutes. Le modèle associe chaque zone vide de la page à un numéro de capuchon de feutre Guangna précis. Il vous suffit de l'imprimer sur du papier cartonné épais ou du papier pour feutres, de faire correspondre les numéros de vos feutres à la feuille, et de commencer à peindre avec les feutres que vous possédez déjà, numéro par numéro.",
+        heading: "4. Téléchargez votre modèle numéroté à imprimer et commencez à colorier",
+        body: "Une fois traitée, votre peinture par numéro personnalisée au format PDF est envoyée directement dans votre boîte mail, généralement en 1 à 10 minutes. Le modèle associe chaque zone vierge de la page à un numéro de capuchon Guangna ou Languo précis. Imprimez-le simplement sur du papier cartonné épais ou du papier spécial marqueurs, associez vos numéros de feutres à la feuille et commencez à colorier avec les feutres que vous possédez déjà, numéro par numéro.",
       },
       {
-        heading: "Questions fréquentes : Guangna by Number personnalisé",
+        heading: "Questions fréquentes : Coloriage par numéro personnalisé",
       },
       {
         heading: "Q : Puis-je utiliser ce générateur avec le set de feutres acryliques Guangna 240 ?",
-        body: "Oui. Le générateur personnalisé est entièrement compatible avec le set Guangna 240, ainsi qu'avec les collections de 60, 168 et 366 feutres. Le logiciel limite strictement les couleurs du modèle généré aux numéros de feutres exacts inclus dans votre kit spécifique.",
+        body: "Oui. Le générateur personnalisé est entièrement compatible avec le set Guangna 240, ainsi qu'avec les collections de 60, 168 et 488 pièces. Le logiciel limite strictement les couleurs du modèle généré aux numéros exacts inclus dans votre kit spécifique.",
+      },
+      {
+        heading: "Q : Puis-je utiliser ce générateur avec le set de feutres acryliques Guangna High Gloss ?",
+        body: "Oui. Le générateur personnalisé est entièrement compatible avec le set Guangna High Gloss Acrylic : les versions 168 et 288 High Gloss sont toutes deux incluses. Vous pouvez même combiner les feutres Guangna Brush et Guangna High Gloss. Le logiciel limite strictement les couleurs du modèle aux numéros exacts de votre kit.",
+      },
+      {
+        heading: "Q : J'ai des feutres pinceaux Guangna et des stylos gel Languo — puis-je utiliser ce générateur ?",
+        body: "Oui. Vous pouvez utiliser n'importe quelle combinaison de feutres Guangna et Languo, et mélanger les marques comme les types de feutres. Tant qu'ils figurent dans la liste de sélection prédéfinie, vous pouvez les utiliser en toute confiance.",
+      },
+      {
+        heading: "Q : Puis-je utiliser des stylos métallisés ou à paillettes ?",
+        body: "Les stylos à paillettes et métallisés ne sont pas inclus, car il est difficile de reproduire fidèlement leur rendu couleur. Vous pouvez les utiliser pour ajouter des détails ou des touches de lumière supplémentaires, mais ils ne sont pas pris en compte par le générateur.",
       },
       {
         heading: "Q : Quel type de photos fonctionne le mieux pour la conversion en peinture par numéro ?",
-        body: "Les photos avec des sujets bien définis, un éclairage net et un fort contraste donnent les tracés les plus propres. Les gros plans d'animaux, les paysages marqués et les logos bien éclairés se convertissent magnifiquement, tandis que les images floues ou trop sombres peuvent créer des motifs confus.",
+        body: "Les photos avec des sujets bien distincts, un éclairage clair et un fort contraste produisent les contours les plus propres. Les portraits d'animaux en gros plan, les paysages contrastés et les logos bien éclairés se convertissent très bien, tandis que les images floues ou très sombres peuvent créer des motifs confus.",
       },
       {
         heading: "Q : Comment imprimer mon modèle de peinture par numéro personnalisé ?",
-        body: "Votre plan personnalisé est livré sous forme de fichier PDF redimensionnable. Vous pouvez l'imprimer chez vous sur du papier épais pour feutres ou du carton multi-supports, ou envoyer le fichier à une imprimerie locale pour le faire imprimer directement sur une feuille de toile non montée.",
+        body: "Votre modèle est livré sous forme de fichier PDF redimensionnable. Vous pouvez l'imprimer chez vous sur du papier épais pour marqueurs ou du papier cartonné mixte, ou l'envoyer à une imprimerie locale pour le faire imprimer directement sur une feuille de toile.",
+      },
+      {
+        heading: "Q : Pourquoi dois-je choisir le format A4 ou US Letter ?",
+        body: "Pour utiliser le papier de façon optimale, nous vous laissons choisir entre A4 et US Letter afin d'avoir le moins de marge possible.",
       },
       {
         heading: "Q : Devrai-je mélanger des couleurs ou acheter des feutres Guangna supplémentaires ?",
-        body: "Non. Comme l'algorithme associe directement l'image à votre palette présélectionnée, vous n'aurez jamais besoin de mélanger des encres manuellement ni d'acheter des feutres individuels supplémentaires. Chaque zone numérotée de votre toile imprimable correspond exactement à un feutre que vous possédez déjà.",
+        body: "Non. Comme l'algorithme associe l'image directement à votre palette présélectionnée, vous n'aurez jamais à mélanger des encres manuellement ni à acheter des feutres supplémentaires à l'unité. Chaque zone numérotée correspond exactement à un feutre que vous possédez déjà.",
       },
       {
-        heading: "Q : Que se passe-t-il si ma photo contient une couleur absente de mon set de feutres ?",
-        body: "Le logiciel utilise la formule de différence de couleur dE2000 pour calculer la correspondance mathématique la plus proche dans votre inventaire, garantissant que l'œuvre reste cohérente sans achat de matériel supplémentaire. Pour les zones d'ombrage critiques, le modèle propose souvent à la fois la meilleure correspondance technique et une option créative. Cela vous donne la liberté de choisir une teinte qui renforce la profondeur, les reflets ou les détails fins de votre œuvre personnalisée.",
+        heading: "Q : Que se passe-t-il si ma photo contient une couleur absente de mon set ?",
+        body: "Le logiciel utilise la formule de différence de couleur dE2000 pour calculer la correspondance mathématique la plus proche dans votre inventaire, garantissant un résultat harmonieux sans matériel supplémentaire. Pour les zones d'ombrage importantes, le modèle propose souvent à la fois la meilleure correspondance technique et un choix créatif, vous laissant libre d'accentuer la profondeur, les reflets ou les détails fins.",
       },
       {
-        heading: "Q : Quel est l'intérêt d'un convertisseur de palette dédié ?",
-        body: "Les outils standards de conversion image-vecteur ou de pages à colorier vous obligent à deviner quel feutre correspond à une couleur imprimée générique. Ce générateur inverse le processus, en concevant l'œuvre spécifiquement pour les outils physiques que vous possédez déjà.",
+        heading: "Q : Quel est l'avantage d'un convertisseur de palette dédié ?",
+        body: "Les outils standard de vectorisation ou de pages à colorier vous obligent à deviner quel feutre correspond à une couleur générique imprimée. Ce générateur inverse le processus en concevant l'œuvre spécifiquement pour les feutres que vous avez déjà.",
       },
     ],
     cta: {
@@ -447,318 +483,326 @@ const FR_GUIDES = {
   },
 
   "match-paint-color-to-guangna-markers": {
-    title: "Convertisseur de couleurs Guangna : comment associer n'importe quelle couleur à partir d'une photo",
+    title: "Convertisseur de couleurs : comment associer n'importe quelle couleur depuis une photo",
     description:
-      "Arrêtez de deviner quel feutre est le plus proche. Téléchargez une photo de n'importe quelle couleur — un échantillon de peinture, un tissu, un mur, n'importe quoi — et trouvez en quelques secondes le feutre pinceau acrylique Guangna qui correspond exactement.",
+      "Arrêtez de deviner quel feutre est le plus proche. Téléchargez une photo de n'importe quelle couleur — un nuancier, un tissu, un mur — et trouvez la correspondance exacte en feutres acryliques Guangna et Languo en quelques secondes.",
     intro:
-      "Essayer de déterminer quel feutre pinceau acrylique Guangna se rapproche le plus d'une couleur que vous avez en tête relève habituellement de l'essai-erreur — tenir des feutres à côté d'un échantillon, plisser les yeux sous différents éclairages, espérer avoir fait le bon choix. Notre convertisseur de couleurs évite tout cela. Prenez une photo de la couleur, téléchargez-la, et nous vous indiquons exactement quel feutre Guangna correspond.",
+      "Trouver quel feutre acrylique Guangna ou Languo se rapproche le plus d'une couleur en tête se fait habituellement par essais et erreurs — comparer les feutres à côté d'un échantillon, plisser les yeux sous différents éclairages, en espérant avoir choisi le bon. Notre convertisseur de couleurs évite tout cela. Prenez une photo de la couleur, téléchargez-la, et nous vous indiquons exactement quel feutre Guangna ou Languo correspond.",
     sections: [
       {
-        heading: "1. Choisissez la couleur à faire correspondre",
-        body: "Cela peut être presque n'importe quoi — un échantillon de peinture de quincaillerie, un morceau de tissu, une fleur, un mur, votre rouge à lèvres, même une capture d'écran. Si cela contient une couleur, vous pouvez la faire correspondre. Le convertisseur accepte n'importe quelle source visuelle.",
+        heading: "1. Sélectionnez la couleur que vous souhaitez associer",
+        body: "Cela peut être presque n'importe quoi — un échantillon de peinture, un morceau de tissu, une fleur, un mur, votre rouge à lèvres ou même une capture d'écran. Du moment qu'il y a une couleur, vous pouvez la comparer. Le convertisseur gère toute source visuelle.",
       },
       {
-        heading: "2. Téléchargez votre photo, ou saisissez un code RVB ou HEX",
-        body: "Aucun éclairage spécial ni matériel particulier n'est nécessaire — juste une photo nette et bien éclairée de la couleur que vous souhaitez faire correspondre. Téléchargez-la directement dans le convertisseur de couleurs. Si vous êtes un artiste numérique, vous pouvez aussi saisir directement vos valeurs HEX ou RVB exactes dans le champ prévu.",
+        heading: "2. Téléchargez votre photo, ou entrez un code RGB ou HEX",
+        body: "Aucun éclairage ni équipement spécial n'est nécessaire — juste une photo claire et bien éclairée de la couleur à identifier. Importez-la directement dans le convertisseur. Si vous êtes artiste numérique, vous pouvez aussi saisir vos valeurs HEX ou RGB exactes directement dans le champ dédié.",
       },
       {
-        heading: "3. Obtenez votre correspondance la plus proche parmi les feutres pinceaux acryliques Guangna",
-        body: "L'outil analyse la couleur de votre photo et renvoie le numéro de feutre pinceau acrylique le plus proche parmi toute la gamme Guangna, afin que vous sachiez exactement quel feutre choisir.",
+        heading: "3. Obtenez la correspondance Guangna et Languo la plus proche",
+        body: "L'outil analyse la couleur de votre photo et renvoie le numéro de feutre pinceau acrylique le plus proche dans toute la gamme Guangna, pour savoir exactement quel feutre attraper.",
       },
       {
-        heading: "4. Filtrez selon votre set de feutres personnel (par ex. le set Guangna 240)",
-        body: "Ne perdez pas de temps à regarder des feutres que vous ne possédez pas. Vous pouvez activer l'outil pour ne faire correspondre les couleurs qu'au sein du set de feutres Guangna spécifique que vous avez sur votre bureau. Vous connaissez ainsi toujours votre meilleure option avant de commencer à peindre.",
+        heading: "4. Filtrez selon votre set personnel (ex. : set Guangna 240)",
+        body: "Ne perdez pas de temps avec des feutres que vous ne possédez pas. Vous pouvez filtrer l'outil pour ne chercher des correspondances que dans le set Guangna et Languo présent sur votre bureau. Vous connaissez ainsi toujours la meilleure option avant de commencer.",
       },
       {
-        heading: "Autres questions fréquentes :",
+        heading: "Questions fréquentes :",
       },
       {
-        heading: "Q. Puis-je faire correspondre des codes HEX aux feutres Guangna ?",
-        body: "R : Oui ! Le convertisseur vous permet de saisir des valeurs numériques HEX ou RVB exactes pour trouver le code Guangna parfait.",
+        heading: "Q. Puis-je associer des codes HEX à des feutres Guangna et Languo ?",
+        body: "R : Oui ! Le convertisseur vous permet de saisir des valeurs numériques HEX ou RGB exactes pour trouver le code Guangna idéal.",
       },
       {
-        heading: "Q. Comment trouver une correspondance si je ne possède que le set Guangna 240 ?",
-        body: "R : Vous pouvez saisir votre couleur, sélectionner le set que vous possédez, et le convertisseur affichera la meilleure correspondance disponible ainsi que la meilleure correspondance disponible dans votre collection spécifique.",
+        heading: "Q. Comment trouver une correspondance si je possède uniquement le set Guangna 240 ?",
+        body: "R : Entrez votre couleur, sélectionnez votre set, et le convertisseur affichera la meilleure correspondance globale ainsi que la plus proche disponible dans votre collection spécifique.",
       },
     ],
     cta: {
       href: "/color-converter",
-      label: "Essayer le convertisseur de couleurs →",
+      label: "Essayer le Convertisseur de couleurs →",
     },
   },
 
   "guangna-by-number-faq": {
-    title: "Guangna by Number : tout ce qu'il faut savoir avant de commander",
+    title: "Coloriage par numéro personnalisé : tout savoir avant de commander",
     description:
-      "De la livraison des fichiers aux remboursements, en passant par les sets Guangna pris en charge — un tour d'horizon complet du fonctionnement réel des commandes Guangna by Number personnalisées.",
+      "De la livraison des fichiers aux remboursements en passant par les sets Guangna et Languo pris en charge — un guide complet du fonctionnement d'une commande personnalisée.",
     intro:
-      "La peinture par numéro personnalisée n'est pas un kit que l'on prend sur une étagère, il est donc normal d'avoir des questions avant d'y consacrer une photo et quelques euros. Voici un tour d'horizon complet du fonctionnement réel des commandes, au-delà des réponses rapides de notre page FAQ.",
+      "Une peinture par numéro personnalisée n'est pas un kit que l'on prend en rayon : il est tout à fait normal d'avoir des questions avant d'envoyer une photo et de passer commande. Voici le fonctionnement détaillé, au-delà des réponses rapides de notre FAQ.",
     sections: [
       {
         heading: "Que payez-vous exactement ?",
-        body: "Lorsque vous commandez, vous n'achetez pas un produit physique — vous commandez une conversion numérique de votre propre photo. Vous recevez deux fichiers : un tracé de peinture par numéro imprimable, et un guide de palette de couleurs Guangna personnalisé, adapté exactement à votre set de feutres, avec un aperçu de l'œuvre terminée pour visualiser à peu près le résultat avant même de prendre un feutre. Rien n'est expédié physiquement, et rien de générique n'est réutilisé — chaque fichier est généré à partir de votre photo et de vos feutres spécifiques.",
+        body: "Lorsque vous commandez, vous n'achetez pas un produit physique : vous commandez la conversion numérique de votre propre photo. Vous recevez deux fichiers : un tracé numéroté personnalisé prêt à imprimer, ainsi qu'un guide de palette Guangna ou Languo adapté à votre set exact avec un aperçu du résultat final pour visualiser votre œuvre avant même d'ouvrir un feutre. Rien n'est expédié physiquement et rien n'est générique : chaque fichier est généré à partir de votre photo et de vos feutres.",
       },
       {
-        heading: "« Rapide », ça veut dire quoi, concrètement ?",
-        body: "Les fichiers arrivent entre 1 et 10 minutes après la confirmation de votre paiement. Pas de file d'attente, pas de délai de livraison séparé — dès que la conversion est terminée, elle est dans votre boîte mail.",
+        heading: "À quel point la livraison est-elle « rapide » ?",
+        body: "Les fichiers arrivent dans les 1 à 10 minutes suivant la confirmation du paiement. Il n'y a ni file d'attente ni délai d'expédition : dès que la conversion est terminée, elle est dans votre boîte mail.",
       },
       {
         heading: "Et si mes feutres ne correspondent pas parfaitement au guide ?",
-        body: "C'est l'une des inquiétudes les plus fréquentes, et ce n'est presque jamais le signe d'un problème. Les lots d'encre varient légèrement, le papier absorbe la couleur différemment, et la calibration des couleurs d'imprimante n'est jamais identique d'un écran à l'autre. Votre guide vous donne la meilleure correspondance mathématique pour votre set exact — une légère variation de teinte est normale et ne compromettra pas le résultat final.",
+        body: "C'est l'une des inquiétudes les plus courantes, mais cela ne signifie presque jamais qu'il y a une erreur. Les lots d'encre varient légèrement, le papier absorbe la couleur différemment et le calibrage des écrans ou imprimantes n'est jamais identique. Votre guide vous donne la meilleure correspondance mathématique pour votre set exact : de légères variations de teinte sont normales et ne gâcheront pas le rendu final.",
       },
       {
-        heading: "Prenez-vous en charge toutes les tailles de sets Guangna ?",
-        body: "Tous les sets listés sur la page de création sont entièrement pris en charge, du petit pack de démarrage à 12 couleurs jusqu'aux collections complètes de 366 et 408 feutres. Si vous possédez un set qui n'est pas listé, écrivez-nous — de nouveaux sets sont ajoutés en fonction de la demande, et c'est rapide de notre côté.",
+        heading: "Prenez-vous en charge toutes les tailles de sets Guangna et Languo ?",
+        body: "Chaque set listé sur la page de création est entièrement pris en charge, du petit pack de démarrage de 12 couleurs jusqu'aux collections complètes Languo 432 et Guangna 488. Si vous possédez un set non listé, écrivez-nous : nous ajoutons régulièrement des sets sur demande.",
       },
       {
-        heading: "Pourquoi choisir CreaBeaStudio plutôt qu'un outil générique de photo-vers-coloriage ?",
-        body: "Les outils génériques produisent des couleurs qui n'ont rien à voir avec vos feutres réels, vous laissant deviner ou mélanger. Chaque palette ici est construite spécifiquement autour de la gamme Guangna, ce qui signifie que dès que votre fichier arrive, vous pouvez commencer à peindre avec les feutres déjà sur votre bureau — sans achat supplémentaire, sans approximation.",
+        heading: "Pourquoi choisir CreaBeaStudio plutôt qu'un outil générique ?",
+        body: "Les outils génériques génèrent des couleurs très éloignées de vos feutres réels, vous obligeant à deviner ou à mélanger. Ici, chaque palette est conçue spécifiquement autour de la gamme Guangna : dès réception du fichier, vous pouvez colorier avec les feutres que vous avez déjà, sans achats supplémentaires ni approximations.",
       },
       {
-        heading: "Encore une chose — si vous venez des livres de coloriage mystère",
-        body: "Si vous aimez les livres de coloriage mystère — ceux où une image cachée se révèle page après page — vous reconnaîtrez immédiatement l'attrait de Guangna by Number, mais dans l'autre sens. Il y a moins de mystère, puisque l'image provient d'une photo que vous avez choisie exprès, mais la récompense personnelle est bien plus grande : l'image révélée est une image qui compte vraiment pour vous.",
+        heading: "Une dernière chose — si vous venez des livres de coloriage mystère",
+        body: "Si vous aimez les coloriages mystères — où une image cachée se révèle case après case — vous reconnaîtrez tout de suite le plaisir du coloriage par numéro Guangna, mais inversé. Il y a moins de mystère puisque l'image vient d'une photo que vous avez choisie, mais beaucoup plus de satisfaction personnelle : l'illustration révélée a un vrai sens pour vous.",
       },
     ],
     cta: {
       href: "/create",
-      label: "Créez votre propre Guangna by Number →",
+      label: "Créer mon Coloriage par numéro personnalisé →",
     },
   },
 
   "guangna-marker-techniques-guide": {
-    title: "Tirer le meilleur de vos feutres Guangna : guide des techniques",
+    title: "Tirer le meilleur de vos feutres : guide des techniques",
     description:
-      "Superposition, dégradés, reflets et rattrapage d'erreurs — des techniques concrètes avec les feutres Guangna pour transformer votre peinture par numéro d'un rendu plat à un résultat soigné.",
+      "Superposition, dégradés, reflets et correction des erreurs — des techniques pratiques pour faire passer votre peinture par numéro d'un rendu plat à un fini soigné.",
     intro:
-      "Posséder les bons feutres n'est que la moitié de l'équation — c'est la façon de les utiliser qui fait la différence entre un rendu plat et figé et un résultat qui semble réellement voulu. Voici un aperçu détaillé des techniques qui donnent une œuvre Guangna by Number soignée.",
+      "Avoir les bons feutres n'est que la moitié du travail : la façon dont vous les utilisez fait toute la différence entre un rendu plat et un résultat harmonieux et maîtrisé. Voici les techniques clés pour réussir votre coloriage par numéro Guangna.",
     sections: [
       {
-        heading: "Construisez la couleur en couches, pas en une seule fois",
-        body: "Le plus grand gain de qualité vient du fait de résister à l'envie de saturer complètement une zone en un seul geste. Posez d'abord une fine couche, laissez sécher, puis repassez dessus. La superposition donne une teinte plus riche et plus régulière qu'une pression forte en une seule fois — et cela vous laisse la possibilité de corriger les zones irrégulières au second passage plutôt que de vivre avec.",
+        heading: "Construisez la couleur en couches, pas en un seul passage",
+        body: "Le plus grand progrès de qualité vient du fait de résister à l'envie de saturer une zone d'un seul coup. Appliquez une première couche fine, laissez sécher, puis repassez par-dessus. La superposition donne une teinte plus riche et uniforme qu'une forte pression — et vous permet de corriger les irrégularités au second passage.",
       },
       {
-        heading: "Du clair au foncé, à chaque fois",
-        body: "Appliquez d'abord les couleurs claires suggérées sur une zone, avant les couleurs foncées. Il est bien plus facile d'assombrir une teinte par-dessus une zone claire que d'éclaircir une zone déjà devenue trop sombre.",
+        heading: "Du plus clair au plus foncé, à chaque fois",
+        body: "Commencez par les couleurs claires suggérées avant de passer aux plus foncées. Il est beaucoup plus facile d'assombrir une teinte sur une base claire que d'éclaircir une zone déjà trop foncée.",
       },
       {
-        heading: "L'astuce de la couche de base blanche pour les pastels",
-        body: "Les roses pâles, jaunes doux et blancs peuvent paraître légèrement transparents directement sur le papier, surtout par-dessus un numéro imprimé. Tapotez d'abord un feutre acrylique blanc sur le numéro, laissez sécher quelques secondes, puis peignez par-dessus. Cette base opaque est ce qui donne aux zones pastel un rendu net plutôt que délavé.",
+        heading: "L'astuce de la base blanche pour les pastels",
+        body: "Les roses pâles, jaunes doux et blancs peuvent paraître légèrement transparents directement sur le papier, surtout au-dessus d'un chiffre imprimé. Tapotez d'abord un feutre acrylique blanc sur le chiffre, laissez sécher quelques secondes, puis coloriez par-dessus. Cette base opaque rend les zones pastel nettes au lieu de délavées.",
       },
       {
-        heading: "Adaptez votre pointe à la tâche",
-        body: "Une pointe biseautée de 3 mm ou une pointe moyenne permet de couvrir rapidement les grandes zones de fond. Passez à une pointe fine de 0,7 mm dès que vous travaillez une petite zone numérotée, un angle serré ou un détail fin — vouloir faire les deux avec la même pointe est la cause la plus fréquente de bords mal nets.",
+        heading: "Adaptez la pointe à la zone",
+        body: "Une pointe biseautée ou moyenne de 3 mm couvre rapidement les grands fonds. Passez à une pointe fine de 0,7 mm dès que vous travaillez une petite zone numérotée, un coin serré ou un détail fin — essayer de tout faire avec une seule pointe est la cause la plus fréquente des bords qui débordent.",
       },
       {
-        heading: "Quand deux couleurs sont suggérées pour une même zone, ce n'est pas une erreur",
-        body: "Votre guide de palette propose parfois une alternative créative en plus de la meilleure correspondance technique — c'est intentionnel, pas une erreur à élucider. Cela vous permet d'ajouter une variation subtile ou de la profondeur dans les tons de peau, les ombres ou les détails fins, plutôt que d'aplatir le tout en une seule teinte.",
+        heading: "Si deux couleurs sont suggérées pour une même zone, ce n'est pas une erreur",
+        body: "Votre guide de palette propose parfois une alternative créative en plus de la meilleure correspondance technique — c'est volontaire. Cela vous permet d'ajouter de légères variations ou de la profondeur dans les tons de peau, les ombres ou les petits détails plutôt que de tout aplatir en une seule teinte.",
       },
       {
-        heading: "Rattrapage : corriger un trait malencontreux",
-        body: "Vous l'avez repéré pendant que c'était encore humide ? Un coton-tige ou un mouchoir légèrement humide, utilisé immédiatement, efface proprement la plupart des petites erreurs. Une fois sec, la meilleure option est généralement de repasser une couche par-dessus plutôt que d'essayer de l'effacer — l'encre acrylique sèche vite.",
+        heading: "Contrôle des dégâts : corriger un trait qui déborde",
+        body: "Vous l'avez vu tant que l'encre est humide ? Un coton-tige ou un mouchoir légèrement humide, utilisé immédiatement, efface proprement la plupart des petites erreurs. Une fois sec, le mieux est généralement de repasser une couche par-dessus plutôt que de frotter — l'encre acrylique sèche vite.",
       },
       {
-        heading: "Gardez vos feutres performants entre deux séances",
-        body: "Rangez-les à plat pour que l'encre reste bien répartie, refermez les capuchons dès que vous avez terminé, et si une pointe semble sèche, quelques secousses douces et quelques pressions sur un brouillon suffisent généralement à la réveiller avant de la considérer comme morte.",
+        heading: "Gardez vos feutres performants entre deux sessions",
+        body: "Rangez-les à plat pour une répartition uniforme de l'encre, refermez bien les capuchons dès que vous avez fini, et si une pointe semble sèche, secouez doucement le feutre et appuyez quelques fois sur un brouillon avant de le considérer comme vide.",
       },
     ],
     cta: {
       href: "/tips",
-      label: "Voir tous nos conseils et astuces →",
+      label: "Voir tous les trucs et astuces →",
     },
   },
 
   "convert-coloring-book-legend-to-guangna-markers": {
     title: "Vous avez déjà un livre de coloriage ? Convertissez sa légende de couleurs en feutres Guangna",
     description:
-      "Vous avez une page de peinture par numéro venue d'ailleurs, avec sa propre légende de couleurs numérotée ? Voici comment transformer cette légende en guide de feutres Guangna prêt à l'emploi en quelques minutes.",
+      "Vous avez une page de coloriage par numéro venue d'ailleurs avec sa propre légende ? Voici comment transformer cette légende en guide de feutres Guangna prêt à l'emploi en quelques minutes.",
     intro:
-      "Toutes les pages de peinture par numéro que vous possédez ne viennent pas forcément de CreaBeaStudio — et ce n'est pas grave. La plupart des livres de coloriage et pages imprimées de peinture par numéro ont leur propre petite légende de couleurs en bas de page : une rangée d'échantillons, chacun associé à un numéro. Le Legend Converter prend cette légende et vous indique exactement quel feutre Guangna utiliser pour chacune, pour ne plus être coincé à deviner ou à acheter tout un nouveau set de feutres pour correspondre aux codes couleur de quelqu'un d'autre.",
+      "Toutes les pages de coloriage par numéro ne viennent pas de CreaBeaStudio — et c'est très bien ainsi. La plupart des livres et pages imprimées incluent leur propre légende en bas de page : une rangée de pastilles de couleur associées à un chiffre. Le Convertisseur de légende analyse cette légende et vous indique exactement quels feutres Guangna et Languo utiliser pour chaque couleur, sans avoir à deviner ni à racheter un nouveau set.",
     sections: [
       {
         heading: "1. Téléchargez une photo de la légende",
-        body: "Prenez une photo nette et bien éclairée de la légende de couleurs imprimée sur votre page — la rangée ou la grille d'échantillons numérotés, pas toute la page de coloriage. La lumière naturelle du jour donne les meilleurs résultats ; les ombres et l'éclairage intérieur jaunâtre peuvent modifier la perception des couleurs et fausser la correspondance. Si vous avez accès à un scanner, un scan donnera un résultat encore plus précis qu'une photo prise avec un téléphone.",
+        body: "Prenez une photo nette et bien éclairée de la légende imprimée sur votre page — la rangée ou la grille de pastilles numérotées, pas la page entière. La lumière naturelle est idéale ; les ombres et l'éclairage artificiel jaune peuvent fausser la perception des couleurs. Si vous avez un scanner, le résultat sera encore plus précis qu'avec un téléphone.",
       },
       {
-        heading: "2. Indiquez combien de couleurs convertir",
-        body: "Indiquez le nombre d'échantillons numérotés présents dans votre légende. L'outil créera autant de cibles à cliquer — vous n'êtes pas obligé de tous les convertir en une seule fois si vous préférez procéder par lots.",
+        heading: "2. Indiquez le nombre de couleurs à convertir",
+        body: "Saisissez le nombre de pastilles numérotées dans votre légende. L'outil créera autant de points de sélection à remplir — vous n'êtes pas obligé de tout convertir d'un coup si vous préférez avancer par lots.",
       },
       {
-        heading: "3. Cliquez sur chaque échantillon de votre photo",
-        body: "Cliquez sur le numéro sous la photo pour sélectionner l'échantillon sur lequel vous travaillez, puis cliquez sur cette couleur exacte directement sur l'image de la légende. Répétez pour chaque échantillon. Vous n'êtes pas obligé de suivre l'ordre, et vous pouvez recliquer sur n'importe quel numéro à tout moment pour recommencer en cas d'erreur de clic.",
+        heading: "3. Cliquez sur chaque pastille sur votre photo",
+        body: "Cliquez sur le numéro sous la photo pour sélectionner la pastille en cours, puis cliquez sur cette couleur exacte dans l'image de la légende. Répétez pour chaque pastille. Vous n'avez pas besoin de suivre l'ordre et vous pouvez cliquer à nouveau sur n'importe quel numéro pour recommencer en cas d'erreur.",
       },
       {
-        heading: "4. Optionnel : limitez aux feutres que vous possédez",
-        body: "Si vous sélectionnez votre set Guangna spécifique, l'outil vous montre la meilleure correspondance parmi les feutres que vous possédez déjà, ainsi que la meilleure correspondance possible dans toute la gamme Guangna — ainsi, si une couleur plus proche existe en dehors de votre set, vous la verrez et pourrez décider si elle vaut la peine d'être achetée.",
+        heading: "4. Optionnel : limitez la recherche aux feutres que vous possédez",
+        body: "En sélectionnant votre set Guangna et Languo spécifique, l'outil affiche la meilleure correspondance parmi vos feutres, à côté de la meilleure correspondance possible dans toute la gamme — pour voir si une teinte plus proche existe hors de votre set.",
       },
       {
-        heading: "5. Faites correspondre, téléchargez, et peignez",
-        body: "Une fois tous les échantillons définis, cliquez sur faire correspondre et vous obtiendrez un guide de palette numéroté et net à l'écran — ainsi qu'une version PDF téléchargeable, dans le même style que le guide de palette de couleurs Guangna fourni avec chaque commande personnalisée. Imprimez-le, posez-le à côté de votre page de coloriage, et c'est parti.",
+        heading: "5. Associez, téléchargez et coloriez",
+        body: "Une fois toutes les pastilles définies, lancez la correspondance pour obtenir un guide de palette numéroté clair à l'écran — ainsi qu'une version PDF téléchargeable dans le même style que nos commandes personnalisées. Imprimez-la, posez-la à côté de votre page, et c'est parti.",
       },
       {
-        heading: "Questions fréquentes : Legend Converter",
+        heading: "Questions fréquentes : Convertisseur de légende",
       },
       {
-        heading: "Q : Cela fonctionne-t-il avec n'importe quel livre de peinture par numéro, pas seulement les pages CreaBeaStudio ?",
-        body: "Oui. Le Legend Converter ne se soucie pas de l'origine de la page de coloriage — il a seulement besoin d'une photo nette de la légende de couleurs elle-même. Toute page imprimée avec une légende de couleurs numérotée fonctionne, et cela marche même avec toutes sortes d'images et de visuels. Vous pouvez aussi télécharger l'image d'aperçu final de votre livre de coloriage mystère.",
+        heading: "Q : Cela fonctionne-t-il avec n'importe quel livre de coloriage par numéro ?",
+        body: "Oui. Peu importe la provenance de la page : l'outil a juste besoin d'une photo claire de la légende. Toute page imprimée avec un code couleur numéroté fonctionne, et cela marche même avec tout type d'image. Vous pouvez aussi télécharger l'image d'aperçu final de votre livre de coloriage mystère.",
       },
       {
-        heading: "Q : Que faire si ma légende contient plus de 70 couleurs environ ?",
-        body: "Vous pouvez convertir jusqu'à 72 échantillons dans une seule légende. Au-delà, vous obtiendrez de meilleurs résultats en la divisant en deux passages.",
+        heading: "Q : Et si ma légende comporte plus de 70 couleurs ?",
+        body: "Vous pouvez convertir jusqu'à 72 pastilles dans une même légende. Au-delà, les meilleurs résultats s'obtiennent en procédant en deux fois.",
       },
       {
-        heading: "Q : Je ne possède qu'un petit set de feutres — est-ce que cela fonctionnera quand même ?",
-        body: "Oui. Sélectionnez votre set et le convertisseur limite sa recommandation principale aux feutres que vous possédez réellement, tout en vous montrant toute option plus proche disponible en dehors de votre set, afin que vous connaissiez toujours toutes vos options.",
+        heading: "Q : Je n'ai qu'un petit set de feutres — cela fonctionnera-t-il quand même ?",
+        body: "Oui. Sélectionnez votre set et le convertisseur limitera sa recommandation principale aux feutres que vous possédez, tout en vous montrant les options plus proches hors de votre set. Toutefois, la correspondance sera moins précise qu'avec un plus grand set.",
       },
       {
-        heading: "Q : En quoi est-ce différent du Convertisseur de couleurs classique ?",
-        body: "Le Convertisseur de couleurs fait correspondre une seule couleur à la fois — idéal pour vérifier un seul échantillon de peinture ou une seule photo. Le Legend Converter est conçu pour lorsque vous avez toute une légende de couleurs à convertir en une fois, chacune numérotée et suivie jusqu'à un guide final téléchargeable.",
+        heading: "Q : Quelle est la différence avec le Convertisseur de couleurs classique ?",
+        body: "Le Convertisseur de couleurs associe une seule couleur à la fois — idéal pour vérifier un échantillon ou une photo. Le Convertisseur de légende est conçu pour convertir toute une légende en une seule fois, avec suivi par numéro jusqu'au guide téléchargeable.",
       },
     ],
     cta: {
       href: "/legend-converter",
-      label: "Essayer le Legend Converter →",
+      label: "Essayer le Convertisseur de légende →",
     },
   },
 
   "match-languo-markers-to-guangna-codes": {
-    title: "Vous possédez des feutres Languo ? Voici comment trouver leur correspondance Guangna la plus proche",
+    title: "Vous avez des feutres Languo ? Voici comment trouver leur équivalent Guangna le plus proche",
     description:
-      "Vous travaillez à partir d'un modèle avec des codes Guangna mais n'avez que des feutres Languo sous la main ? Le convertisseur Languo vers Guangna trouve la correspondance Guangna la plus proche pour n'importe quel code Languo, grâce à un véritable calcul de distance colorimétrique plutôt qu'en comparant des échantillons à l'œil sur un écran.",
+      "Vous utilisez un modèle codé en Guangna mais vous n'avez que des feutres Languo ? Le Convertisseur de marques trouve l'équivalent Guangna le plus proche de tout code Languo — et inversement — grâce à un vrai calcul de distance colorimétrique.",
     intro:
-      "Languo et Guangna utilisent des systèmes de numérotation totalement différents, et aucune des deux marques ne publie de correspondance officielle entre les deux. Si votre guide de peinture demande un code Guangna mais que votre trousse de feutres n'a que des codes Languo imprimés dessus, vous êtes normalement coincé à deviner. Le convertisseur Languo vers Guangna élimine ce problème : saisissez un code Languo, et il vous indique exactement quels feutres Guangna s'en rapprochent le plus — pas à l'œil, mais en mesurant la véritable distance colorimétrique entre eux.",
+      "Languo et Guangna utilisent des systèmes de numérotation totalement différents et ne publient aucune table de correspondance officielle. Si votre guide demande un code Guangna alors que vos feutres affichent des codes Languo, vous êtes habituellement obligé de deviner. Le Convertisseur Languo vers Guangna supprime le hasard : saisissez un code Languo, et il vous indique exactement quels feutres Guangna s'en rapprochent le plus — non pas à l'œil nu, mais en mesurant la distance réelle entre les couleurs.",
     sections: [
       {
-        heading: "1. Saisissez votre code Languo",
-        body: "Saisissez le code exactement tel qu'il est imprimé sur votre feutre, dans le format utilisé pour toute la gamme Languo Art 288 — par exemple, RY-06. Si un code n'est pas reconnu, le convertisseur vous le signale directement plutôt que de ne rien renvoyer silencieusement.",
+        heading: "1. Saisissez votre code Guangna ou Languo",
+        body: "Tapez le code exactement comme il est imprimé sur votre feutre, dans le format utilisé par la gamme Languo Art 288 — par exemple RY-06. Si un code n'est pas reconnu, le convertisseur vous l'indique directement plutôt que de renvoyer un résultat vide.",
       },
       {
-        heading: "2. Optionnel : limitez aux feutres que vous possédez",
-        body: "Dans « Mes feutres », sélectionnez le ou les sets Guangna que vous possédez réellement, ou indiquez des codes individuels supplémentaires. Cela ajoute un second résultat montrant la meilleure correspondance parmi les feutres que vous possédez déjà, en plus de la meilleure correspondance disponible dans toute la gamme Guangna — vous voyez ainsi à la fois ce qui est techniquement le plus proche et ce qui est réellement utilisable dès maintenant.",
+        heading: "2. Optionnel : filtrez selon les feutres que vous possédez",
+        body: 'Dans « Mes feutres », sélectionnez le ou les sets Guangna ou Languo que vous possédez réellement, ou ajoutez des codes individuels. Cela ajoute un second résultat affichant la correspondance la plus proche parmi vos feutres, à côté du meilleur résultat disponible sur l\'ensemble des gammes Guangna et Languo.',
       },
       {
         heading: "3. Obtenez vos 3 meilleures correspondances",
-        body: "Plutôt qu'une seule « meilleure estimation », vous obtenez les trois codes Guangna les plus proches, classés du plus proche au moins proche. Parfois, le premier résultat s'impose clairement ; d'autres fois, c'est un véritable choix entre deux ou trois options très proches. Voir les trois vous permet de trancher vous-même plutôt que de vous fier aveuglément à un seul chiffre.",
+        body: "Plutôt qu'une seule estimation, vous obtenez les trois codes Guangna ou Languo les plus proches, classés par ordre de proximité. Parfois le premier sort clairement du lot ; d'autres fois deux ou trois options se valent. Voir les trois vous permet de décider vous-même plutôt que de suivre aveuglément un seul numéro.",
       },
       {
         heading: "Comment fonctionne réellement la correspondance",
-        body: "La couleur de chaque feutre part d'une valeur RVB mesurée, mais le RVB seul n'est pas un moyen fiable de juger à quel point deux couleurs paraissent réellement différentes à l'œil humain — deux couleurs peuvent être numériquement très éloignées mais paraître presque identiques, ou l'inverse. Pour corriger cela, le convertisseur convertit d'abord chaque couleur dans l'espace colorimétrique Lab, conçu spécifiquement pour que la distance numérique corresponde bien plus fidèlement à la distance visuelle que ne le fait le RVB. Il mesure ensuite la distance entre les couleurs à l'aide du Delta E (CIE 1976), une formule standard exprimant en un seul chiffre à quel point deux couleurs paraissent différentes — plus le chiffre est petit, plus la correspondance visuelle est proche.",
+        body: "La couleur de chaque feutre commence sous forme de valeur RGB mesurée, mais le RGB seul n'est pas fiable pour juger ce que l'œil humain perçoit comme proche ou éloigné. Pour corriger cela, le convertisseur transforme d'abord chaque couleur dans l'espace colorimétrique Lab, conçu pour aligner la distance numérique sur la perception visuelle. Il calcule ensuite la distance avec la formule Delta E (CIE 1976), qui exprime la différence entre deux couleurs en un seul chiffre — plus le chiffre est bas, plus la correspondance visuelle est proche.",
       },
       {
-        heading: "Questions fréquentes : convertisseur Languo vers Guangna",
+        heading: "J'ai des stylos gel Languo, puis-je utiliser le Convertisseur de marques pour obtenir des codes Languo Paint ?",
+        body: "Oui ! Vous pouvez utiliser le Convertisseur de marques pour comparer n'importe quelle combinaison entre marques et types. Cliquez sur « Match Full Set » et sélectionnez les sets à comparer. Vous pouvez comparer des gammes au sein d'une même marque, ou comparer Guangna et Languo, y compris entre différents types de feutres.",
       },
       {
-        heading: "Q : Qu'est-ce que le Delta E, en termes simples ?",
-        body: "C'est une méthode standard pour mesurer à quel point deux couleurs paraissent différentes à l'œil humain, exprimée en un seul chiffre. Un Delta E plus bas signifie que les couleurs sont visuellement plus proches — c'est le même calcul que les scientifiques des couleurs et les imprimeurs utilisent pour juger de la précision colorimétrique.",
+        heading: "Questions fréquentes : Convertisseur Languo vers Guangna",
       },
       {
-        heading: "Q : Pourquoi 3 correspondances au lieu d'une seule ?",
-        body: "Parce que parfois, une seule meilleure correspondance se démarque clairement, et parfois deux ou trois feutres sont tous extrêmement proches. En montrer trois vous permet de décider vous-même plutôt que de vous fier à un seul chiffre quand la réalité est plus proche d'une égalité.",
+        heading: "Q : Que signifie Delta E, concrètement ?",
+        body: "C'est une mesure standard qui indique à quel point deux couleurs paraissent différentes à l'œil humain, exprimée en un seul nombre. Plus le Delta E est faible, plus les couleurs sont proches visuellement — c'est le même calcul qu'utilisent les coloristes et les imprimeurs.",
       },
       {
-        heading: "Q : La couleur imprimée correspondra-t-elle exactement ?",
-        body: "Elle sera très proche, mais un rendu pixel-perfect n'est pas garanti. Les couleurs d'écran et l'encre imprimée sous un éclairage réel ne sont jamais parfaitement identiques, et les lots d'encre, le type de papier et l'âge du feutre introduisent tous de petites variations. Testez toujours sur un brouillon avant de vous engager sur une grande zone.",
+        heading: "Q : Pourquoi afficher 3 correspondances au lieu d'une seule ?",
+        body: "Parce que parfois un feutre se démarque nettement, et parfois deux ou trois teintes sont extrêmement proches. En afficher trois vous permet de choisir en toute connaissance de cause.",
+      },
+      {
+        heading: "Q : La couleur imprimée sera-t-elle exactement identique ?",
+        body: "Elle sera très proche, mais pas garantie au pixel près. Les couleurs à l'écran et l'encre sous un éclairage réel ne sont jamais totalement identiques, et les lots d'encre, le papier ou l'âge du feutre créent de petites variations. Testez toujours sur un brouillon avant une grande zone.",
       },
       {
         heading: "Q : Et si je ne possède encore aucun feutre Guangna ?",
-        body: "Vous obtiendrez quand même les 3 meilleures correspondances générales — l'étape « Mes feutres » est entièrement optionnelle et ne fait qu'ajouter un second résultat, plus restreint, en complément.",
+        body: "Vous obtiendrez tout de même les 3 correspondances les plus proches au total — l'étape « Mes feutres » est entièrement optionnelle et ajoute simplement un second résultat filtré.",
       },
       {
-        heading: "Q : En quoi est-ce différent du Convertisseur de couleurs ?",
-        body: "Le Convertisseur de couleurs fait correspondre un code hexadécimal, une valeur RVB ou une couleur photographiée — n'importe quelle couleur unique que vous lui donnez. Cet outil est spécifiquement destiné aux cas où vous partez d'un code Languo et souhaitez son équivalent Guangna.",
+        heading: "Q : Quelle est la différence avec le Convertisseur de couleurs ?",
+        body: "Le Convertisseur de couleurs associe un code hex, une valeur RGB ou une photo — n'importe quelle couleur unique. Cet outil est conçu spécifiquement lorsque vous partez d'un code Languo pour trouver son équivalent Guangna.",
       },
     ],
     cta: {
       href: "/languo-converter",
-      label: "Essayer le convertisseur Languo vers Guangna →",
+      label: "Essayer le Convertisseur Languo vers Guangna →",
     },
   },
 
   "create-custom-guangna-languo-swatch-cards": {
-  "title": "Créez vos cartes nuancier imprimables pour vos feutres Guangna et Languo",
-  "description": "Réunissez vos sets Guangna et Languo sur des cartes nuancier à imprimer, triées par couleur ou dans l’ordre de votre choix.",
-  "intro": "Une carte nuancier montre le rendu réel de chaque feutre sur votre papier, pour trouver la bonne teinte sans déboucher vingt feutres. Le créateur de cartes réunit tous vos sets en une seule collection.",
-  "sections": [
-    {
-      "heading": "1. Choisissez vos feutres",
-      "body": "Cochez un ou plusieurs sets Guangna ou Languo. Vous pouvez aussi ajouter des petits sets et séries, ou des feutres individuels par code. Une couleur en double n’apparaît qu’une fois."
+    title: "Créez vos propres nuanciers imprimables pour feutres Guangna et Languo",
+    description:
+      "Combinez vos sets Guangna et Languo en cartes nuancier imprimables, triées par couleur ou organisées selon votre propre ordre.",
+    intro:
+      "Une carte nuancier montre ce que chaque feutre rend réellement sur votre papier, pour trouver la bonne teinte sans déboucher vingt feutres. Le Créateur de nuanciers réunit tous les sets que vous possédez en une seule collection.",
+    sections: [
+      {
+        heading: "1. Choisissez vos feutres",
+        body: "Cochez un ou plusieurs sets Guangna ou Languo. Vous pouvez aussi ajouter de plus petits sets, des séries ou des feutres à l'unité par code. Une couleur que vous possédez en double n'apparaît qu'une seule fois.",
+      },
+      {
+        heading: "2. Gardez notre ordre ou créez le vôtre",
+        body: "Vos couleurs sont triées par familles de couleurs, du plus clair au plus foncé. Pour modifier cela, choisissez Personnaliser / changer l'ordre. Glissez un feutre à un nouvel emplacement, ou sur téléphone touchez-le puis touchez Déplacer ici. Les stylos métallisés et à paillettes sont placés à la fin, par marque.",
+      },
+      {
+        heading: "3. Essayez l'échantillon gratuit",
+        body: "Le téléchargement gratuit comprend les instructions d'impression et un nombre limité de couleurs, avec des pastilles rectangulaires.",
+      },
+      {
+        heading: "4. Obtenez le set complet",
+        body: "Le set complet payant inclut toutes vos cartes nuancier par famille de couleurs ainsi qu'une vue d'ensemble de référence avec chaque code. Vous pouvez choisir des pastilles en forme de rectangle, cœur, étoile, nuage, fleur, papillon ou chat.",
+      },
+      {
+        heading: "Impression et assemblage",
+        body: "Imprimez à 100 % (taille réelle) sur du A4 ou US Letter. Utilisez du papier cartonné d'environ 160 à 250 g/m² pour les cartes. Découpez les cartes, percez le cercle de chaque pastille avec une perforatrice de 6 mm, puis coloriez chaque case avec le feutre correspondant au code imprimé en dessous.",
+      },
+      {
+        heading: "Questions fréquentes : Créateur de nuanciers",
+      },
+      {
+        heading: "Q : Puis-je combiner des sets Guangna et Languo ?",
+        body: "Oui. Tous les sets sélectionnés sont réunis dans une seule collection de cartes nuancier.",
+      },
+      {
+        heading: "Q : À quoi sert le trou dans chaque pastille ?",
+        body: "Posez la carte sur votre page coloriée. Le trou permet de voir votre coloriage juste à côté de la pastille du feutre pour comparer les teintes.",
+      },
+      {
+        heading: "Q : L'aperçu imprimé correspondra-t-il exactement à mon encre ?",
+        body: "Non. Les couleurs à l'écran et imprimées servent uniquement de guide. C'est votre propre coloriage sur les cartes vierges qui montre la vraie couleur.",
+      },
+    ],
+    cta: {
+      href: "/swatch-creator",
+      label: "Créer mes cartes nuancier →",
     },
-    {
-      "heading": "2. Gardez notre ordre ou créez le vôtre",
-      "body": "Vos couleurs sont classées par famille, du clair au foncé. Pour changer cela, choisissez de personnaliser l’ordre, puis faites glisser un feutre ailleurs ; sur téléphone, touchez-le puis touchez la nouvelle famille. Les feutres métallisés et pailletés sont placés à la fin, par marque."
-    },
-    {
-      "heading": "3. Essayez l’échantillon gratuit",
-      "body": "Le téléchargement gratuit contient les instructions d’impression et un nombre limité de couleurs, avec des échantillons rectangulaires."
-    },
-    {
-      "heading": "4. Obtenez le set complet",
-      "body": "La version payante contient toutes vos cartes par famille de couleurs et un aperçu de référence avec tous les codes. Formes au choix : rectangle, cœur, étoile, nuage, fleur, papillon ou chat."
-    },
-    {
-      "heading": "Impression et assemblage",
-      "body": "Imprimez à 100 % (taille réelle) en A4 ou US Letter. Pour les cartes, utilisez du papier cartonné d’environ 160 à 250 g/m2. Découpez, perforez le cercle de chaque échantillon avec une perforatrice de 6 mm et coloriez avec le feutre dont le code est imprimé en dessous."
-    },
-    {
-      "heading": "Questions fréquentes : cartes nuancier"
-    },
-    {
-      "heading": "Q : Puis-je combiner des sets Guangna et Languo ?",
-      "body": "Oui. Tous les sets choisis sont réunis dans une seule collection."
-    },
-    {
-      "heading": "Q : À quoi sert le trou dans chaque échantillon ?",
-      "body": "Posez la carte sur votre coloriage : le trou montre votre travail juste à côté de la couleur du feutre."
-    },
-    {
-      "heading": "Q : L’aperçu imprimé correspond-il exactement à l’encre ?",
-      "body": "Non. Les couleurs à l’écran et imprimées sont indicatives. Votre propre coloriage sur les cartes vierges montre la vraie couleur."
-    }
-  ],
-  "cta": {
-    "href": "/swatch-creator",
-    "label": "Créer mes cartes nuancier →"
-  }
-},
+  },
 
-"custom-mystery-decoder-guide": {
-  "title": "Créez votre propre décodeur Mystery personnalisé",
-  "description": "Associez un carnet de coloriage mystère à vos feutres Guangna et Languo. Aperçu gratuit de la première page, décodeur complet à prix fixe.",
-  "intro": "Les carnets de coloriage mystère ont leurs propres codes couleur, qui correspondent rarement à vos feutres. Le décodeur vous donne une clé adaptée à votre collection.",
-  "sections": [
-    {
-      "heading": "Comment ça marche",
-      "body": "Ouvrez la page Mystery Decoder et choisissez votre carnet. Sélectionnez ensuite vos sets Guangna et Languo. Vous pouvez aussi saisir les codes de vos feutres isolés."
+  "custom-mystery-decoder-guide": {
+    title: "Créez votre propre décodeur de coloriage mystère",
+    description:
+      "Associez un livre de coloriage mystère à vos propres feutres Guangna et Languo. Aperçu gratuit de la première page, décodeur complet à prix fixe.",
+    intro:
+      "Les livres de coloriage mystère ont leurs propres codes couleur, qui correspondent rarement aux feutres que vous possédez. Le Décodeur Mystère génère une clé de correspondance sur mesure pour votre collection.",
+    sections: [
+      {
+        heading: "Comment ça marche",
+        body: "Ouvrez la page Décodeur Mystère et choisissez votre livre. Sélectionnez ensuite vos sets Guangna et Languo. Vous pouvez aussi saisir les codes des feutres à l'unité que vous possédez.",
+      },
+      {
+        heading: "Voyez le résultat avant d'acheter",
+        body: "Générez un aperçu gratuit de la première page. Sans compte et sans paiement.",
+      },
+      {
+        heading: "Une page, deux codes",
+        body: "Chaque ligne affiche le code d'origine du livre, avec la meilleure correspondance de votre collection directement en dessous.",
+      },
+      {
+        heading: "Débloquez le livre complet",
+        body: "Débloquez le décodeur complet pour un tarif unique, quel que soit le nombre de sets sélectionnés.",
+      },
+      {
+        heading: "Q : Avec quels sets de feutres puis-je faire la correspondance ?",
+        body: "N'importe quelle combinaison de sets Guangna et Languo, plus vos codes à l'unité.",
+      },
+      {
+        heading: "Q : Mes correspondances changent-elles si je sélectionne plus de sets ?",
+        body: "Oui, c'est possible. Chaque couleur du livre est associée au feutre le plus proche parmi toute votre sélection : plus vous ajoutez de sets, plus les correspondances peuvent être précises.",
+      },
+      {
+        heading: "Q : Quels livres sont disponibles ?",
+        body: "Choisissez parmi la liste sur la page Décodeur Mystère. De nouveaux livres sont ajoutés régulièrement.",
+      },
+    ],
+    cta: {
+      href: "/mystery-decoder",
+      label: "Décoder mon livre mystère →",
     },
-    {
-      "heading": "Voyez avant d’acheter",
-      "body": "Générez un aperçu gratuit de la première page, sans compte ni paiement."
-    },
-    {
-      "heading": "Une page, deux codes",
-      "body": "Chaque ligne affiche le code du carnet, avec le code de votre feutre le plus proche juste en dessous."
-    },
-    {
-      "heading": "Débloquez le carnet complet",
-      "body": "Le décodeur complet est à prix fixe, quel que soit le nombre de sets choisis."
-    },
-    {
-      "heading": "Q : Quels sets puis-je utiliser ?",
-      "body": "Toute combinaison de sets Guangna et Languo, plus vos codes individuels."
-    },
-    {
-      "heading": "Q : Plus de sets changent-ils les correspondances ?",
-      "body": "C’est possible. Chaque couleur est associée au feutre le plus proche parmi votre sélection."
-    },
-    {
-      "heading": "Q : Quels carnets sont disponibles ?",
-      "body": "Choisissez dans la liste de la page Mystery Decoder. De nouveaux carnets sont ajoutés au fil du temps."
-    }
-  ],
-  "cta": {
-    "href": "/mystery-decoder",
-    "label": "Décoder mon livre mystère →"
-  }
-},
+  },
 };
 
 export const GUIDES_DATA = {
